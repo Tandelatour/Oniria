@@ -1,7 +1,7 @@
 /*
 Theme Name: Oniria Prototype
 Description: Refonte locale du site Oniria : accueil, services, équipe, projets, contact, dons et blog.
-Version: 0.7.1
+Version: 0.7.2
 */
 
 /* VOICE   occasion, tendre et engagé : un atelier d'art-thérapie
@@ -333,12 +333,21 @@ a.red:hover,a.red:focus { color:var(--cream); background:var(--primary-deep); }
   body { font-size:16px; line-height:1.6; }
   :root { --header-h:72px; }
   .topbar { display:none; }
+  .menu { gap:0; padding:8px 20px 28px; box-shadow:0 24px 40px rgba(52,40,48,.12); }
+  .menu li { width:100%; }
+  .menu li:not(.menu-donar) { border-bottom:1px solid var(--line); }
+  .menu a { display:flex; align-items:center; gap:12px; width:100%; padding:14px 0; font-family:var(--titulo); font-size:30px; line-height:1.1; letter-spacing:0; }
+  .menu a::after { position:static; order:-1; transform:scale(0); }
+  .menu a:hover::after,.menu a:focus::after,.menu a[aria-current="page"]::after { transform:scale(1); }
+  .menu .menu-donar { margin-top:20px; }
+  .menu .menu-donar a { justify-content:center; padding:13px 24px; font-family:"Jost",Arial,sans-serif; font-size:17px; }
   .nav,.is-scrolled .nav { height:72px; }
   .brand-logo,.is-scrolled .brand-logo { width:44px; }
   .brand { gap:10px; }
   .brand-nombre { font-size:22px; letter-spacing:.14em; }
   .brand-firma { font-size:20px; }
   .section { padding:56px 20px; }
+  .split + .split,.split + .section { padding-top:8px; }
   .section-heading { margin-bottom:28px; }
   .section-heading h2 { font-size:40px; }
   .frase { font-size:34px; }
@@ -370,7 +379,8 @@ a.red:hover,a.red:focus { color:var(--cream); background:var(--primary-deep); }
   .deslizar { display:flex; }
 
   /* Citation et mosaïque */
-  .cita-banda { min-height:0; padding:72px 24px; }
+  .cita-banda { min-height:0; padding:80px 24px; }
+  .cita-banda img { object-position:72% center; }
   .cita-banda blockquote { font-size:19px; line-height:1.8; }
   .cita-banda figcaption { font-size:13px; }
   .mosaico { grid-template-columns:1fr 1fr; grid-template-rows:none; grid-auto-rows:210px; gap:12px; }
@@ -389,21 +399,21 @@ a.red:hover,a.red:focus { color:var(--cream); background:var(--primary-deep); }
   .cta-card .button { width:100%; justify-content:center; }
 
   /* Pages intérieures */
-  .page-hero { padding:calc(var(--header-h) + 24px) 20px 76px !important; }
-  .page-hero-inner { grid-template-columns:1fr auto; align-items:end; gap:16px; }
-  .page-hero-copy { display:contents; }
-  .page-hero .frase { grid-column:1 / -1; font-size:32px; }
-  .page-hero h1 { grid-column:1; grid-row:2; align-self:center; margin:0; font-size:54px; }
-  .page-hero-art { grid-column:2; grid-row:2; width:118px; max-width:none; }
-  .page-hero-art .foto { border-width:4px; }
-  .estilo-arco .page-hero-art { width:104px; }
-  .estilo-arco .page-hero-art .foto { outline-offset:6px; }
-  .estilo-banda { min-height:0; display:block; }
-  .estilo-banda .page-hero-inner { grid-template-columns:1fr; }
-  .estilo-banda h1 { grid-column:1 / -1; }
-  .estilo-banda::after { background:linear-gradient(180deg,color-mix(in srgb,var(--tono) 70%,transparent),var(--tono) 75%); }
-  .page-hero-intro { grid-column:1 / -1; margin-top:14px; font-size:17px; }
-  .subnav { flex-wrap:nowrap; justify-content:flex-start; overflow-x:auto; padding:22px 20px 0; scrollbar-width:none; }
+  /* Bandeaux : sur mobile, la photo passe en fond teinté, le texte en bas */
+  .page-hero { min-height:min(500px,78svh); display:flex; flex-direction:column; justify-content:flex-end; padding:calc(var(--header-h) + 40px) 20px 84px !important; }
+  .page-hero-inner,.estilo-banda .page-hero-inner { position:static; width:100%; display:block; }
+  .page-hero-copy { position:relative; z-index:1; }
+  .page-hero .frase { font-size:34px; }
+  .page-hero h1 { margin:0 0 12px; font-size:60px; }
+  .page-hero-intro { font-size:17px; }
+  .page-hero-art,.estilo-arco .page-hero-art { position:absolute; top:0; left:0; z-index:0; width:100%; height:100%; max-width:none; aspect-ratio:auto; }
+  .page-hero-art .mancha { display:none; }
+  .page-hero-art .foto,.estilo-arco .page-hero-art .foto { inset:0; width:100%; height:100%; border:0; border-radius:0; outline:0; box-shadow:none; }
+  .page-hero::after,.estilo-banda::after { content:""; position:absolute; inset:0; z-index:0; background:linear-gradient(180deg,color-mix(in srgb,var(--tono) 55%,transparent) 0,color-mix(in srgb,var(--tono) 35%,transparent) 30%,color-mix(in srgb,var(--tono) 88%,transparent) 62%,var(--tono) 85%); pointer-events:none; }
+  .page-hero:not(:has(img)) { min-height:0; }
+  .page-hero .onda { z-index:1; }
+  .estilo-banda { display:flex; }
+  .subnav { flex-wrap:nowrap; justify-content:flex-start; overflow-x:auto; padding:22px 20px 0; scrollbar-width:none; -webkit-mask-image:linear-gradient(90deg,#000 85%,transparent); mask-image:linear-gradient(90deg,#000 85%,transparent); }
   .subnav::-webkit-scrollbar { display:none; }
   .subnav a { flex-shrink:0; }
   .split,.split-reverse { grid-template-columns:1fr; gap:22px; }
