@@ -42,3 +42,7 @@ Si `home` et `siteurl` avaient des adresses différentes en production, vérifie
 ## Reprendre la refonte dans Claude Code ou Codex
 
 Ouvre le dossier `Oniria` comme projet. Les thèmes et extensions développés pour Oniria vont dans `wp-content/themes/oniria-*` et `wp-content/plugins/oniria-*` afin que Git suive leur code. Pour des changements effectués dans Elementor, exporte les modèles utiles à la refonte depuis l’administration locale et révise leur contenu avant de les versionner.
+
+## Thème Oniria Prototype
+
+Le thème `wp-content/themes/oniria-prototype` reprend le contenu du document de référence d'Oniria. À l'activation, il crée les pages Inicio, Servicios, Nosotras, Proyectos, Blog, Contacto et Donar si elles n'existent pas, règle Inicio comme page d'accueil et Blog comme page des articles. Chaque page a son modèle `page-<slug>.php`. Les textes longs sont dans `inc/equipo.php` et `inc/diplomados.php`, les coordonnées et les liens des réseaux dans `oniria_contacto()` de `functions.php`. Les photos du Drive sont copiées dans `assets/images/galeria/` (voir `CREDITS.md`).
