@@ -1,7 +1,7 @@
-// Fiches de l'équipe en petit carnet. La bio se lit page par page ; à chaque page,
-// la fiche entière tourne comme une feuille de papier (courbure, ombre, dos de la page).
-// La couverture (portrait dans le rond percé) s'ouvre sur le portrait aquarelle en entier.
-// Sans JavaScript, la bio reste lisible en défilant dans la fiche.
+// Fiches de l'équipe en petit carnet. Page 0 : la couverture percée d'un grand trou rond ;
+// page 1 : portrait aquarelle et début de la bio ; pages suivantes : texte seul, nom en petit en haut.
+// À chaque page, la fiche entière tourne comme une feuille de papier (courbure, ombre, dos de la page).
+// Sans JavaScript, pas de couverture : la bio défile dans la fiche.
 
 const GAP = 40;
 const BANDES = 10;
@@ -96,7 +96,7 @@ function copier(fiche, couverture) {
   c.classList.add('is-copie');
   if (couverture) {
     // Le trou traverse toute la feuille : on y voit la page suivante.
-    c.querySelector('.persona-interior')?.style.setProperty('visibility', 'hidden');
+    c.querySelector('.persona-bio')?.style.setProperty('visibility', 'hidden');
     const anneau = fiche.querySelector('.persona-anillo').getBoundingClientRect();
     const cadre = fiche.getBoundingClientRect();
     const r = anneau.width / 2;
@@ -108,34 +108,36 @@ function copier(fiche, couverture) {
   return c;
 }
 
-document.querySelectorAll('.persona-bio').forEach((bio) => {
-  const fiche = bio.closest('.persona');
-  const texte = bio.querySelector('.persona-bio-texto');
+document.querySelectorAll('.persona-hojas').forEach((hojas) => {
+  const fiche = hojas.closest('.persona');
+  const bio = hojas.querySelector('.persona-bio');
+  const texte = hojas.querySelector('.persona-bio-texto');
   const nav = document.createElement('div');
   nav.className = 'carnet-nav';
   nav.innerHTML = '<button type="button" class="carnet-prev">‹</button><span class="carnet-pagina" aria-live="polite"></span><button type="button" class="carnet-next">›</button>';
   const prev = nav.querySelector('.carnet-prev');
   const next = nav.querySelector('.carnet-next');
   const numero = nav.querySelector('.carnet-pagina');
-  prev.setAttribute('aria-label', bio.dataset.anterior || '');
-  next.setAttribute('aria-label', bio.dataset.siguiente || '');
-  bio.after(nav);
-  bio.classList.add('is-paginado');
+  prev.setAttribute('aria-label', hojas.dataset.anterior || '');
+  next.setAttribute('aria-label', hojas.dataset.siguiente || '');
+  hojas.after(nav);
+  hojas.classList.add('is-paginado');
 
-  let page = 0;
-  let total = 1;
+  let page = 0; // 0 : couverture ; n : n-ième page de texte
+  let total = 1; // pages de texte
   let enCours = false;
 
   const etat = (n) => {
-    texte.style.transform = `translateX(${-n * (bio.clientWidth + GAP)}px)`;
-    numero.textContent = `${n + 1} / ${total}`;
+    texte.style.transform = `translateX(${-Math.max(0, n - 1) * (bio.clientWidth + GAP)}px)`;
+    numero.textContent = n ? `${n} / ${total}` : '';
     prev.disabled = n === 0;
-    next.disabled = n === total - 1;
+    next.disabled = n === total;
     fiche.classList.toggle('is-abierta', n > 0);
+    fiche.classList.toggle('is-continuacion', n > 1);
   };
 
   const tourner = (n) => {
-    n = Math.max(0, Math.min(total - 1, n));
+    n = Math.max(0, Math.min(total, n));
     if (n === page || enCours) return;
     const avant = page;
     page = n;
@@ -166,14 +168,14 @@ document.querySelectorAll('.persona-bio').forEach((bio) => {
     texte.style.columnWidth = `${bio.clientWidth}px`;
     texte.style.columnGap = `${GAP}px`;
     total = Math.max(1, Math.round((texte.scrollWidth + GAP) / (bio.clientWidth + GAP)));
-    page = Math.min(page, total - 1);
+    page = Math.min(page, total);
     etat(page);
   };
 
-  fiche.querySelector('.persona-portada')?.addEventListener('click', () => tourner(1));
+  hojas.querySelector('.persona-portada')?.addEventListener('click', () => tourner(1));
   prev.addEventListener('click', () => tourner(page - 1));
   next.addEventListener('click', () => tourner(page + 1));
-  bio.addEventListener('keydown', (e) => {
+  hojas.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight') { tourner(page + 1); e.preventDefault(); }
     if (e.key === 'ArrowLeft') { tourner(page - 1); e.preventDefault(); }
   });

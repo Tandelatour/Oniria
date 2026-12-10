@@ -144,4 +144,5 @@ return [
     'Biografía de %s' => 'Biographie de %s',
     'Página anterior' => 'Page précédente',
     'Página siguiente' => 'Page suivante',
+    'Abrir el cuaderno' => 'Ouvrir le carnet',
 ];
