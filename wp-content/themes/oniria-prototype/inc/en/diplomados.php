@@ -1,0 +1,113 @@
+<?php
+/** Certificate programs (diplomados), in English (translation of inc/diplomados.php). */
+return [
+    [
+        'id'          => 'arteterapia',
+        'titulo'      => 'Art Therapy',
+        'descripcion' => [],
+    ],
+    [
+        'id'          => 'gestion-emocional',
+        'titulo'      => 'Emotional Management through the Arts',
+        'descripcion' => [
+            'Emotional management is an extremely valuable tool that helps us function better across the different dimensions of our lives.',
+            'Yet there are few spaces that actively and consciously encourage its development. That is why we want to train people who can adapt and apply the proposed methodology in different settings.',
+            'In this program, participants will learn about the different emotions, their functions, and how we can support their management through contact with the arts.',
+        ],
+        'objetivo'    => 'By the end of this program, participants will apply what they have learned by designing an emotional management project in their professional field, selecting the strategies and artistic languages best suited to the issue identified.',
+        'especificos' => [
+            'Learn the different perspectives on emotional management and its methodology.',
+            'Explore the regulating function of different artistic languages.',
+            'Apply what has been learned about using the arts as a tool for emotional management.',
+            'Design a project that responds to the needs of a specific population.',
+            'Select the artistic languages best suited to the chosen topic and population.',
+        ],
+        'poblacion'   => 'Psychologists, education specialists, educators, artists, parents and anyone interested in developing emotional regulation skills.',
+        'duracion'    => '6 months',
+        'modulos'     => [
+            'Module I. Emotions' => ['Definitions of emotions', 'Components and function of emotions', 'Theories and perspectives on emotions', 'Stages of psycho-emotional development'],
+            'Module II. Types of emotions' => ['Basic emotions', 'Characteristics and functions of basic emotions', 'Secondary emotions', 'Emotions in context'],
+            'Module III. Emotional management' => ['Definitions of emotional management', 'Difficulties in emotional management', 'Benefits of emotional management and fields of application', 'Methodology'],
+            'Module IV. The arts and their regulating function' => ['Arts and emotional processes', 'Visual arts', 'Dance', 'Sound art', 'Writing', 'Theater', 'Embroidery', 'Photography'],
+            'Module V. Final project' => ['texto' => 'During this module, each participant develops their final project, with individual or small-group tutoring and supervision. Schedules are agreed between participants and their tutors.'],
+        ],
+    ],
+    [
+        'id'          => 'arte-comunitario',
+        'titulo'      => 'Community Art',
+        'descripcion' => [
+            'This program offers an in-depth immersion in the methods and practices of community art, from identifying needs to effectively carrying out collaborative projects. Throughout the course, participants will gain essential skills in project design and planning, workshop facilitation, and communication and evaluation strategies, all with the aim of strengthening the positive impact of art on social and cultural development. Taught by experts in the field, it is a unique opportunity to help build more cohesive and creative communities through the power of the arts.',
+        ],
+        'objetivo'    => 'By the end of this program, participants will be able to apply what they have learned to the design of community art projects, choosing the most suitable strategies for assessing, implementing and evaluating them.',
+        'especificos' => [
+            'Learn the key concepts of community art.',
+            'Develop social skills for working with groups.',
+            'Explore different artistic languages and their role in social transformation.',
+            'Identify different methodological strategies for community art processes.',
+            'Design and carry out a project that responds to the needs of a community.',
+        ],
+        'poblacion'   => 'Psychologists, artists, education specialists, anthropologists, sociologists and anyone interested in developing community art projects.',
+        'duracion'    => '7 months',
+        'modulos'     => [
+            'Module I. Foundations of community art' => ['History of community art', 'Key concepts', 'The community and the facilitator', 'The role of the arts'],
+            'Module II. Methodology' => ['Community research and assessment', 'Collaborative design', 'Implementation', 'Evaluation and follow-up'],
+            'Module III. Techniques and tools' => ['Visual arts', 'Performing arts', 'Sound arts', 'Literary arts', 'Applied and decorative arts'],
+            'Module IV. Case studies' => ['texto' => 'In this module we review community art projects carried out in different contexts, to analyze the use of different methods, themes and tools.'],
+            'Module V. Planning the final project' => ['texto' => 'During this module, each participant develops their final project, with group and individual tutoring and supervision.'],
+            'Module VI. Carrying out the final project' => ['texto' => 'Each participant carries out their proposal in the community of their choice, accompanied by their tutor.'],
+        ],
+    ],
+    [
+        'id'          => 'acoso-escolar',
+        'titulo'      => 'Creative Tools for Addressing School Bullying',
+        'descripcion' => [
+            'The program “Creative Tools for Addressing School Bullying” is designed to give teachers, counselors, school psychologists and other education professionals innovative, practical strategies to prevent, identify and respond to bullying. Through a comprehensive and creative approach, it covers the different forms of bullying, their consequences and effective ways to intervene, promoting safe and respectful school environments.',
+        ],
+        'objetivo'    => 'To train participants in the use of creative tools and effective methods to prevent, identify and respond to school bullying, fostering a culture of peace and respect in schools.',
+        'especificos' => [
+            'Understand the general aspects and contexts of school bullying.',
+            'Identify the different types and forms of school bullying.',
+            'Recognize the risk and protective factors associated with school bullying.',
+            'Design and implement prevention and response strategies based on official protocols.',
+            'Analyze real cases to apply what has been learned.',
+            'Create tailored protocols for addressing bullying in their own settings.',
+        ],
+        'poblacion'   => 'Classroom teachers, technical and pedagogical advisers, school leaders, education specialists, parents and anyone interested in learning and developing strategies to identify, prevent and respond to school bullying.',
+        'duracion'    => '7 months',
+        'modulos'     => [
+            'Module I. Keys to understanding school bullying' => ['Definitions and key concepts of school bullying', 'Psychological, social and educational implications', 'Historical background and context in Mexico'],
+            'Module II. Forms and expressions of school bullying' => ['Introduction to the forms of school bullying', 'Physical and verbal bullying', 'Psychological and social bullying', 'Cyberbullying and sexual harassment at school'],
+            'Module III. Identification' => ['Risk and protective factors', 'Short- and long-term consequences of school bullying', 'Creating a safe and healthy environment'],
+            'Module IV. Prevention' => ['Prevention strategies in the classroom and school', 'Awareness and training programs for the community', 'Fostering a culture of peace and respect at school'],
+            'Module V. Effective intervention' => ['The regulatory framework: SEP and state protocols', 'Steps to take when a case is detected', 'Inter-institutional coordination', 'Adapting the protocol to diverse school settings'],
+            'Module VI. Case studies' => [],
+            'Module VII. Final project' => ['texto' => 'During this module, each participant develops their final project, with individual or small-group tutoring and supervision. Schedules are agreed between participants and their tutors.'],
+        ],
+    ],
+    [
+        'id'          => 'mediacion-artistica',
+        'titulo'      => 'Artistic Mediation',
+        'descripcion' => [
+            'Artistic mediation can be defined as a form of social intervention in which socially meaningful art projects are developed through community work in spaces where knowledge is built together.',
+            'In this program, participants will learn step by step how to design artistic mediation workshops, the different notions associated with the concept and the benefits of various artistic languages in processes of social transformation.',
+        ],
+        'objetivo'    => 'By the end of the course, participants will apply what they have learned to design an artistic mediation workshop, selecting the artistic languages best suited to support their community in addressing different social issues.',
+        'especificos' => [
+            'Apply what has been learned about using the arts as a tool for social intervention.',
+            'Design an artistic mediation workshop that responds to the needs of a specific population.',
+            'Select the artistic languages best suited to the chosen topic and population.',
+            'Support the community by addressing different social issues.',
+        ],
+        'poblacion'   => 'Professionals in the arts, health sciences and social sciences interested in developing socially meaningful art projects.',
+        'duracion'    => '10 months',
+        'modulos'     => [
+            'Module I. Definition and history of artistic mediation' => [],
+            'Module II. Components of artistic mediation' => [],
+            'Module III. Artistic languages' => [],
+            'Module IV. Contexts of application' => [],
+            'Module V. Methodology' => [],
+            'Module VI. Designing the intervention project' => [],
+            'Module VII. Carrying out the intervention project' => [],
+        ],
+    ],
+];

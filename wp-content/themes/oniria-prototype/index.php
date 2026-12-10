@@ -6,9 +6,9 @@ get_header();
     <?php if (is_home()) : ?>
         <?php get_template_part('parts/page-hero', null, [
         'tono'   => 'sage',
-        'frase'  => 'Bitácora',
-            'titulo' => 'Blog',
-            'intro'  => 'Reflexiones, experiencias y noticias de Oniria.',
+        'frase'  => oniria_t('Bitácora'),
+            'titulo' => oniria_t('Blog'),
+            'intro'  => oniria_t('Reflexiones, experiencias y noticias de Oniria.'),
             'imagen' => 'galeria/pexels-deeanacreates-1646953.webp',
         ]); ?>
     <?php endif; ?>
@@ -35,7 +35,7 @@ get_header();
             </div>
             <?php the_posts_pagination(); ?>
         <?php else : ?>
-            <div class="section-heading"><p class="frase">Muy pronto</p><h2>Nuestras primeras reflexiones</h2><p>Aquí compartiremos experiencias, procesos y noticias de Oniria.</p></div>
+            <div class="section-heading"><p class="frase"><?php echo esc_html(oniria_t('Muy pronto')); ?></p><h2><?php echo esc_html(oniria_t('Nuestras primeras reflexiones')); ?></h2><p><?php echo esc_html(oniria_t('Aquí compartiremos experiencias, procesos y noticias de Oniria.')); ?></p></div>
         <?php endif; ?>
     </section>
 </main>

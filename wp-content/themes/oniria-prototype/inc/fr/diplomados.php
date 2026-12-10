@@ -1,0 +1,113 @@
+<?php
+/** Cursus certifiants (diplomados), en français (traduction de inc/diplomados.php). */
+return [
+    [
+        'id'          => 'arteterapia',
+        'titulo'      => 'Art-thérapie',
+        'descripcion' => [],
+    ],
+    [
+        'id'          => 'gestion-emocional',
+        'titulo'      => 'Gestion des émotions par les arts',
+        'descripcion' => [
+            'La gestion des émotions est un outil précieux, qui nous permet d’évoluer de façon plus sereine dans les différentes dimensions de notre vie.',
+            'Pourtant, rares sont les espaces qui favorisent activement et consciemment son développement. C’est pourquoi nous souhaitons former des personnes capables d’adapter et d’appliquer la méthode proposée dans des contextes variés.',
+            'Dans ce cursus, les participants découvriront les différentes émotions, leurs fonctions, et la manière de favoriser leur gestion au contact des arts.',
+        ],
+        'objetivo'    => 'À l’issue de ce cursus, chaque participant mettra en pratique les connaissances acquises en concevant un projet de gestion des émotions dans son milieu professionnel, en choisissant les stratégies et les langages artistiques les plus adaptés à la problématique identifiée.',
+        'especificos' => [
+            'Connaître les différentes approches et la méthode de la gestion des émotions.',
+            'Explorer la fonction régulatrice de différents langages artistiques.',
+            'Mettre en pratique les connaissances acquises sur l’usage des arts comme outil de gestion des émotions.',
+            'Concevoir un projet qui réponde aux besoins d’un public précis.',
+            'Choisir les langages artistiques les plus adaptés à la thématique et au public retenus.',
+        ],
+        'poblacion'   => 'Psychologues, pédagogues, éducateurs, artistes, parents et toute personne souhaitant développer ses capacités de régulation émotionnelle.',
+        'duracion'    => '6 mois',
+        'modulos'     => [
+            'Module I. Les émotions' => ['Définitions des émotions', 'Composantes et fonction des émotions', 'Théories et approches des émotions', 'Étapes du développement psycho-émotionnel'],
+            'Module II. Types d’émotions' => ['Émotions de base', 'Caractéristiques et fonctions des émotions de base', 'Émotions secondaires', 'Les émotions en contexte'],
+            'Module III. Gestion des émotions' => ['Définitions de la gestion des émotions', 'Difficultés de la gestion des émotions', 'Bienfaits de la gestion des émotions et champs d’application', 'Méthode'],
+            'Module IV. Les arts et leur fonction régulatrice' => ['Arts et processus émotionnels', 'Arts plastiques', 'Danse', 'Art sonore', 'Écriture', 'Théâtre', 'Broderie', 'Photographie'],
+            'Module V. Projet final' => ['texto' => 'Pendant ce module, chaque participant élabore son projet final, avec des tutorats et des supervisions individuels ou en petits groupes. Les horaires sont convenus entre les participants et leurs tuteurs.'],
+        ],
+    ],
+    [
+        'id'          => 'arte-comunitario',
+        'titulo'      => 'Art communautaire',
+        'descripcion' => [
+            'Ce cursus propose une immersion approfondie dans les méthodes et les pratiques de l’art communautaire, de l’identification des besoins à la mise en œuvre de projets collaboratifs. Au fil de la formation, les participants acquerront des compétences essentielles en conception et planification de projets, en animation d’ateliers, et en stratégies de communication et d’évaluation, afin de renforcer l’impact positif de l’art sur le développement social et culturel. Animé par des spécialistes du domaine, ce cursus est une occasion unique de contribuer à des communautés plus soudées et plus créatives grâce au pouvoir des arts.',
+        ],
+        'objetivo'    => 'À l’issue de ce cursus, les participants seront en mesure d’appliquer les connaissances acquises à la conception de projets d’art communautaire et de choisir les stratégies les plus adaptées pour le diagnostic, la mise en œuvre et l’évaluation de ces projets.',
+        'especificos' => [
+            'Connaître les notions clés de l’art communautaire.',
+            'Développer des compétences relationnelles pour le travail en groupe.',
+            'Explorer les différents langages artistiques et leur rôle dans les mécanismes de transformation sociale.',
+            'Identifier différentes stratégies méthodologiques pour mener des démarches artistiques communautaires.',
+            'Concevoir et mener un projet qui réponde aux besoins d’une communauté.',
+        ],
+        'poblacion'   => 'Psychologues, artistes, pédagogues, anthropologues, sociologues et toute personne intéressée par la conduite de projets d’art communautaire.',
+        'duracion'    => '7 mois',
+        'modulos'     => [
+            'Module I. Fondements de l’art communautaire' => ['Histoire de l’art communautaire', 'Notions clés', 'La communauté et la personne qui anime', 'Le rôle des arts'],
+            'Module II. Méthode' => ['Enquête et diagnostic communautaire', 'Conception collaborative', 'Mise en œuvre', 'Évaluation et suivi'],
+            'Module III. Techniques et outils' => ['Arts visuels', 'Arts du spectacle', 'Arts sonores', 'Arts littéraires', 'Arts appliqués et décoratifs'],
+            'Module IV. Études de cas' => ['texto' => 'Pendant ce module, nous étudions des projets d’art communautaire menés dans différents contextes, afin d’analyser l’usage de diverses méthodes, thématiques et outils.'],
+            'Module V. Préparation du projet final' => ['texto' => 'Pendant ce module, chaque participant élabore son projet final, avec des tutorats et des supervisions en groupe et en individuel.'],
+            'Module VI. Mise en œuvre du projet final' => ['texto' => 'Chaque participant met en œuvre sa proposition dans la communauté choisie, accompagné par sa tutrice ou son tuteur.'],
+        ],
+    ],
+    [
+        'id'          => 'acoso-escolar',
+        'titulo'      => 'Outils créatifs face au harcèlement scolaire',
+        'descripcion' => [
+            'Le cursus « Outils créatifs face au harcèlement scolaire » s’adresse aux enseignants, conseillers d’orientation, psychologues scolaires et autres professionnels de l’éducation. Il leur apporte des stratégies innovantes et concrètes pour prévenir, repérer et agir face au harcèlement scolaire. Selon une approche globale et créative, il aborde les différentes formes du harcèlement, leurs conséquences et les façons d’intervenir efficacement, pour favoriser des environnements scolaires sûrs et respectueux.',
+        ],
+        'objetivo'    => 'Former les participants à l’usage d’outils créatifs et de méthodes efficaces pour prévenir, repérer et agir face au harcèlement scolaire, en favorisant une culture de paix et de respect dans les établissements.',
+        'especificos' => [
+            'Comprendre les généralités et les contextes du harcèlement scolaire.',
+            'Repérer les différents types et formes de harcèlement scolaire.',
+            'Reconnaître les facteurs de risque et de protection liés au harcèlement scolaire.',
+            'Concevoir et mettre en place des stratégies de prévention et d’intervention fondées sur les protocoles officiels.',
+            'Analyser des cas réels pour appliquer les connaissances acquises.',
+            'Élaborer des protocoles adaptés à leur propre contexte pour prendre en charge le harcèlement scolaire.',
+        ],
+        'poblacion'   => 'Enseignants, conseillers techniques et pédagogiques, chefs d’établissement, pédagogues, parents et toute personne souhaitant connaître et développer des stratégies pour repérer, prévenir et agir face au harcèlement scolaire.',
+        'duracion'    => '7 mois',
+        'modulos'     => [
+            'Module I. Clés pour comprendre le harcèlement scolaire' => ['Définitions et notions clés du harcèlement scolaire', 'Conséquences psychologiques, sociales et éducatives', 'Repères historiques et contexte au Mexique'],
+            'Module II. Formes et expressions du harcèlement scolaire' => ['Introduction aux formes du harcèlement scolaire', 'Harcèlement physique et verbal', 'Harcèlement psychologique et social', 'Cyberharcèlement et harcèlement sexuel en milieu scolaire'],
+            'Module III. Repérage' => ['Facteurs de risque et de protection', 'Conséquences du harcèlement scolaire à court et à long terme', 'Créer un environnement sûr et sain'],
+            'Module IV. Prévention' => ['Stratégies de prévention en classe et dans l’établissement', 'Programmes de sensibilisation et de formation pour la communauté', 'Favoriser une culture de paix et de respect à l’école'],
+            'Module V. Intervenir efficacement' => ['Connaître le cadre réglementaire : SEP et protocoles des États', 'Marche à suivre face à un cas repéré', 'Coordination entre institutions', 'Adapter le protocole à des contextes scolaires variés'],
+            'Module VI. Études de cas' => [],
+            'Module VII. Projet final' => ['texto' => 'Pendant ce module, chaque participant élabore son projet final, avec des tutorats et des supervisions individuels ou en petits groupes. Les horaires sont convenus entre les participants et leurs tuteurs.'],
+        ],
+    ],
+    [
+        'id'          => 'mediacion-artistica',
+        'titulo'      => 'Médiation artistique',
+        'descripcion' => [
+            'On peut définir la médiation artistique comme un dispositif d’intervention sociale dans lequel, grâce au travail communautaire dans des espaces de construction des savoirs, se développent des projets artistiques porteurs de sens pour la société.',
+            'Dans ce cursus, les participants découvriront pas à pas la conception d’ateliers de médiation artistique, les différentes notions liées à ce concept et les bienfaits de divers langages artistiques dans les processus de transformation sociale.',
+        ],
+        'objetivo'    => 'À l’issue de la formation, chaque participant mettra en pratique les connaissances acquises pour concevoir un atelier de médiation artistique, en choisissant les langages artistiques les plus adaptés pour soutenir sa communauté face à différentes problématiques sociales.',
+        'especificos' => [
+            'Mettre en pratique les connaissances acquises sur l’usage des arts comme outil d’intervention sociale.',
+            'Concevoir un atelier de médiation artistique répondant aux besoins d’un public précis.',
+            'Choisir les langages artistiques les plus adaptés à la thématique et au public retenus.',
+            'Soutenir la communauté en répondant à différentes problématiques sociales.',
+        ],
+        'poblacion'   => 'Professionnels des arts, des sciences de la santé et des sciences sociales souhaitant développer des projets artistiques porteurs de sens pour la société.',
+        'duracion'    => '10 mois',
+        'modulos'     => [
+            'Module I. Définition et histoire de la médiation artistique' => [],
+            'Module II. Composantes de la médiation artistique' => [],
+            'Module III. Langages artistiques' => [],
+            'Module IV. Contextes d’application' => [],
+            'Module V. Méthode' => [],
+            'Module VI. Conception du projet d’intervention' => [],
+            'Module VII. Mise en œuvre du projet d’intervention' => [],
+        ],
+    ],
+];

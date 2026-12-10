@@ -3,36 +3,36 @@
 get_header();
 
 $resumen = [
-    ['Qué hacemos', 'Promovemos la salud mental, la educación y la transformación social a través de las artes.', 'watercolor-1.webp'],
-    ['Dónde', 'Desde Xalapa, Veracruz, México, en espacios presenciales y en línea.', 'watercolor-3.webp'],
-    ['Para quién', 'Personas, grupos y comunidades, así como organizaciones: escuelas, empresas, asociaciones y colectivos.', 'watercolor-2.webp'],
-    ['Cómo', 'Con arteterapia, arte comunitario, mediación artística y formación, desde la perspectiva de género y los derechos humanos.', 'watercolor-4.webp'],
+    [oniria_t('Qué hacemos'), oniria_t('Promovemos la salud mental, la educación y la transformación social a través de las artes.'), 'watercolor-1.webp'],
+    [oniria_t('Dónde'), oniria_t('Desde Xalapa, Veracruz, México, en espacios presenciales y en línea.'), 'watercolor-3.webp'],
+    [oniria_t('Para quién'), oniria_t('Personas, grupos y comunidades, así como organizaciones: escuelas, empresas, asociaciones y colectivos.'), 'watercolor-2.webp'],
+    [oniria_t('Cómo'), oniria_t('Con arteterapia, arte comunitario, mediación artística y formación, desde la perspectiva de género y los derechos humanos.'), 'watercolor-4.webp'],
 ];
 
 $pilares = [
-    ['Salud mental', 'Acompañamos procesos orientados a la promoción y preservación de la salud mental, atendiendo las experiencias individuales y colectivas mediante la Arteterapia y la Psicoeducación a través de las Artes.', 'pexels-rahulp9800-3893650.webp', 'primary'],
-    ['Transformación social', 'Facilitamos espacios de transformación en distintos contextos, favoreciendo la participación, la construcción de vínculos, la reflexión sobre las realidades sociales y el fortalecimiento de las comunidades mediante procesos de Arte Comunitario y Mediación Artística.', 'pexels-hannah-barata-776560167-27865630.webp', 'teal'],
-    ['Educación', 'Desarrollamos propuestas de Educación Artística y Educación a través de las Artes que reconocen estos procesos como espacios humanos de intercambio y creación conjunta, que contribuyen al desarrollo integral de las personas.', 'pexels-anastasia-shuraeva-6966321.webp', 'terracotta'],
+    [oniria_t('Salud mental'), oniria_t('Acompañamos procesos orientados a la promoción y preservación de la salud mental, atendiendo las experiencias individuales y colectivas mediante la Arteterapia y la Psicoeducación a través de las Artes.'), 'pexels-rahulp9800-3893650.webp', 'primary'],
+    [oniria_t('Transformación social'), oniria_t('Facilitamos espacios de transformación en distintos contextos, favoreciendo la participación, la construcción de vínculos, la reflexión sobre las realidades sociales y el fortalecimiento de las comunidades mediante procesos de Arte Comunitario y Mediación Artística.'), 'pexels-hannah-barata-776560167-27865630.webp', 'teal'],
+    [oniria_t('Educación'), oniria_t('Desarrollamos propuestas de Educación Artística y Educación a través de las Artes que reconocen estos procesos como espacios humanos de intercambio y creación conjunta, que contribuyen al desarrollo integral de las personas.'), 'pexels-anastasia-shuraeva-6966321.webp', 'terracotta'],
 ];
 
 $paginas = [
-    ['servicios', 'Servicios', 'Arteterapia individual, proyectos de arte comunitario y mediación artística, capacitaciones y diplomados.', 'pexels-anete-lusina-31280577.webp'],
-    ['nosotras', 'Nosotras', 'Nuestra historia, misión, visión y valores, y el equipo que hace posible Oniria.', 'pexels-roberto-hund-5318960.webp'],
-    ['proyectos', 'Proyectos', 'Los procesos que hemos acompañado y las voces de quienes participaron.', 'pexels-cottonbro-7117276.webp'],
-    ['contacto', 'Contacto', '¿Tienes una pregunta o quieres colaborar? Escríbenos.', 'pexels-jadson-thomas-164235-542556.webp'],
+    ['servicios', oniria_t('Servicios'), oniria_t('Arteterapia individual, proyectos de arte comunitario y mediación artística, capacitaciones y diplomados.'), 'pexels-anete-lusina-31280577.webp'],
+    ['nosotras', oniria_t('Nosotras'), oniria_t('Nuestra historia, misión, visión y valores, y el equipo que hace posible Oniria.'), 'pexels-roberto-hund-5318960.webp'],
+    ['proyectos', oniria_t('Proyectos'), oniria_t('Los procesos que hemos acompañado y las voces de quienes participaron.'), 'pexels-cottonbro-7117276.webp'],
+    ['contacto', oniria_t('Contacto'), oniria_t('¿Tienes una pregunta o quieres colaborar? Escríbenos.'), 'pexels-jadson-thomas-164235-542556.webp'],
 ];
 ?>
 <main id="contenido">
     <section class="hero" aria-labelledby="hero-title">
         <div class="hero-inner">
             <div class="hero-copy">
-                <p class="frase">Consciencia creativa</p>
-                <h1 id="hero-title">Arte para transformar realidades</h1>
-                <p>Somos una organización mexicana que explora el encuentro entre las artes, la salud mental, la educación y los procesos comunitarios, desarrollando propuestas que responden a las particularidades de cada contexto desde una perspectiva transdisciplinaria.</p>
-                <p>A través de nuestro trabajo buscamos abrir posibilidades para la expresión, la reflexión, el diálogo y la acción, reconociendo las artes como espacios desde los que podemos elaborar nuestras experiencias, construir sentidos y relacionarnos de manera compleja con el mundo que habitamos.</p>
+                <p class="frase"><?php echo esc_html(oniria_t('Consciencia creativa')); ?></p>
+                <h1 id="hero-title"><?php echo esc_html(oniria_t('Arte para transformar realidades')); ?></h1>
+                <p><?php echo esc_html(oniria_t('Somos una organización mexicana que explora el encuentro entre las artes, la salud mental, la educación y los procesos comunitarios, desarrollando propuestas que responden a las particularidades de cada contexto desde una perspectiva transdisciplinaria.')); ?></p>
+                <p><?php echo esc_html(oniria_t('A través de nuestro trabajo buscamos abrir posibilidades para la expresión, la reflexión, el diálogo y la acción, reconociendo las artes como espacios desde los que podemos elaborar nuestras experiencias, construir sentidos y relacionarnos de manera compleja con el mundo que habitamos.')); ?></p>
                 <div class="hero-actions">
-                    <a class="button button-light" href="<?php echo esc_url(oniria_url('servicios')); ?>">Nuestros servicios</a>
-                    <a class="link-light" href="#resumen">Descubre Oniria</a>
+                    <a class="button button-light" href="<?php echo esc_url(oniria_url('servicios')); ?>"><?php echo esc_html(oniria_t('Nuestros servicios')); ?></a>
+                    <a class="link-light" href="#resumen"><?php echo esc_html(oniria_t('Descubre Oniria')); ?></a>
                 </div>
             </div>
             <div class="hero-collage" aria-hidden="true">
@@ -47,7 +47,7 @@ $paginas = [
         <?php get_template_part('parts/onda'); ?>
     </section>
 
-    <section class="section resumen" id="resumen" aria-label="Oniria en resumen">
+    <section class="section resumen" id="resumen" aria-label="<?php echo esc_attr(oniria_t('Oniria en resumen')); ?>">
         <dl class="resumen-grid">
             <?php foreach ($resumen as [$titulo, $texto, $mancha]) : ?>
                 <div style="--mancha:url('<?php echo esc_url(oniria_img($mancha)); ?>')">
@@ -56,13 +56,13 @@ $paginas = [
                 </div>
             <?php endforeach; ?>
         </dl>
-        <p class="deslizar" aria-hidden="true">Desliza →</p>
+        <p class="deslizar" aria-hidden="true"><?php echo esc_html(oniria_t('Desliza →')); ?></p>
     </section>
 
     <section class="section pilares" id="pilares" aria-labelledby="pilares-title">
         <div class="section-heading">
-            <p class="frase">Lo que nos mueve</p>
-            <h2 id="pilares-title">Nuestros pilares</h2>
+            <p class="frase"><?php echo esc_html(oniria_t('Lo que nos mueve')); ?></p>
+            <h2 id="pilares-title"><?php echo esc_html(oniria_t('Nuestros pilares')); ?></h2>
         </div>
         <div class="pilar-grid">
             <?php foreach ($pilares as [$titulo, $texto, $foto, $tono]) : ?>
@@ -75,21 +75,21 @@ $paginas = [
                 </article>
             <?php endforeach; ?>
         </div>
-        <p class="deslizar" aria-hidden="true">Desliza →</p>
+        <p class="deslizar" aria-hidden="true"><?php echo esc_html(oniria_t('Desliza →')); ?></p>
     </section>
 
-    <section class="cita-banda" aria-label="Cita">
+    <section class="cita-banda" aria-label="<?php echo esc_attr(oniria_t('Cita')); ?>">
         <img src="<?php echo esc_url(oniria_img('galeria/pexels-nuta-sorokina-11018834.webp')); ?>" alt="" loading="lazy">
         <figure>
-            <blockquote>“El arte no debería aumentar ni reforzar la desgracia humana, sino aliviarla. El deber del arte es concebir nuevos ideales y modos de percepción y experiencia y, por tanto, ensanchar y abrir los límites del mundo.”</blockquote>
+            <blockquote><?php echo esc_html(oniria_t('“El arte no debería aumentar ni reforzar la desgracia humana, sino aliviarla. El deber del arte es concebir nuevos ideales y modos de percepción y experiencia y, por tanto, ensanchar y abrir los límites del mundo.”')); ?></blockquote>
             <figcaption>Juhani Pallasmaa</figcaption>
         </figure>
     </section>
 
     <section class="section paginas" aria-labelledby="paginas-title">
         <div class="section-heading">
-            <p class="frase">Conoce Oniria</p>
-            <h2 id="paginas-title">Un espacio para crear, sentir y transformar</h2>
+            <p class="frase"><?php echo esc_html(oniria_t('Conoce Oniria')); ?></p>
+            <h2 id="paginas-title"><?php echo esc_html(oniria_t('Un espacio para crear, sentir y transformar')); ?></h2>
         </div>
         <div class="mosaico">
             <?php foreach ($paginas as [$slug, $titulo, $texto, $foto]) : ?>
@@ -98,7 +98,7 @@ $paginas = [
                     <span class="tesela-body">
                         <span class="tesela-titulo"><?php echo esc_html($titulo); ?></span>
                         <span class="tesela-texto"><?php echo esc_html($texto); ?></span>
-                        <span class="tesela-link">Ver más →</span>
+                        <span class="tesela-link"><?php echo esc_html(oniria_t('Ver más →')); ?></span>
                     </span>
                 </a>
             <?php endforeach; ?>
