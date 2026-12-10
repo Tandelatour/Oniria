@@ -1,5 +1,8 @@
 <?php
-/** Page Nosotras : historia, misión, visión, valores, equipo y cómo sumarse. */
+/**
+ * Page Nosotras : historia, misión, visión, valores y equipo.
+ * La section « Únete al equipo » (Colaboración, Servicio social) reviendra quand son contenu sera prêt.
+ */
 get_header();
 $equipo  = require __DIR__ . '/inc/equipo.php';
 $valores = ['Diversidad', 'Equidad', 'Solidaridad', 'Tolerancia', 'Compromiso', 'Comunidad', 'Libertad', 'Inclusión social', 'Justicia', 'Dignidad', 'Integridad', 'Transparencia', 'Creatividad', 'Respeto', 'Memoria', 'Cooperación'];
@@ -11,7 +14,8 @@ $acuarelas = ['watercolor-1.webp', 'watercolor-2.webp', 'watercolor-3.webp', 'wa
         'frase'  => 'Desde 2020',
         'titulo' => 'Nosotras',
         'intro'  => 'ONIRIA. Consciencia Creativa A.C. nace en 2020 en Xalapa, Veracruz.',
-        'imagen' => 'galeria/pexels-roberto-hund-5318960.webp',
+        'imagen' => 'galeria/pexels-hannah-barata-776560167-27865633.webp',
+        'estilo' => 'banda',
     ]); ?>
 
     <section class="section split" id="historia">
@@ -22,6 +26,13 @@ $acuarelas = ['watercolor-1.webp', 'watercolor-2.webp', 'watercolor-3.webp', 'wa
             <p>Aunado a ello, la suspensión de los espacios educativos y las nuevas condiciones para acceder al saber hicieron evidente la necesidad de explorar otras maneras de compartir y construir conocimiento de forma colectiva. Frente a este escenario, cobró importancia abrir espacios de encuentro y desarrollar propuestas creativas que permitieran dar continuidad a estos procesos aún en la virtualidad.</p>
             <p>En este contexto, las artes ocuparon un lugar central por sus posibilidades simbólicas, afectivas, relacionales y pedagógicas. Es a partir de estas cualidades que articulamos nuestras primeras acciones para responder a dichas exigencias, trazando un camino que se mantiene en continua escucha y movimiento.</p>
         </div>
+    </section>
+
+    <section class="section cita-sola" aria-label="Cita">
+        <figure>
+            <blockquote>“Mi arte es una manera de restablecer los vínculos que me unen al universo.”</blockquote>
+            <figcaption>Ana Mendieta</figcaption>
+        </figure>
     </section>
 
     <section class="section mision-vision">
@@ -63,13 +74,6 @@ $acuarelas = ['watercolor-1.webp', 'watercolor-2.webp', 'watercolor-3.webp', 'wa
         </div>
     </section>
 
-    <section class="section sumate" id="sumate">
-        <div class="section-heading"><h2>Únete al equipo</h2></div>
-        <div class="sumate-grid">
-            <article><h3>Colaboración</h3><p>Información próximamente.</p></article>
-            <article><h3>Servicio social</h3><p>Información próximamente.</p></article>
-        </div>
-    </section>
 
     <?php get_template_part('parts/cta'); ?>
 </main>

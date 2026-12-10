@@ -25,10 +25,12 @@ $c = oniria_contacto();
             <h2>Correo</h2>
             <p><a href="mailto:<?php echo esc_attr($c['correo']); ?>"><?php echo esc_html($c['correo']); ?></a></p>
         </article>
-        <article>
-            <h2>Nuestras redes</h2>
-            <?php get_template_part('parts/redes'); ?>
-        </article>
+        <?php if (array_filter($c['redes'])) : ?>
+            <article>
+                <h2>Nuestras redes</h2>
+                <?php get_template_part('parts/redes'); ?>
+            </article>
+        <?php endif; ?>
     </section>
 </main>
 <?php get_footer(); ?>

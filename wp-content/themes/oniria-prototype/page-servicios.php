@@ -10,6 +10,7 @@ $diplomados = require __DIR__ . '/inc/diplomados.php';
         'titulo' => 'Servicios',
         'intro'  => 'Acompañamos a personas, comunidades y organizaciones a través de las artes, en espacios presenciales y en línea.',
         'imagen' => 'galeria/pexels-anete-lusina-31280577.webp',
+        'estilo' => 'arco',
     ]); ?>
 
     <nav class="subnav" aria-label="Servicios">
@@ -28,7 +29,7 @@ $diplomados = require __DIR__ . '/inc/diplomados.php';
         </div>
     </section>
 
-    <section class="section split split-reverse" id="arte-comunitario">
+    <section class="section split split-reverse split-largo" id="arte-comunitario">
         <img class="split-img" src="<?php echo esc_url(oniria_img('galeria/pexels-hannah-barata-776560167-27865633.webp')); ?>" alt="" loading="lazy">
         <div class="prose">
             <h2>Desarrollo de proyectos sociales de Arte Comunitario y Mediación Artística</h2>
@@ -49,12 +50,17 @@ $diplomados = require __DIR__ . '/inc/diplomados.php';
         </div>
     </section>
 
-    <section class="section split" id="capacitaciones">
-        <img class="split-img" src="<?php echo esc_url(oniria_img('galeria/pexels-shvetsa-5642025.webp')); ?>" alt="" loading="lazy">
-        <div class="prose">
-            <h2>Capacitaciones a organizaciones</h2>
-            <p>Escuelas, empresas, asociaciones, colectivos, etc.</p>
-            <a class="button" href="<?php echo esc_url(oniria_url('contacto')); ?>">Solicitar información</a>
+    <section class="section" id="capacitaciones">
+        <div class="tarjeta-media">
+            <img src="<?php echo esc_url(oniria_img('galeria/pexels-shvetsa-5642025.webp')); ?>" alt="" loading="lazy">
+            <div class="tarjeta-media-body">
+                <p class="frase">Para equipos</p>
+                <h2>Capacitaciones a organizaciones</h2>
+                <ul class="etiquetas">
+                    <li>Escuelas</li><li>Empresas</li><li>Asociaciones</li><li>Colectivos</li>
+                </ul>
+                <a class="button" href="<?php echo esc_url(oniria_url('contacto')); ?>">Solicitar información</a>
+            </div>
         </div>
     </section>
 

@@ -35,7 +35,7 @@ get_header();
             </div>
             <?php the_posts_pagination(); ?>
         <?php else : ?>
-            <div class="section-heading"><h2>Próximamente</h2><p>Aún no hay artículos publicados.</p></div>
+            <div class="section-heading"><p class="frase">Muy pronto</p><h2>Nuestras primeras reflexiones</h2><p>Aquí compartiremos experiencias, procesos y noticias de Oniria.</p></div>
         <?php endif; ?>
     </section>
 </main>

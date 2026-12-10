@@ -19,7 +19,7 @@ $paginas = [
     ['servicios', 'Servicios', 'Arteterapia individual, proyectos de arte comunitario y mediación artística, capacitaciones y diplomados.', 'pexels-anete-lusina-31280577.webp'],
     ['nosotras', 'Nosotras', 'Nuestra historia, misión, visión y valores, y el equipo que hace posible Oniria.', 'pexels-roberto-hund-5318960.webp'],
     ['proyectos', 'Proyectos', 'Los procesos que hemos acompañado y las voces de quienes participaron.', 'pexels-cottonbro-7117276.webp'],
-    ['contacto', 'Contacto', '¿Tienes una pregunta o quieres colaborar? Escríbenos.', 'pexels-bobotaks-4583874.webp'],
+    ['contacto', 'Contacto', '¿Tienes una pregunta o quieres colaborar? Escríbenos.', 'pexels-jadson-thomas-164235-542556.webp'],
 ];
 ?>
 <main id="contenido">
@@ -36,12 +36,12 @@ $paginas = [
                 </div>
             </div>
             <div class="hero-collage" aria-hidden="true">
-                <img class="mancha mancha-1" src="<?php echo esc_url(oniria_img('watercolor-1.webp')); ?>" alt="">
+                <img class="mancha mancha-1" src="<?php echo esc_url(oniria_img('watercolor-2.webp')); ?>" alt="">
                 <img class="mancha mancha-2" src="<?php echo esc_url(oniria_img('watercolor-4.webp')); ?>" alt="">
                 <img class="mancha mancha-3" src="<?php echo esc_url(oniria_img('watercolor-3.webp')); ?>" alt="">
                 <img class="foto foto-1" src="<?php echo esc_url(oniria_img('galeria/pexels-cottonbro-7669343.webp')); ?>" alt="">
                 <img class="foto foto-2" src="<?php echo esc_url(oniria_img('galeria/pexels-emeverydayliving-9743882.webp')); ?>" alt="">
-                <img class="foto foto-3" src="<?php echo esc_url(oniria_img('galeria/pexels-oz-art-266259698-14724356.webp')); ?>" alt="">
+                <img class="foto foto-3" src="<?php echo esc_url(oniria_img('galeria/pexels-jonathanborba-4309869.webp')); ?>" alt="">
             </div>
         </div>
         <?php get_template_part('parts/onda'); ?>
@@ -79,7 +79,7 @@ $paginas = [
     </section>
 
     <section class="cita-banda" aria-label="Cita">
-        <img src="<?php echo esc_url(oniria_img('galeria/pexels-nur-demirbas-627769864-35151397.webp')); ?>" alt="" loading="lazy">
+        <img src="<?php echo esc_url(oniria_img('galeria/pexels-nuta-sorokina-11018834.webp')); ?>" alt="" loading="lazy">
         <figure>
             <blockquote>“El arte no debería aumentar ni reforzar la desgracia humana, sino aliviarla. El deber del arte es concebir nuevos ideales y modos de percepción y experiencia y, por tanto, ensanchar y abrir los límites del mundo.”</blockquote>
             <figcaption>Juhani Pallasmaa</figcaption>
@@ -105,16 +105,6 @@ $paginas = [
         </div>
     </section>
 
-    <section class="section citas" aria-label="Citas">
-        <figure>
-            <blockquote>“Mi arte es una manera de restablecer los vínculos que me unen al universo.”</blockquote>
-            <figcaption>Ana Mendieta</figcaption>
-        </figure>
-        <figure>
-            <blockquote>“El arte es la expresión suprema del ser humano.”</blockquote>
-            <figcaption>Isadora Duncan</figcaption>
-        </figure>
-    </section>
 
     <?php get_template_part('parts/cta'); ?>
 </main>
