@@ -5,6 +5,8 @@ get_header();
 <main id="contenido">
     <?php if (is_home()) : ?>
         <?php get_template_part('parts/page-hero', null, [
+        'tono'   => 'sage',
+        'frase'  => 'Bitácora',
             'titulo' => 'Blog',
             'intro'  => 'Reflexiones, experiencias y noticias de Oniria.',
             'imagen' => 'galeria/pexels-deeanacreates-1646953.webp',

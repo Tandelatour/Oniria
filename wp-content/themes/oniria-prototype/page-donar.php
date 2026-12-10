@@ -4,6 +4,8 @@ get_header();
 ?>
 <main id="contenido">
     <?php get_template_part('parts/page-hero', null, [
+        'tono'   => 'terracotta',
+        'frase'  => 'Súmate',
         'titulo' => 'Donar',
         'intro'  => 'Tu apoyo nos permite seguir abriendo espacios donde las artes acompañan, educan y transforman.',
         'imagen' => 'galeria/pexels-diva-plavalaguna-6146693.webp',

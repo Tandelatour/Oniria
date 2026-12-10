@@ -5,6 +5,8 @@ $c = oniria_contacto();
 ?>
 <main id="contenido">
     <?php get_template_part('parts/page-hero', null, [
+        'tono'   => 'slate',
+        'frase'  => 'Hablemos',
         'titulo' => 'Contacto',
         'intro'  => '¿Necesitas hacernos una pregunta o pedir información? Escríbenos, con gusto te respondemos.',
         'imagen' => 'galeria/pexels-bobotaks-4583874.webp',

@@ -5,6 +5,8 @@ $diplomados = require __DIR__ . '/inc/diplomados.php';
 ?>
 <main id="contenido">
     <?php get_template_part('parts/page-hero', null, [
+        'tono'   => 'teal',
+        'frase'  => 'Acompañar a través de las artes',
         'titulo' => 'Servicios',
         'intro'  => 'Acompañamos a personas, comunidades y organizaciones a través de las artes, en espacios presenciales y en línea.',
         'imagen' => 'galeria/pexels-anete-lusina-31280577.webp',

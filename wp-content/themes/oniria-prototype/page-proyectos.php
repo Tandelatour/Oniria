@@ -15,6 +15,8 @@ $galeria = [
 ?>
 <main id="contenido">
     <?php get_template_part('parts/page-hero', null, [
+        'tono'   => 'terracotta',
+        'frase'  => 'Lo que hemos creado',
         'titulo' => 'Proyectos',
         'intro'  => 'Los procesos que hemos acompañado y las voces de quienes participaron en ellos.',
         'imagen' => 'galeria/pexels-cottonbro-7117276.webp',

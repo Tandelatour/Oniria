@@ -7,6 +7,8 @@ $acuarelas = ['watercolor-1.webp', 'watercolor-2.webp', 'watercolor-3.webp', 'wa
 ?>
 <main id="contenido">
     <?php get_template_part('parts/page-hero', null, [
+        'tono'   => 'primary',
+        'frase'  => 'Desde 2020',
         'titulo' => 'Nosotras',
         'intro'  => 'ONIRIA. Consciencia Creativa A.C. nace en 2020 en Xalapa, Veracruz.',
         'imagen' => 'galeria/pexels-roberto-hund-5318960.webp',
