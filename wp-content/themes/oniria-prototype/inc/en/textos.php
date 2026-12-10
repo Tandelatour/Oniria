@@ -138,4 +138,13 @@ return [
     'Las artes abren posibilidades para sentir, pensar y transformar.' => 'The arts open up possibilities to feel, think and transform.',
     '¿Te interesa colaborar con Oniria, inscribirte a un diplomado o agendar una sesión?' => 'Would you like to collaborate with Oniria, enroll in a certificate program or book a session?',
     'Redes sociales' => 'Social media',
+
+    // Équipe : propositions de style
+    'Propuesta %d' => 'Option %d',
+    'Retrato en acuarela de %s' => 'Watercolour portrait of %s',
+    'Arco malva' => 'Mauve arch',
+    'Acuarela libre' => 'Free watercolour',
+    'Cuaderno salvia' => 'Sage notebook',
+    'Papel y cinta' => 'Paper and tape',
+    'Medalla dorada' => 'Gold medallion',
 ];

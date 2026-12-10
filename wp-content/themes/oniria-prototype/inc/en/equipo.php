@@ -3,7 +3,7 @@
 return [
     [
         'nombre' => 'Aleida Cuevas Vélez',
-        'foto'   => '',
+        'foto'   => 'aleida-cuevas.webp',
         'bio'    => [
             'I hold a degree in Psychology and a master’s in Health, Art and Community from the Universidad Veracruzana (Mexico). I also completed the postgraduate Expert in Counselling and Emotional Regulation through Art Therapy at the Universidad Autónoma de Madrid (Spain) and the Master’s in Art Therapy at the University of Girona (Spain). As part of my studies, I spent exchange periods in Nantes (France) and Arequipa (Peru), experiences that broadened the way I look at different realities and introduced me to new ways of making art.',
             'Alongside my studies, I have worked professionally as a photographer for 10 years. My work has been part of group exhibitions in Vietnam, Spain, South Africa and the United States. I especially enjoy accompanying community processes through photography, above all around identity and memory, which is why I am currently exploring the possibilities of conceptual portraiture and self-portraiture.',

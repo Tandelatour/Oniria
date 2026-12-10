@@ -1,7 +1,7 @@
 /*
 Theme Name: Oniria Prototype
 Description: Refonte locale du site Oniria : accueil, services, équipe, projets, contact, dons et blog.
-Version: 0.8.0
+Version: 0.9.0
 */
 
 /* VOICE   occasion, tendre et engagé : un atelier d'art-thérapie
@@ -264,12 +264,61 @@ h1,h2,h3 { font-family:var(--titulo); font-weight:500; letter-spacing:-.01em; li
 .valores-list li:nth-child(4n+3) { background:#f2ddd6; }
 .valores-list li:nth-child(4n) { background:#e7ecdd; }
 .equipo { background:var(--paper); }
-.equipo-grid { max-width:1320px; margin:auto; display:flex; flex-wrap:wrap; justify-content:center; gap:clamp(24px,3vw,40px); }
-.persona { flex:1 1 320px; max-width:420px; padding:clamp(24px,2.6vw,34px); border-radius:26px; background:var(--cream); }
-.persona-foto { width:140px; height:140px; margin-bottom:18px; border-radius:var(--blob-1); object-fit:cover; }
-.persona-inicial { display:grid; place-items:center; background:center/contain no-repeat; font-family:var(--phrase); font-size:84px; color:var(--ink); }
-.persona h3 { margin:0 0 12px; font-size:30px; }
+.equipo-grid { max-width:1180px; margin:auto; display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-start; gap:clamp(28px,3.4vw,48px); }
+.persona { position:relative; flex:1 1 340px; max-width:520px; padding:clamp(26px,2.8vw,38px); border-radius:26px; background:var(--cream); }
+.persona h3 { margin:0 0 12px; font-size:32px; }
+.persona-texto > p { margin:0 0 12px; }
 .persona details summary { color:var(--primary-deep); font-weight:500; cursor:pointer; }
+.persona-retrato { position:relative; margin:0 0 22px; }
+.persona-retrato img { width:100%; height:100%; object-fit:cover; object-position:50% 12%; }
+.persona-inicial { width:100%; height:100%; display:grid; place-items:center; background:center/68% no-repeat; font-family:var(--titulo); font-style:italic; font-size:88px; line-height:1; color:color-mix(in srgb,var(--ink) 82%,transparent); }
+.persona-propuesta { position:absolute; top:-13px; left:50%; z-index:2; margin:0; padding:3px 14px; border:1px solid color-mix(in srgb,var(--gold) 60%,transparent); border-radius:999px; font-size:12px; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; color:var(--slate-deep); background:var(--paper); transform:translateX(-50%); }
+
+/* 1. Arco malva : portrait dans une arche, lavis mauve poudré. */
+.persona--arco { text-align:center; background:linear-gradient(180deg,#efe4e8,var(--cream) 46%); }
+.persona--arco .persona-retrato { width:min(230px,70%); aspect-ratio:4/5; margin:6px auto 24px; overflow:hidden; border-radius:999px 999px 18px 18px; background:radial-gradient(120% 90% at 50% 30%,#f6eef1,#dcc6cf); box-shadow:inset 0 0 0 1px rgba(154,113,131,.25); }
+.persona--arco .persona-retrato::after { content:""; position:absolute; inset:8px; border:1px solid rgba(255,255,255,.7); border-radius:999px 999px 12px 12px; pointer-events:none; }
+.persona--arco h3::after { content:""; display:block; width:46px; height:1px; margin:14px auto 0; background:var(--gold); }
+.persona--arco .persona-texto > p { text-align:left; }
+
+/* 2. Acuarela libre : portrait sans cadre posé sur une tache d'aquarelle, papier blanc. */
+.persona--acuarela { background:#fffdfa; box-shadow:0 18px 50px rgba(52,40,48,.06); }
+.persona--acuarela .persona-retrato { width:min(270px,78%); aspect-ratio:1; margin:-8px auto 6px; }
+.persona--acuarela .persona-retrato::before { content:""; position:absolute; inset:-6% -14% 4% -14%; background:url('assets/images/watercolor-2.webp') center/contain no-repeat; opacity:.6; }
+.persona--acuarela .persona-retrato img { position:relative; object-fit:contain; object-position:50% 100%; }
+.persona--acuarela .persona-inicial { position:relative; }
+.persona--acuarela h3 { font-style:italic; font-size:36px; text-align:center; }
+.persona--acuarela h3::first-letter { color:var(--terracotta); }
+
+/* 3. Cuaderno salvia : fiche éditoriale en largeur, colonne sauge. */
+.persona--cuaderno { flex-basis:100%; max-width:1000px; display:grid; grid-template-columns:minmax(220px,36%) 1fr; padding:0; overflow:hidden; background:var(--cream); }
+.persona--cuaderno .persona-retrato { min-height:100%; margin:0; padding:36px 26px 0; display:flex; align-items:flex-end; justify-content:center; background:linear-gradient(170deg,#e9eedf,#cfd8c0); }
+.persona--cuaderno .persona-retrato img { width:min(280px,100%); height:auto; max-height:360px; object-fit:contain; object-position:50% 100%; }
+.persona--cuaderno .persona-inicial { width:min(240px,100%); height:300px; align-self:center; background-image:url('assets/images/watercolor-2.webp'); }
+.persona--cuaderno .persona-texto { padding:clamp(30px,3.6vw,52px); border-left:1px solid rgba(168,181,148,.5); }
+.persona--cuaderno h3 { padding-bottom:14px; border-bottom:1px solid var(--line); font-size:40px; }
+.persona--cuaderno .persona-propuesta { top:14px; left:18%; }
+
+/* 4. Papel y cinta : tirage papier, ruban rose poudré, légende manuscrite. */
+.persona--papel { padding:22px 22px 30px; border-radius:4px; background:#fffefb; box-shadow:0 2px 4px rgba(52,40,48,.05),0 22px 44px rgba(52,40,48,.1); transform:rotate(-1.2deg); }
+.persona--papel::before { content:""; position:absolute; top:-12px; left:50%; width:120px; height:28px; background:rgba(231,195,192,.78); transform:translateX(-50%) rotate(2deg); clip-path:polygon(3% 0,97% 4%,100% 100%,0 94%); }
+.persona--papel .persona-propuesta { top:22px; left:auto; right:22px; transform:none; }
+.persona--papel .persona-retrato { aspect-ratio:5/4; margin:0 0 6px; overflow:hidden; background:linear-gradient(180deg,#fbf3f1,#fff); }
+.persona--papel .persona-retrato img { object-fit:contain; object-position:50% 100%; }
+.persona--papel .persona-inicial { background-image:url('assets/images/watercolor-1.webp'); background-size:48%; opacity:.85; }
+.persona--papel h3 { margin:6px 0 18px; font-family:var(--phrase); font-size:46px; font-weight:400; line-height:1.05; text-align:center; color:var(--primary-deep); }
+.persona--papel .persona-texto { padding:0 10px; }
+
+/* 5. Medalla dorada : portrait rond, double filet doré, terre cuite. */
+.persona--medalla { text-align:center; background:var(--cream); border:1px solid rgba(197,163,106,.35); }
+.persona--medalla .persona-retrato { width:190px; height:190px; margin:10px auto 26px; overflow:hidden; border-radius:50%; background:radial-gradient(circle at 50% 35%,#f7e7df,#e8c2b3); box-shadow:0 0 0 1px var(--gold),0 0 0 9px var(--cream),0 0 0 10px rgba(197,163,106,.7); }
+.persona--medalla .persona-retrato img { object-position:50% 14%; transform:scale(1.08); transform-origin:50% 20%; }
+.persona--medalla .persona-inicial { color:var(--terracotta-deep); }
+.persona--medalla h3 { font-size:26px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; }
+.persona--medalla h3::before { content:"✦"; display:block; margin-bottom:8px; font-size:13px; color:var(--gold); }
+.persona--medalla .persona-texto > p { text-align:left; }
+.persona--medalla details summary { color:var(--terracotta-deep); }
+
 .sumate-grid { max-width:900px; margin:auto; display:grid; grid-template-columns:1fr 1fr; gap:24px; text-align:center; }
 .sumate-grid article { padding:34px; border-radius:26px; background:var(--paper); }
 .sumate-grid h3 { margin:0 0 10px; font-size:30px; }
@@ -439,11 +488,24 @@ a.red:hover,a.red:focus { color:var(--cream); background:var(--primary-deep); }
   .mision-vision p { font-size:17px; }
   .valores-list { gap:8px; }
   .valores-list li { padding:8px 16px; font-size:16px; }
-  .persona { display:grid; grid-template-columns:72px 1fr; column-gap:16px; align-items:center; padding:22px; }
-  .persona-foto,.persona-inicial { grid-row:1; width:72px; height:72px; margin:0; font-size:46px; }
-  .persona h3 { grid-row:1; margin:0; font-size:26px; }
-  .persona > p,.persona details { grid-column:1 / -1; }
-  .persona > p { margin:16px 0 10px; font-size:15px; }
+  .equipo-grid { gap:34px; }
+  .persona { padding:26px 22px; }
+  .persona h3 { font-size:28px; }
+  .persona-texto > p { font-size:15px; }
+  .persona-inicial { font-size:70px; }
+  .persona--arco .persona-retrato { width:180px; }
+  .persona--acuarela .persona-retrato { width:220px; }
+  .persona--cuaderno { grid-template-columns:1fr; padding:0; }
+  .persona--cuaderno .persona-retrato { padding-top:34px; }
+  .persona--cuaderno .persona-retrato img { width:230px; max-height:280px; }
+  .persona--cuaderno .persona-inicial { height:230px; }
+  .persona--cuaderno .persona-texto { padding:26px 22px; border-left:0; border-top:1px solid rgba(168,181,148,.5); }
+  .persona--cuaderno h3 { font-size:32px; }
+  .persona--cuaderno .persona-propuesta { top:12px; left:50%; }
+  .persona--papel { padding:18px 16px 24px; }
+  .persona--papel h3 { font-size:40px; }
+  .persona--medalla .persona-retrato { width:160px; height:160px; }
+  .persona--medalla h3 { font-size:22px; }
   .sumate-grid { grid-template-columns:1fr; gap:14px; }
   .contacto-grid { grid-template-columns:1fr; gap:12px; }
   .contacto-grid article { padding:22px; }

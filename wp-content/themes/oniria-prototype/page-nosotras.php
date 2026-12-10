@@ -6,7 +6,21 @@
 get_header();
 $equipo  = oniria_datos('equipo');
 $valores = [oniria_t('Diversidad'), oniria_t('Equidad'), oniria_t('Solidaridad'), oniria_t('Tolerancia'), oniria_t('Compromiso'), oniria_t('Comunidad'), oniria_t('Libertad'), oniria_t('Inclusión social'), oniria_t('Justicia'), oniria_t('Dignidad'), oniria_t('Integridad'), oniria_t('Transparencia'), oniria_t('Creatividad'), oniria_t('Respeto'), oniria_t('Memoria'), oniria_t('Cooperación')];
-$acuarelas = ['watercolor-1.webp', 'watercolor-2.webp', 'watercolor-3.webp', 'watercolor-4.webp'];
+
+/*
+ * Présentation de l'équipe : une proposition de style par personne, pour choisir.
+ * Une fois le style choisi, mettre ce seul style dans $estilos (ex. ['arco'])
+ * et passer $mostrar_propuestas à false pour retirer les étiquettes.
+ */
+$estilos = ['arco', 'acuarela', 'cuaderno', 'papel', 'medalla'];
+$mostrar_propuestas = count($estilos) > 1;
+$nombres_estilos = [
+    'arco'     => oniria_t('Arco malva'),
+    'acuarela' => oniria_t('Acuarela libre'),
+    'cuaderno' => oniria_t('Cuaderno salvia'),
+    'papel'    => oniria_t('Papel y cinta'),
+    'medalla'  => oniria_t('Medalla dorada'),
+];
 ?>
 <main id="contenido">
     <?php get_template_part('parts/page-hero', null, [
@@ -56,19 +70,27 @@ $acuarelas = ['watercolor-1.webp', 'watercolor-2.webp', 'watercolor-3.webp', 'wa
     <section class="section equipo" id="equipo">
         <div class="section-heading"><h2><?php echo esc_html(oniria_t('Equipo')); ?></h2></div>
         <div class="equipo-grid">
-            <?php foreach ($equipo as $i => $persona) : ?>
-                <article class="persona">
-                    <?php if ($persona['foto']) : ?>
-                        <img class="persona-foto" src="<?php echo esc_url(oniria_img('equipo/' . $persona['foto'])); ?>" alt="" loading="lazy">
-                    <?php else : ?>
-                        <div class="persona-foto persona-inicial" style="background-image:url('<?php echo esc_url(oniria_img($acuarelas[$i % 4])); ?>')" aria-hidden="true"><?php echo esc_html(mb_substr($persona['nombre'], 0, 1)); ?></div>
+            <?php foreach ($equipo as $i => $persona) :
+                $estilo = $estilos[$i % count($estilos)]; ?>
+                <article class="persona persona--<?php echo esc_attr($estilo); ?>">
+                    <?php if ($mostrar_propuestas) : ?>
+                        <p class="persona-propuesta"><?php echo esc_html(sprintf(oniria_t('Propuesta %d'), $i % count($estilos) + 1) . ' · ' . $nombres_estilos[$estilo]); ?></p>
                     <?php endif; ?>
-                    <h3><?php echo esc_html($persona['nombre']); ?></h3>
-                    <p><?php echo esc_html($persona['bio'][0]); ?></p>
-                    <details>
-                        <summary><?php echo esc_html(oniria_t('Leer más')); ?></summary>
-                        <?php foreach (array_slice($persona['bio'], 1) as $p) : ?><p><?php echo esc_html($p); ?></p><?php endforeach; ?>
-                    </details>
+                    <div class="persona-retrato">
+                        <?php if ($persona['foto']) : ?>
+                            <img src="<?php echo esc_url(oniria_img('equipo/' . $persona['foto'])); ?>" alt="<?php echo esc_attr(sprintf(oniria_t('Retrato en acuarela de %s'), $persona['nombre'])); ?>" loading="lazy">
+                        <?php else : ?>
+                            <span class="persona-inicial" aria-hidden="true"><?php echo esc_html(mb_substr($persona['nombre'], 0, 1)); ?></span>
+                        <?php endif; ?>
+                    </div>
+                    <div class="persona-texto">
+                        <h3><?php echo esc_html($persona['nombre']); ?></h3>
+                        <p><?php echo esc_html($persona['bio'][0]); ?></p>
+                        <details>
+                            <summary><?php echo esc_html(oniria_t('Leer más')); ?></summary>
+                            <?php foreach (array_slice($persona['bio'], 1) as $p) : ?><p><?php echo esc_html($p); ?></p><?php endforeach; ?>
+                        </details>
+                    </div>
                 </article>
             <?php endforeach; ?>
         </div>

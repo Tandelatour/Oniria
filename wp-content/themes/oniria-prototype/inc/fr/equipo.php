@@ -3,7 +3,7 @@
 return [
     [
         'nombre' => 'Aleida Cuevas Vélez',
-        'foto'   => '',
+        'foto'   => 'aleida-cuevas.webp',
         'bio'    => [
             'Je suis diplômée en psychologie et titulaire d’un master en Santé, Art et Communauté de l’Université Veracruzana (Mexique). J’ai également suivi le diplôme d’Experte en Counselling et Régulation émotionnelle par l’art-thérapie à l’Université autonome de Madrid (Espagne) et le Master en art-thérapie de l’Université de Gérone (Espagne). Au cours de ma formation, j’ai fait des séjours de mobilité à Nantes (France) et à Arequipa (Pérou), des expériences qui m’ont permis d’élargir mon regard sur différentes réalités et de découvrir d’autres manières de faire de l’art.',
             'En parallèle, je suis photographe professionnelle depuis 10 ans. Mon travail a fait partie d’expositions collectives au Vietnam, en Espagne, en Afrique du Sud et aux États-Unis. J’aime beaucoup accompagner les démarches communautaires par la photographie, surtout autour de l’identité et de la mémoire ; c’est pourquoi j’explore aujourd’hui les possibilités du portrait et de l’autoportrait conceptuels.',
