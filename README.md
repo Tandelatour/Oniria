@@ -1,10 +1,10 @@
 # Oniria
 
-Environnement WordPress local pour prÃ©parer la refonte du site Oniria. Le ZIP dâ€™hÃ©bergement fournit les thÃ¨mes, les extensions et les mÃ©dias. Les pages, les menus, les rÃ©glages et les mises en page Elementor rÃ©sident dans la base de donnÃ©es du site. Il faut un export SQL de cette base pour travailler Ã  partir du site existant.
+Environnement WordPress local pour préparer la refonte du site Oniria. Le ZIP d’hébergement fournit les thèmes, les extensions et les médias. Les pages, les menus, les réglages et les mises en page Elementor résident dans la base de données du site. Il faut un export SQL de cette base pour travailler à partir du site existant.
 
-## PrÃ©parer le projet sur Windows
+## Préparer le projet sur Windows
 
-PrÃ©requis : Python 3, Git et Docker Desktop en mode conteneurs Linux.
+Prérequis : Python 3, Git et Docker Desktop en mode conteneurs Linux.
 
 ```powershell
 git clone https://github.com/Tandelatour/Oniria.git
@@ -13,22 +13,22 @@ python .\prepare-local.py "$env:USERPROFILE\Downloads\Oniria-public_html.zip"
 docker compose up -d
 ```
 
-Le script extrait les thÃ¨mes et extensions du ZIP, ainsi que les mÃ©dias et les fichiers Elementor, dans `wp-content`. Il Ã©carte les caches, les modules Hostinger et le PHP du dossier des mÃ©dias. Docker fournit le cÅ“ur de WordPress et sa propre configuration de base de donnÃ©es.
+Le script extrait les thèmes et extensions du ZIP, ainsi que les médias et les fichiers Elementor, dans `wp-content`. Lance-le avant le premier démarrage de Docker. Il écarte les caches, les modules Hostinger et le PHP du dossier des médias. Docker fournit le cœur de WordPress et sa propre configuration de base de données.
 
-Sans export SQL, ouvre [lâ€™installation locale](http://127.0.0.1:8080/wp-admin/install.php) pour repartir sur un site vierge. Pour restaurer le site existant, utilise une base locale vide et passe directement Ã  lâ€™Ã©tape ci-dessous.
+Sans export SQL, ouvre [l’installation locale](http://127.0.0.1:8080/wp-admin/install.php) pour repartir sur un site vierge. Pour restaurer le site existant, utilise une base locale vide et passe directement à l’étape ci-dessous.
 
 ## Restaurer le site existant
 
-Dans hPanel, ouvre phpMyAdmin sur la base Oniria et exporte toutes les tables au format SQL. DÃ©compresse le fichier si nÃ©cessaire et place-le dans `.local/oniria.sql`. Le SQL peut contenir des comptes et des donnÃ©es personnelles du site.
+Dans hPanel, ouvre phpMyAdmin sur la base Oniria et exporte toutes les tables au format SQL. Décompresse le fichier si nécessaire et place-le dans `.local/oniria.sql`. Le SQL peut contenir des comptes et des données personnelles du site.
 
-ExÃ©cute ces commandes dans le dossier du projet une fois WordPress dÃ©marrÃ© par Docker.
+Exécute ces commandes dans le dossier du projet une fois WordPress démarré par Docker.
 
 ```powershell
 docker compose cp .local/oniria.sql db:/tmp/oniria.sql
 docker compose exec -T db sh -c 'mariadb -u"$MARIADB_USER" -p"$MARIADB_PASSWORD" "$MARIADB_DATABASE" < /tmp/oniria.sql && rm /tmp/oniria.sql'
 ```
 
-RÃ©cupÃ¨re lâ€™URL dâ€™origine Ã  partir de la table des options, vÃ©rifie le remplacement proposÃ©, puis applique-le.
+Récupère l’URL d’origine à partir de la table des options, vérifie le remplacement proposé, puis applique-le.
 
 ```powershell
 $ancienneUrl = (docker compose run --rm cli option get siteurl --skip-plugins --skip-themes).Trim()
@@ -37,8 +37,8 @@ docker compose run --rm cli search-replace $ancienneUrl $locale --all-tables-wit
 docker compose run --rm cli search-replace $ancienneUrl $locale --all-tables-with-prefix --skip-columns=guid --skip-plugins --skip-themes
 ```
 
-Si `home` et `siteurl` avaient des adresses diffÃ©rentes en production, vÃ©rifie aussi la valeur de `home`. Connecte-toi ensuite Ã  [lâ€™administration locale](http://127.0.0.1:8080/wp-admin/), rÃ©gÃ©nÃ¨re les fichiers Elementor et vÃ©rifie les pages et les menus clÃ©s. Lâ€™export SQL, les mÃ©dias et les extensions importÃ©es restent sur la machine.
+Si `home` et `siteurl` avaient des adresses différentes en production, vérifie aussi la valeur de `home`. Connecte-toi ensuite à [l’administration locale](http://127.0.0.1:8080/wp-admin/), régénère les fichiers Elementor et vérifie les pages et les menus clés. L’export SQL, les médias et les extensions importées restent sur la machine.
 
 ## Reprendre la refonte dans Claude Code ou Codex
 
-Ouvre le dossier `Oniria` comme projet. Les thÃ¨mes et extensions dÃ©veloppÃ©s pour Oniria vont dans `wp-content/themes/oniria-*` et `wp-content/plugins/oniria-*` afin que Git suive leur code. Pour des changements effectuÃ©s dans Elementor, exporte les modÃ¨les utiles Ã  la refonte depuis lâ€™administration locale et rÃ©vise leur contenu avant de les versionner.
+Ouvre le dossier `Oniria` comme projet. Les thèmes et extensions développés pour Oniria vont dans `wp-content/themes/oniria-*` et `wp-content/plugins/oniria-*` afin que Git suive leur code. Pour des changements effectués dans Elementor, exporte les modèles utiles à la refonte depuis l’administration locale et révise leur contenu avant de les versionner.

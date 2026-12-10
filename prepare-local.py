@@ -17,7 +17,7 @@ def import_archive(archive_path):
         dir=ROOT, prefix=".oniria-import-"
     ) as stage:
         if "wp-includes/version.php" not in archive.namelist():
-            raise ValueError("Le ZIP doit contenir les fichiers WordPress Ã  sa racine.")
+            raise ValueError("Le ZIP doit contenir les fichiers WordPress à sa racine.")
 
         staged = Path(stage)
         destinations = set()
@@ -54,13 +54,13 @@ def import_archive(archive_path):
             count += 1
 
         if not destinations:
-            raise ValueError("Aucun fichier WordPress utilisable trouvÃ©.")
+            raise ValueError("Aucun fichier WordPress utilisable trouvé.")
 
         content = ROOT / "wp-content"
         for group in sorted(destinations):
             target = content / group
             if target.exists() or target.is_symlink():
-                raise FileExistsError(f"Le dossier {group} existe dÃ©jÃ  dans wp-content.")
+                raise FileExistsError(f"Le dossier {group} existe déjà dans wp-content.")
 
         moved = []
         try:
@@ -74,7 +74,7 @@ def import_archive(archive_path):
                 (content / group).rename(staged / group)
             raise
 
-        print(f"{count} fichiers importÃ©s localement dans {content}")
+        print(f"{count} fichiers importés localement dans {content}")
 
 
 if __name__ == "__main__":
