@@ -3,7 +3,7 @@
  * Oniria Prototype — réglages du thème, navigation et pages du site.
  */
 
-const ONIRIA_VERSION = '0.6.0';
+const ONIRIA_VERSION = '0.6.1';
 
 add_action('wp_enqueue_scripts', function () {
     wp_enqueue_style('oniria-fonts', 'https://fonts.googleapis.com/css2?family=Italianno&family=Jost:wght@300;400;500&display=swap', [], null);
@@ -94,3 +94,12 @@ add_action('admin_init', function () {
         oniria_crear_paginas();
     }
 });
+
+/**
+ * Le site en ligne a l'extension « Ultimate Addons for Elementor » (header-footer-elementor),
+ * dont les modèles d'en-tête et de pied de page Elementor remplacent ceux du thème.
+ * Le thème fournit les siens : on désactive ceux de l'extension.
+ */
+add_filter('hfe_header_enabled', '__return_false', 99);
+add_filter('hfe_footer_enabled', '__return_false', 99);
+add_filter('hfe_before_footer_enabled', '__return_false', 99);
