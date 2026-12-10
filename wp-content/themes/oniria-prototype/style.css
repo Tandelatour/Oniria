@@ -319,7 +319,7 @@ a.red:hover,a.red:focus { color:var(--cream); background:var(--primary-deep); }
   /* Héros d'accueil : titre, collage compact, texte, boutons pleine largeur */
   .hero { padding:calc(var(--header-h) + 28px) 20px 84px !important; }
   .hero-copy { display:contents; }
-  .hero-inner { display:flex; flex-direction:column; gap:0; }
+  .hero-inner { display:flex; flex-direction:column; align-items:stretch; gap:0; }
   .hero .frase { order:1; font-size:36px; text-align:left; }
   .hero h1 { order:2; margin-bottom:8px; font-size:46px; }
   .hero-collage { order:3; width:88%; max-width:330px; margin:8px auto 26px; }
