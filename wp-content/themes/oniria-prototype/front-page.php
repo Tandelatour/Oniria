@@ -18,7 +18,6 @@ $pilares = [
 $paginas = [
     ['servicios', 'Servicios', 'Arteterapia individual, proyectos de arte comunitario y mediación artística, capacitaciones y diplomados.', 'pexels-anete-lusina-31280577.webp'],
     ['nosotras', 'Nosotras', 'Nuestra historia, misión, visión y valores, y el equipo que hace posible Oniria.', 'pexels-roberto-hund-5318960.webp'],
-    ['proyectos', 'Proyectos', 'Los procesos que hemos acompañado y las voces de quienes participaron.', 'pexels-cottonbro-7117276.webp'],
     ['contacto', 'Contacto', '¿Tienes una pregunta o quieres colaborar? Escríbenos.', 'pexels-jadson-thomas-164235-542556.webp'],
 ];
 ?>
