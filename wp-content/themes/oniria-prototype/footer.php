@@ -1,18 +1,24 @@
 <?php
-/** Pied de page commun : coordonnées et réseaux. */
+/** Pied de page commun : paysage aquarelle en entier, réseaux, localisation et coordonnées. */
 $c = oniria_contacto();
 ?>
 <footer class="site-footer">
-    <div class="footer-brand">
-        <strong>Oniria · Consciencia Creativa A.C.</strong>
-        <span><?php echo esc_html($c['lugar']); ?></span>
+    <div class="footer-paisaje">
+        <img src="<?php echo esc_url(oniria_img('watercolor-landscape.webp')); ?>" alt="" width="2170" height="725">
+        <div class="footer-info">
+            <?php get_template_part('parts/redes'); ?>
+            <div class="footer-dato">
+                <strong>Localización</strong>
+                <span><?php echo esc_html($c['lugar']); ?></span>
+            </div>
+            <div class="footer-dato">
+                <strong>Contacto</strong>
+                <a href="tel:<?php echo esc_attr(preg_replace('/[^+0-9]/', '', $c['telefono'])); ?>"><?php echo esc_html($c['telefono']); ?></a>
+                <a href="mailto:<?php echo esc_attr($c['correo']); ?>"><?php echo esc_html($c['correo']); ?></a>
+            </div>
+        </div>
     </div>
-    <div class="footer-contact">
-        <a href="tel:<?php echo esc_attr(preg_replace('/[^+0-9]/', '', $c['telefono'])); ?>"><?php echo esc_html($c['telefono']); ?></a>
-        <a href="mailto:<?php echo esc_attr($c['correo']); ?>"><?php echo esc_html($c['correo']); ?></a>
-    </div>
-    <?php get_template_part('parts/redes'); ?>
-    <span class="footer-copy">© <?php echo esc_html(wp_date('Y')); ?> Oniria</span>
+    <p class="footer-copy">© <?php echo esc_html(wp_date('Y')); ?> Oniria · Consciencia Creativa A.C.</p>
 </footer>
 <?php wp_footer(); ?>
 </body>
