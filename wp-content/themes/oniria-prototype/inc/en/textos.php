@@ -142,9 +142,13 @@ return [
     // Équipe : propositions de style
     'Propuesta %d' => 'Option %d',
     'Retrato en acuarela de %s' => 'Watercolour portrait of %s',
-    'Arco malva' => 'Mauve arch',
     'Acuarela libre' => 'Free watercolour',
-    'Cuaderno salvia' => 'Sage notebook',
-    'Papel y cinta' => 'Paper and tape',
     'Medalla dorada' => 'Gold medallion',
+    'Libreta con páginas' => 'Turning pages',
+    'Texto que se desliza' => 'Scrolling text',
+    'Ventana de lectura' => 'Reading window',
+    'Cerrar' => 'Close',
+    'Biografía de %s' => 'Biography of %s',
+    'Página anterior' => 'Previous page',
+    'Página siguiente' => 'Next page',
 ];
