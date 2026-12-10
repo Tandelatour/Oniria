@@ -1,9 +1,9 @@
-// Fiches de l'équipe en petit carnet. Page 0 : la couverture percée d'un grand trou rond ;
-// page 1 : portrait aquarelle et début de la bio ; pages suivantes : texte seul, nom en petit en haut.
+// Fiches de l'équipe en petit carnet. Page 0 : la couverture percée d'un trou rond, avec le nom
+// et le début de la bio ; page 1 : portrait aquarelle et suite du texte ; pages suivantes : texte seul.
+// Le texte est une seule colonne calée sur une grille de lignes : chaque page en montre une fenêtre.
 // À chaque page, la fiche entière tourne comme une feuille de papier (courbure, ombre, dos de la page).
 // Sans JavaScript, pas de couverture : la bio défile dans la fiche.
 
-const GAP = 40;
 const BANDES = 10;
 const DUREE = 1150;
 const calme = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -87,24 +87,13 @@ function animer(feuille, de, a, fin) {
   requestAnimationFrame(pas);
 }
 
-/** Copie inerte de la fiche ; sur la couverture, on retire l'intérieur pour voir à travers le trou. */
-function copier(fiche, couverture) {
+/** Copie inerte de la fiche, pour la feuille qui tourne. */
+function copier(fiche) {
   const c = fiche.cloneNode(true);
   c.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
   c.removeAttribute('aria-labelledby');
   c.inert = true;
   c.classList.add('is-copie');
-  if (couverture) {
-    // Le trou traverse toute la feuille : on y voit la page suivante.
-    c.querySelector('.persona-bio')?.style.setProperty('visibility', 'hidden');
-    const anneau = fiche.querySelector('.persona-anillo').getBoundingClientRect();
-    const cadre = fiche.getBoundingClientRect();
-    const r = anneau.width / 2;
-    const x = anneau.left - cadre.left + r;
-    const y = anneau.top - cadre.top + r;
-    const fond = getComputedStyle(fiche).backgroundColor;
-    c.style.background = `radial-gradient(circle ${r}px at ${x}px ${y}px, transparent ${r - 0.5}px, ${fond} ${r}px)`;
-  }
   return c;
 }
 
@@ -123,18 +112,27 @@ document.querySelectorAll('.persona-hojas').forEach((hojas) => {
   hojas.after(nav);
   hojas.classList.add('is-paginado');
 
-  let page = 0; // 0 : couverture ; n : n-ième page de texte
-  let total = 1; // pages de texte
-  let enCours = false;
+  let page = 0; // 0 : couverture ; 1 : portrait ; ensuite texte seul
+  let total = 1;
+  let ligne = 26;
+  let debuts = [0];
+  let lignes = [1, 1, 1];
 
-  const etat = (n) => {
-    texte.style.transform = `translateX(${-Math.max(0, n - 1) * (bio.clientWidth + GAP)}px)`;
-    numero.textContent = n ? `${n} / ${total}` : '';
-    prev.disabled = n === 0;
-    next.disabled = n === total;
+  const classes = (n) => {
     fiche.classList.toggle('is-abierta', n > 0);
     fiche.classList.toggle('is-continuacion', n > 1);
   };
+  const etat = (n) => {
+    classes(n);
+    const type = Math.min(n, 2);
+    bio.style.flex = 'none';
+    bio.style.height = `${lignes[type] * ligne}px`;
+    texte.style.transform = `translateY(${-debuts[n] * ligne}px)`;
+    numero.textContent = `${n + 1} / ${total}`;
+    prev.disabled = n === 0;
+    next.disabled = n === total - 1;
+  };
+  let enCours = false;
 
   const tourner = (n) => {
     n = Math.max(0, Math.min(total, n));
@@ -151,24 +149,35 @@ document.querySelectorAll('.persona-hojas').forEach((hojas) => {
     };
     if (n > avant) {
       // La page actuelle se soulève et tourne vers la gauche ; la suivante est déjà dessous.
-      const f = creerFeuille(fiche, copier(fiche, avant === 0));
+      const f = creerFeuille(fiche, copier(fiche));
       etat(n);
       animer(f, 0, 1, fini(f));
     } else {
       // La page précédente revient de la gauche et se pose sur la page actuelle.
       etat(n);
-      const copie = copier(fiche, n === 0);
+      const copie = copier(fiche);
       etat(avant);
       const f = creerFeuille(fiche, copie);
       animer(f, 1, 0, fini(f));
     }
   };
 
+  // Lignes visibles pour chaque sorte de page, puis début de chaque page dans le texte.
   const layout = () => {
-    texte.style.columnWidth = `${bio.clientWidth}px`;
-    texte.style.columnGap = `${GAP}px`;
-    total = Math.max(1, Math.round((texte.scrollWidth + GAP) / (bio.clientWidth + GAP)));
-    page = Math.min(page, total);
+    if (enCours) return;
+    ligne = parseFloat(getComputedStyle(bio).lineHeight) || 26;
+    bio.style.flex = '';
+    bio.style.height = '';
+    lignes = [0, 1, 2].map((t) => { classes(t); return Math.max(1, Math.floor(bio.clientHeight / ligne)); });
+    const totalLignes = Math.round(texte.scrollHeight / ligne);
+    debuts = [0];
+    let fin = lignes[0];
+    while (fin < totalLignes) {
+      debuts.push(fin);
+      fin += lignes[Math.min(debuts.length - 1, 2)];
+    }
+    total = debuts.length;
+    page = Math.min(page, total - 1);
     etat(page);
   };
 
@@ -188,5 +197,6 @@ document.querySelectorAll('.persona-hojas').forEach((hojas) => {
 
   layout();
   document.fonts?.ready.then(layout);
-  new ResizeObserver(layout).observe(bio);
+  let largeur = 0;
+  new ResizeObserver(() => { if (hojas.clientWidth !== largeur) { largeur = hojas.clientWidth; layout(); } }).observe(hojas);
 });

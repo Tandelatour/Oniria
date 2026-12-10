@@ -9,9 +9,9 @@ $valores = [oniria_t('Diversidad'), oniria_t('Equidad'), oniria_t('Solidaridad')
 
 /*
  * Fiches de l'équipe en petit carnet (assets/js/equipo.js) :
- * couverture percée d'un grand trou rond (médaille dorée) qui laisse voir le portrait ;
- * page 1 : portrait aquarelle en entier et début de la bio ; pages suivantes : texte seul,
- * avec le nom en petit en haut. Chaque page tourne comme une feuille de papier.
+ * couverture percée d'un trou rond (médaille dorée) qui laisse voir le portrait, avec le nom
+ * et le début de la bio ; page 1 : portrait aquarelle en entier et suite du texte ;
+ * pages suivantes : texte seul, nom en petit en haut. Chaque page tourne comme une feuille de papier.
  */
 
 /** Retrato aquarelle, ou monogramme (prénom + premier nom de famille) s'il n'y a pas encore de photo. */
@@ -78,19 +78,20 @@ function oniria_retrato(array $persona): void
                 <article class="persona" aria-labelledby="<?php echo esc_attr($id); ?>">
                     <div class="persona-hojas" tabindex="0" role="region" aria-label="<?php echo esc_attr(sprintf(oniria_t('Biografía de %s'), $persona['nombre'])); ?>" data-anterior="<?php echo esc_attr(oniria_t('Página anterior')); ?>" data-siguiente="<?php echo esc_attr(oniria_t('Página siguiente')); ?>">
                         <h3 class="persona-titulillo" id="<?php echo esc_attr($id); ?>"><?php echo esc_html($persona['nombre']); ?></h3>
-                        <div class="persona-bio">
-                            <div class="persona-bio-texto">
-                                <div class="persona-interior">
-                                    <div class="persona-retrato"><?php oniria_retrato($persona); ?></div>
-                                    <p class="persona-nombre" aria-hidden="true"><?php echo esc_html($persona['nombre']); ?></p>
-                                </div>
-                                <?php foreach ($persona['bio'] as $p) : ?><p><?php echo esc_html($p); ?></p><?php endforeach; ?>
+                        <div class="persona-cabecera">
+                            <div class="persona-interior">
+                                <div class="persona-retrato"><?php oniria_retrato($persona); ?></div>
+                                <p class="persona-nombre" aria-hidden="true"><?php echo esc_html($persona['nombre']); ?></p>
+                            </div>
+                            <div class="persona-portada" aria-hidden="true">
+                                <span class="persona-anillo"></span>
+                                <p class="persona-portada-nombre"><?php echo esc_html($persona['nombre']); ?></p>
                             </div>
                         </div>
-                        <div class="persona-portada" aria-hidden="true">
-                            <span class="persona-anillo"></span>
-                            <p class="persona-portada-nombre"><?php echo esc_html($persona['nombre']); ?></p>
-                            <p class="persona-portada-abrir"><?php echo esc_html(oniria_t('Abrir el cuaderno')); ?></p>
+                        <div class="persona-bio">
+                            <div class="persona-bio-texto">
+                                <?php foreach ($persona['bio'] as $p) : ?><p><?php echo esc_html($p); ?></p><?php endforeach; ?>
+                            </div>
                         </div>
                     </div>
                 </article>
