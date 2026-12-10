@@ -56,6 +56,7 @@ $paginas = [
                 </div>
             <?php endforeach; ?>
         </dl>
+        <p class="deslizar" aria-hidden="true">Desliza →</p>
     </section>
 
     <section class="section pilares" id="pilares" aria-labelledby="pilares-title">
@@ -74,6 +75,7 @@ $paginas = [
                 </article>
             <?php endforeach; ?>
         </div>
+        <p class="deslizar" aria-hidden="true">Desliza →</p>
     </section>
 
     <section class="cita-banda" aria-label="Cita">
