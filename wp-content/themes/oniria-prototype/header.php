@@ -1,6 +1,6 @@
 <?php
 /** En-tête commun : barre de contact, logo avec signature, navigation et bouton Donar. */
-$actual = is_front_page() ? 'inicio' : (is_home() ? 'blog' : (is_page() ? get_post_field('post_name', get_queried_object_id()) : ''));
+$actual = oniria_actual();
 // En-tête transparent sur les pages qui commencent par un bandeau coloré.
 $sobre_banda = 'inicio' === $actual || array_key_exists($actual, oniria_pages());
 $c = oniria_contacto();
@@ -13,7 +13,7 @@ $c = oniria_contacto();
 </head>
 <body <?php body_class($sobre_banda ? 'header-sobre-banda' : 'header-solido'); ?>>
 <?php wp_body_open(); ?>
-<a class="skip-link" href="#contenido">Ir al contenido principal</a>
+<a class="skip-link" href="#contenido"><?php echo esc_html(oniria_t('Ir al contenido principal')); ?></a>
 <header class="site-header" id="site-header">
     <div class="topbar">
         <div class="topbar-inner">
@@ -24,15 +24,15 @@ $c = oniria_contacto();
             </span>
         </div>
     </div>
-    <nav class="nav" aria-label="Navegación principal">
-        <a class="brand" href="<?php echo esc_url(home_url('/')); ?>">
+    <nav class="nav" aria-label="<?php echo esc_attr(oniria_t('Navegación principal')); ?>">
+        <a class="brand" href="<?php echo esc_url(oniria_url('')); ?>">
             <img class="brand-logo" src="<?php echo esc_url(oniria_img('logo-trazo.png')); ?>" alt="" width="360" height="338">
             <span class="brand-texto">
                 <span class="brand-nombre">Oniria</span>
                 <span class="brand-firma">Consciencia Creativa</span>
             </span>
         </a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal"><span class="menu-toggle-barras" aria-hidden="true"></span>Menú</button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal"><span class="menu-toggle-barras" aria-hidden="true"></span><?php echo esc_html(oniria_t('Menú')); ?></button>
         <ul class="menu" id="menu-principal">
             <?php foreach (oniria_pages() as $slug => $title) : ?>
                 <li class="<?php echo 'donar' === $slug ? 'menu-donar' : ''; ?>">

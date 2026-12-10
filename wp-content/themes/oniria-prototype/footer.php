@@ -8,13 +8,17 @@ $c = oniria_contacto();
         <div class="footer-info">
             <?php get_template_part('parts/redes'); ?>
             <div class="footer-dato">
-                <strong>Localización</strong>
+                <strong><?php echo esc_html(oniria_t('Localización')); ?></strong>
                 <span><?php echo esc_html($c['lugar']); ?></span>
             </div>
             <div class="footer-dato">
-                <strong>Contacto</strong>
+                <strong><?php echo esc_html(oniria_t('Contacto')); ?></strong>
                 <a href="tel:<?php echo esc_attr(preg_replace('/[^+0-9]/', '', $c['telefono'])); ?>"><?php echo esc_html($c['telefono']); ?></a>
                 <a href="mailto:<?php echo esc_attr($c['correo']); ?>"><?php echo esc_html($c['correo']); ?></a>
+            </div>
+            <div class="footer-dato footer-idioma">
+                <strong><?php echo esc_html(oniria_t('Idioma')); ?></strong>
+                <?php get_template_part('parts/idiomas'); ?>
             </div>
         </div>
     </div>

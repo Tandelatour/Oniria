@@ -3,7 +3,9 @@
  * Oniria Prototype — réglages du thème, navigation et pages du site.
  */
 
-const ONIRIA_VERSION = '0.7.2';
+const ONIRIA_VERSION = '0.8.0';
+
+require_once __DIR__ . '/inc/idiomas.php';
 
 add_action('wp_enqueue_scripts', function () {
     wp_enqueue_style('oniria-fonts', 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Homemade+Apple&family=Italianno&family=Jost:wght@300;400;500&display=swap', [], null);
@@ -20,12 +22,12 @@ add_theme_support('post-thumbnails');
 function oniria_pages(): array
 {
     return [
-        'servicios' => 'Servicios',
-        'nosotras'  => 'Nosotras',
-        'proyectos' => 'Proyectos',
-        'blog'      => 'Blog',
-        'contacto'  => 'Contacto',
-        'donar'     => 'Donar',
+        'servicios' => oniria_t('Servicios'),
+        'nosotras'  => oniria_t('Nosotras'),
+        'proyectos' => oniria_t('Proyectos'),
+        'blog'      => oniria_t('Blog'),
+        'contacto'  => oniria_t('Contacto'),
+        'donar'     => oniria_t('Donar'),
     ];
 }
 
@@ -33,7 +35,7 @@ function oniria_pages(): array
 function oniria_contacto(): array
 {
     return [
-        'lugar'    => 'Xalapa, Veracruz, México',
+        'lugar'    => oniria_t('Xalapa, Veracruz, México'),
         'telefono' => '+52 221 955 3557',
         'correo'   => 'oniriacc@gmail.com',
         'redes'    => [
@@ -44,9 +46,19 @@ function oniria_contacto(): array
     ];
 }
 
-/** URL d'une page du site, même si elle n'a pas encore été créée dans WordPress. */
-function oniria_url(string $slug): string
+/**
+ * URL d'une page du site dans la langue voulue (par défaut la langue affichée),
+ * même si la page n'a pas encore été créée dans WordPress. Slug vide : accueil.
+ */
+function oniria_url(string $slug, ?string $lang = null): string
 {
+    $lang ??= oniria_lang();
+    if ('es' !== $lang) {
+        return home_url('/' . $lang . '/' . ('' === $slug ? '' : (oniria_slugs($lang)[$slug] ?? $slug) . '/'));
+    }
+    if ('' === $slug) {
+        return home_url('/');
+    }
     $page = get_page_by_path($slug);
     return $page ? get_permalink($page) : home_url('/' . $slug . '/');
 }
