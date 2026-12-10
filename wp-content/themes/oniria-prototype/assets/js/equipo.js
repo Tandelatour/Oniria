@@ -1,9 +1,11 @@
-// Fiches de l'équipe : carnet à pages et fenêtre de lecture.
-// Sans JavaScript, la bio du carnet reste lisible en défilant dans la fiche.
+// Fiches de l'équipe en petit carnet : la bio se lit page par page, et la couverture
+// percée (portrait dans le rond) s'ouvre dès qu'on tourne la première page.
+// Sans JavaScript, la bio reste lisible en défilant dans la fiche.
 
 const GAP = 40;
 
-document.querySelectorAll('.lectura--carnet .persona-bio').forEach((bio) => {
+document.querySelectorAll('.persona-bio').forEach((bio) => {
+  const fiche = bio.closest('.persona');
   const texte = bio.querySelector('.persona-bio-texto');
   const nav = document.createElement('div');
   nav.className = 'carnet-nav';
@@ -25,7 +27,7 @@ document.querySelectorAll('.lectura--carnet .persona-bio').forEach((bio) => {
     numero.textContent = `${page + 1} / ${total}`;
     prev.disabled = page === 0;
     next.disabled = page === total - 1;
-    bio.classList.toggle('is-ultima', page === total - 1);
+    fiche.classList.toggle('is-abierta', page > 0);
   };
   const layout = () => {
     texte.style.columnWidth = `${bio.clientWidth}px`;
@@ -34,6 +36,7 @@ document.querySelectorAll('.lectura--carnet .persona-bio').forEach((bio) => {
     show(page, false);
   };
 
+  fiche.querySelector('.persona-portada')?.addEventListener('click', () => show(1));
   prev.addEventListener('click', () => show(page - 1));
   next.addEventListener('click', () => show(page + 1));
   bio.addEventListener('keydown', (e) => {
@@ -50,15 +53,4 @@ document.querySelectorAll('.lectura--carnet .persona-bio').forEach((bio) => {
   layout();
   document.fonts?.ready.then(layout);
   new ResizeObserver(layout).observe(bio);
-});
-
-document.querySelectorAll('.persona-abrir').forEach((button) => {
-  const dialog = document.getElementById(button.getAttribute('aria-controls'));
-  if (!dialog || !dialog.showModal) return;
-  button.addEventListener('click', () => {
-    dialog.showModal();
-    document.body.classList.add('dialogo-abierto');
-  });
-  dialog.addEventListener('close', () => document.body.classList.remove('dialogo-abierto'));
-  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
 });

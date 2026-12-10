@@ -265,68 +265,39 @@ h1,h2,h3 { font-family:var(--titulo); font-weight:500; letter-spacing:-.01em; li
 .valores-list li:nth-child(4n) { background:#e7ecdd; }
 .equipo { background:var(--paper); }
 .equipo-grid { max-width:1240px; margin:auto; display:flex; flex-wrap:wrap; justify-content:center; align-items:stretch; gap:clamp(28px,3vw,40px) clamp(20px,2.4vw,32px); }
-.persona { position:relative; flex:0 1 380px; display:flex; flex-direction:column; padding:clamp(26px,2.6vw,34px); border-radius:26px; }
-.persona h3 { margin:0 0 16px; }
-.persona-propuesta { position:absolute; top:-13px; left:50%; z-index:2; margin:0; padding:3px 14px; border:1px solid color-mix(in srgb,var(--gold) 60%,transparent); border-radius:999px; width:max-content; max-width:calc(100% - 24px); font-size:10.5px; line-height:1.35; letter-spacing:.09em; text-transform:uppercase; text-align:center; color:var(--slate-deep); background:var(--paper); transform:translateX(-50%); }
-.persona-retrato { position:relative; flex:none; }
-.persona-retrato img { width:100%; height:100%; object-fit:cover; }
-.persona-monograma { width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-family:var(--titulo); font-style:italic; font-weight:400; line-height:1; }
-.persona-monograma span + span::before { content:"·"; margin:0 .08em; font-style:normal; color:var(--gold); }
 
-/* Bio : hauteur fixe, la page ne s'allonge plus. */
+/* Fiche en petit carnet : couverture percée d'un trou rond (médaille), intérieur aquarelle. */
+.persona { --trou:88px; --trou-y:116px; position:relative; flex:0 1 380px; display:flex; flex-direction:column; padding:clamp(26px,2.6vw,34px); border:1px solid rgba(197,163,106,.35); border-radius:26px; background:var(--cream); transition:background .7s,border-color .7s,box-shadow .7s; }
+.persona.is-abierta { border-color:transparent; background:#fffdfa; box-shadow:0 18px 50px rgba(52,40,48,.08); }
+.persona-cabecera { position:relative; height:322px; margin-bottom:14px; perspective:1400px; }
+.persona-interior { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:space-between; }
+.persona-retrato { position:relative; width:250px; height:250px; flex:none; }
+.persona-retrato::before { content:""; position:absolute; inset:-4% -14% 2%; background:url('assets/images/watercolor-2.webp') center/contain no-repeat; opacity:.6; }
+.persona-retrato img { position:relative; width:100%; height:100%; object-fit:contain; object-position:50% 100%; }
+.persona-monograma { position:relative; width:100%; height:100%; padding-bottom:18px; display:flex; align-items:center; justify-content:center; font:italic 400 84px/1 var(--titulo); color:var(--terracotta-deep); }
+.persona-monograma span + span::before { content:"·"; margin:0 .08em; font-style:normal; color:var(--gold); }
+.persona-nombre { margin:0; font:italic 500 33px/1.1 var(--titulo); text-align:center; }
+.persona-nombre::first-letter { color:var(--terracotta); }
+
+/* La couverture : même fond que la fiche, percée d'un trou à l'endroit du visage. */
+.persona-portada { position:absolute; inset:-2px -12px; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:0 12px 4px; text-align:center; background:var(--cream); -webkit-mask:radial-gradient(circle var(--trou) at 50% calc(var(--trou-y) + 2px),transparent calc(var(--trou) - .5px),#000 var(--trou)); mask:radial-gradient(circle var(--trou) at 50% calc(var(--trou-y) + 2px),transparent calc(var(--trou) - .5px),#000 var(--trou)); transform-origin:0 50%; backface-visibility:hidden; transition:transform .9s cubic-bezier(.6,.05,.25,1),opacity .9s; cursor:pointer; }
+.persona-anillo { position:absolute; top:calc(var(--trou-y) + 2px - var(--trou)); left:50%; width:calc(var(--trou) * 2); height:calc(var(--trou) * 2); border-radius:50%; transform:translateX(-50%); box-shadow:0 0 0 1px var(--gold),0 0 0 9px var(--cream),0 0 0 10px rgba(197,163,106,.7),0 0 0 22px var(--cream),0 6px 30px 14px rgba(52,40,48,.07); pointer-events:none; }
+.persona-portada h3 { margin:0; font-size:24px; font-weight:600; letter-spacing:.14em; line-height:1.2; text-transform:uppercase; }
+.persona-portada h3::before { content:"✦"; display:block; margin-bottom:8px; font-size:13px; letter-spacing:0; color:var(--gold); }
+.is-abierta .persona-portada { opacity:0; transform:rotateY(-110deg); pointer-events:none; }
+
+/* Bio : hauteur fixe, lue page par page. Sans JavaScript, elle défile dans la fiche. */
 .persona-bio { position:relative; height:288px; font-size:15.5px; line-height:1.7; }
 .persona-bio p { margin:0 0 12px; }
-.lectura--desliza .persona-bio,.lectura--carnet .persona-bio:not(.is-paginado) { overflow-y:auto; padding-right:10px; scrollbar-width:thin; scrollbar-color:color-mix(in srgb,var(--primary) 45%,transparent) transparent; -webkit-mask-image:linear-gradient(180deg,#000 82%,transparent); mask-image:linear-gradient(180deg,#000 82%,transparent); }
-.lectura--desliza .persona-bio::after { content:""; display:block; height:36px; }
-.lectura--carnet .persona-bio.is-paginado { overflow:hidden; touch-action:pan-y; }
+.persona-bio:not(.is-paginado) { overflow-y:auto; padding-right:10px; scrollbar-width:thin; scrollbar-color:color-mix(in srgb,var(--primary) 45%,transparent) transparent; }
+.persona-bio.is-paginado { overflow:hidden; touch-action:pan-y; }
 .persona-bio.is-paginado .persona-bio-texto { height:100%; column-fill:auto; transition:transform .65s cubic-bezier(.65,.05,.25,1); }
-.persona-bio.is-paginado p { break-inside:auto; }
 .carnet-nav { display:flex; align-items:center; justify-content:center; gap:18px; margin-top:16px; padding-top:14px; border-top:1px solid var(--line); }
 .carnet-nav button { width:38px; height:38px; padding:0 0 3px; border:1px solid color-mix(in srgb,var(--gold) 70%,transparent); border-radius:50%; font:400 24px/1 var(--titulo); color:var(--ink); background:transparent; cursor:pointer; transition:background .25s,color .25s,opacity .25s; }
 .carnet-nav button:hover:not(:disabled) { color:var(--paper); background:var(--gold); }
 .carnet-nav button:disabled { opacity:.3; cursor:default; }
 .carnet-pagina { min-width:54px; font:italic 400 19px/1 var(--titulo); text-align:center; color:var(--slate-deep); }
-.persona-extracto { height:auto; display:-webkit-box; -webkit-line-clamp:9; -webkit-box-orient:vertical; overflow:hidden; }
-.persona-abrir { align-self:center; margin-top:auto; padding:10px 26px; border:1px solid var(--gold); border-radius:999px; font:500 14px/1 "Jost",sans-serif; letter-spacing:.08em; text-transform:uppercase; color:var(--ink); background:transparent; cursor:pointer; transition:background .25s,color .25s; }
-.persona-abrir:hover { color:var(--paper); background:var(--gold); }
-
-/* Fenêtre de lecture : carnet ouvert. */
-.dialogo-abierto { overflow:hidden; }
-.persona-dialogo { width:min(980px,calc(100vw - 32px)); max-height:min(640px,calc(100dvh - 32px)); padding:0; border:0; border-radius:20px; color:var(--ink); background:transparent; overflow:visible; }
-.persona-dialogo::backdrop { background:rgba(52,40,48,.45); backdrop-filter:blur(4px); }
-.persona-dialogo[open] { animation:dialogo-abrir .45s cubic-bezier(.2,.7,.2,1); }
-@keyframes dialogo-abrir { from { opacity:0; transform:translateY(18px) scale(.97); } }
-.dialogo-libreta { display:grid; grid-template-columns:minmax(240px,38%) 1fr; height:min(640px,calc(100dvh - 32px)); overflow:hidden; border-radius:20px; background:#fffdfa; box-shadow:0 30px 80px rgba(52,40,48,.3); }
-.dialogo-portada { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:40px 28px; text-align:center; background:var(--cream); box-shadow:inset -18px 0 30px -24px rgba(52,40,48,.35); }
-.dialogo-portada h3 { margin:0; }
-.dialogo-texto { overflow-y:auto; padding:clamp(32px,4vw,56px); font-size:16.5px; line-height:1.75; scrollbar-width:thin; scrollbar-color:color-mix(in srgb,var(--primary) 45%,transparent) transparent; }
-.dialogo-texto p { margin:0 0 16px; }
-.dialogo-texto:focus { outline:none; }
-.persona-dialogo form { position:absolute; top:14px; right:14px; margin:0; }
-.dialogo-cerrar { width:42px; height:42px; padding:0 0 4px; border:1px solid var(--line); border-radius:50%; font:300 28px/1 "Jost",sans-serif; color:var(--ink); background:rgba(255,253,250,.9); cursor:pointer; }
-.dialogo-cerrar:hover { border-color:var(--gold); }
-
-/* Style « Médaille dorée » : portrait rond, double filet doré, terre cuite. */
-.persona--medalla { text-align:center; background:var(--cream); border:1px solid rgba(197,163,106,.35); }
-.persona--medalla .persona-retrato { width:180px; height:180px; margin:10px auto 26px; overflow:hidden; border-radius:50%; background:radial-gradient(circle at 50% 35%,#f7e7df,#e8c2b3); box-shadow:0 0 0 1px var(--gold),0 0 0 9px var(--cream),0 0 0 10px rgba(197,163,106,.7); }
-.persona--medalla .persona-retrato img { object-position:50% 14%; transform:scale(1.08); transform-origin:50% 20%; }
-.persona--medalla .persona-monograma { font-size:78px; color:var(--terracotta-deep); }
-.persona--medalla h3 { font-size:24px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; line-height:1.2; }
-.persona--medalla h3::before { content:"✦"; display:block; margin-bottom:8px; font-size:13px; color:var(--gold); }
-.persona--medalla .persona-bio { text-align:left; }
-.persona-dialogo.persona--medalla { text-align:left; background:transparent; border:0; }
-.persona-dialogo.persona--medalla .dialogo-portada { text-align:center; }
-
-/* Style « Aquarelle libre » : portrait sans cadre sur une tache d'aquarelle, papier blanc. */
-.persona--acuarela { background:#fffdfa; box-shadow:0 18px 50px rgba(52,40,48,.07); }
-.persona--acuarela .persona-retrato { width:min(240px,74%); aspect-ratio:1; margin:-6px auto 8px; }
-.persona--acuarela .persona-retrato::before { content:""; position:absolute; inset:-6% -14% 4% -14%; background:url('assets/images/watercolor-2.webp') center/contain no-repeat; opacity:.6; }
-.persona--acuarela .persona-retrato img { position:relative; object-fit:contain; object-position:50% 100%; }
-.persona--acuarela .persona-monograma { position:relative; font-size:92px; color:color-mix(in srgb,var(--ink) 80%,transparent); }
-.persona--acuarela h3 { font-size:34px; font-style:italic; text-align:center; }
-.persona--acuarela h3::first-letter { color:var(--terracotta); }
-.persona--acuarela.persona-dialogo { background:transparent; box-shadow:none; }
-.persona--acuarela .dialogo-portada { background:#fffdfa; }
+@media (prefers-reduced-motion:reduce) { .persona-portada,.persona-bio-texto { transition:none !important; } }
 
 .sumate-grid { max-width:900px; margin:auto; display:grid; grid-template-columns:1fr 1fr; gap:24px; text-align:center; }
 .sumate-grid article { padding:34px; border-radius:26px; background:var(--paper); }
@@ -497,22 +468,13 @@ a.red:hover,a.red:focus { color:var(--cream); background:var(--primary-deep); }
   .mision-vision p { font-size:17px; }
   .valores-list { gap:8px; }
   .valores-list li { padding:8px 16px; font-size:16px; }
-  .equipo-grid { gap:34px; }
-  .persona { flex-basis:100%; padding:26px 22px; }
+  .equipo-grid { gap:30px; }
+  .persona { --trou:78px; --trou-y:104px; flex-basis:100%; padding:24px 20px; }
+  .persona-cabecera { height:296px; }
+  .persona-retrato { width:226px; height:226px; }
+  .persona-nombre { font-size:29px; }
+  .persona-portada h3 { font-size:21px; }
   .persona-bio { height:300px; font-size:15px; }
-  .persona--medalla .persona-retrato { width:150px; height:150px; }
-  .persona--medalla .persona-monograma { font-size:64px; }
-  .persona--medalla h3 { font-size:21px; }
-  .persona--acuarela .persona-retrato { width:200px; }
-  .persona--acuarela h3 { font-size:30px; }
-  .dialogo-libreta { grid-template-columns:1fr; grid-template-rows:auto 1fr; }
-  .dialogo-portada { flex-direction:row; gap:16px; padding:18px 60px 18px 20px; text-align:left; box-shadow:inset 0 -18px 30px -24px rgba(52,40,48,.35); }
-  .dialogo-portada .persona-retrato { width:84px; height:84px; margin:0; }
-  .persona--acuarela .dialogo-portada .persona-retrato { width:96px; }
-  .dialogo-portada .persona-monograma { font-size:40px; }
-  .dialogo-portada h3 { font-size:20px; text-align:left; }
-  .persona--medalla .dialogo-portada h3::before { display:none; }
-  .dialogo-texto { padding:24px 22px; font-size:15.5px; }
   .sumate-grid { grid-template-columns:1fr; gap:14px; }
   .contacto-grid { grid-template-columns:1fr; gap:12px; }
   .contacto-grid article { padding:22px; }

@@ -139,15 +139,8 @@ return [
     '¿Te interesa colaborar con Oniria, inscribirte a un diplomado o agendar una sesión?' => 'Would you like to collaborate with Oniria, enroll in a certificate program or book a session?',
     'Redes sociales' => 'Social media',
 
-    // Équipe : propositions de style
-    'Propuesta %d' => 'Option %d',
+    // Équipe
     'Retrato en acuarela de %s' => 'Watercolour portrait of %s',
-    'Acuarela libre' => 'Free watercolour',
-    'Medalla dorada' => 'Gold medallion',
-    'Libreta con páginas' => 'Turning pages',
-    'Texto que se desliza' => 'Scrolling text',
-    'Ventana de lectura' => 'Reading window',
-    'Cerrar' => 'Close',
     'Biografía de %s' => 'Biography of %s',
     'Página anterior' => 'Previous page',
     'Página siguiente' => 'Next page',

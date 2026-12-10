@@ -8,27 +8,10 @@ $equipo  = oniria_datos('equipo');
 $valores = [oniria_t('Diversidad'), oniria_t('Equidad'), oniria_t('Solidaridad'), oniria_t('Tolerancia'), oniria_t('Compromiso'), oniria_t('Comunidad'), oniria_t('Libertad'), oniria_t('Inclusión social'), oniria_t('Justicia'), oniria_t('Dignidad'), oniria_t('Integridad'), oniria_t('Transparencia'), oniria_t('Creatividad'), oniria_t('Respeto'), oniria_t('Memoria'), oniria_t('Cooperación')];
 
 /*
- * Présentation de l'équipe : propositions à choisir, une par fiche.
- * Style : 'medalla' (médaille dorée) ou 'acuarela' (aquarelle libre).
- * Lecture de la bio : 'carnet' (pages qui tournent), 'desliza' (texte qui défile), 'ventana' (fenêtre de lecture).
- * Une fois le choix fait, ne garder qu'une ligne dans $propuestas (ex. [['medalla', 'carnet']]) :
- * elle s'applique à toute l'équipe et les étiquettes disparaissent.
+ * Fiches de l'équipe en petit carnet : la couverture est percée d'un trou rond (médaille dorée)
+ * qui laisse voir le portrait ; en tournant la page, on découvre le portrait aquarelle en entier.
+ * La bio se lit page par page dans la fiche (assets/js/equipo.js).
  */
-$propuestas = [
-    ['medalla', 'carnet'],
-    ['acuarela', 'carnet'],
-    ['medalla', 'desliza'],
-    ['acuarela', 'desliza'],
-    ['medalla', 'ventana'],
-];
-$mostrar_propuestas = count($propuestas) > 1;
-$nombres = [
-    'medalla'  => oniria_t('Medalla dorada'),
-    'acuarela' => oniria_t('Acuarela libre'),
-    'carnet'   => oniria_t('Libreta con páginas'),
-    'desliza'  => oniria_t('Texto que se desliza'),
-    'ventana'  => oniria_t('Ventana de lectura'),
-];
 
 /** Retrato aquarelle, ou monogramme (prénom + premier nom de famille) s'il n'y a pas encore de photo. */
 function oniria_retrato(array $persona): void
@@ -90,38 +73,23 @@ function oniria_retrato(array $persona): void
     <section class="section equipo" id="equipo">
         <div class="section-heading"><h2><?php echo esc_html(oniria_t('Equipo')); ?></h2></div>
         <div class="equipo-grid">
-            <?php foreach ($equipo as $i => $persona) :
-                $n = $i % count($propuestas);
-                [$estilo, $lectura] = $propuestas[$n];
-                $id = 'persona-' . $i; ?>
-                <article class="persona persona--<?php echo esc_attr($estilo); ?> lectura--<?php echo esc_attr($lectura); ?>" aria-labelledby="<?php echo esc_attr($id); ?>">
-                    <?php if ($mostrar_propuestas) : ?>
-                        <p class="persona-propuesta"><?php echo esc_html(sprintf(oniria_t('Propuesta %d'), $n + 1) . ' · ' . $nombres[$estilo] . ' · ' . $nombres[$lectura]); ?></p>
-                    <?php endif; ?>
-                    <div class="persona-retrato"><?php oniria_retrato($persona); ?></div>
-                    <h3 id="<?php echo esc_attr($id); ?>"><?php echo esc_html($persona['nombre']); ?></h3>
-                    <?php if ('ventana' === $lectura) : ?>
-                        <div class="persona-bio persona-extracto"><p><?php echo esc_html($persona['bio'][0]); ?></p></div>
-                        <button type="button" class="persona-abrir" aria-haspopup="dialog" aria-controls="<?php echo esc_attr($id); ?>-dialogo"><?php echo esc_html(oniria_t('Leer más')); ?></button>
-                        <dialog class="persona-dialogo persona--<?php echo esc_attr($estilo); ?>" id="<?php echo esc_attr($id); ?>-dialogo" aria-labelledby="<?php echo esc_attr($id); ?>-titulo">
-                            <div class="dialogo-libreta">
-                                <div class="dialogo-portada">
-                                    <div class="persona-retrato"><?php oniria_retrato($persona); ?></div>
-                                    <h3 id="<?php echo esc_attr($id); ?>-titulo"><?php echo esc_html($persona['nombre']); ?></h3>
-                                </div>
-                                <div class="dialogo-texto" tabindex="0">
-                                    <?php foreach ($persona['bio'] as $p) : ?><p><?php echo esc_html($p); ?></p><?php endforeach; ?>
-                                </div>
-                            </div>
-                            <form method="dialog"><button class="dialogo-cerrar" aria-label="<?php echo esc_attr(oniria_t('Cerrar')); ?>">×</button></form>
-                        </dialog>
-                    <?php else : ?>
-                        <div class="persona-bio" tabindex="0" role="region" aria-label="<?php echo esc_attr(sprintf(oniria_t('Biografía de %s'), $persona['nombre'])); ?>" data-anterior="<?php echo esc_attr(oniria_t('Página anterior')); ?>" data-siguiente="<?php echo esc_attr(oniria_t('Página siguiente')); ?>">
-                            <div class="persona-bio-texto">
-                                <?php foreach ($persona['bio'] as $p) : ?><p><?php echo esc_html($p); ?></p><?php endforeach; ?>
-                            </div>
+            <?php foreach ($equipo as $i => $persona) : $id = 'persona-' . $i; ?>
+                <article class="persona" aria-labelledby="<?php echo esc_attr($id); ?>">
+                    <div class="persona-cabecera">
+                        <div class="persona-interior">
+                            <div class="persona-retrato"><?php oniria_retrato($persona); ?></div>
+                            <p class="persona-nombre" aria-hidden="true"><?php echo esc_html($persona['nombre']); ?></p>
                         </div>
-                    <?php endif; ?>
+                        <div class="persona-portada">
+                            <span class="persona-anillo" aria-hidden="true"></span>
+                            <h3 id="<?php echo esc_attr($id); ?>"><?php echo esc_html($persona['nombre']); ?></h3>
+                        </div>
+                    </div>
+                    <div class="persona-bio" tabindex="0" role="region" aria-label="<?php echo esc_attr(sprintf(oniria_t('Biografía de %s'), $persona['nombre'])); ?>" data-anterior="<?php echo esc_attr(oniria_t('Página anterior')); ?>" data-siguiente="<?php echo esc_attr(oniria_t('Página siguiente')); ?>">
+                        <div class="persona-bio-texto">
+                            <?php foreach ($persona['bio'] as $p) : ?><p><?php echo esc_html($p); ?></p><?php endforeach; ?>
+                        </div>
+                    </div>
                 </article>
             <?php endforeach; ?>
         </div>
