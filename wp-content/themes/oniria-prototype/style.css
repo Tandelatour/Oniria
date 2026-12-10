@@ -267,7 +267,7 @@ h1,h2,h3 { font-family:var(--titulo); font-weight:500; letter-spacing:-.01em; li
 .equipo-grid { max-width:1240px; margin:auto; display:flex; flex-wrap:wrap; justify-content:center; align-items:stretch; gap:clamp(28px,3vw,40px) clamp(20px,2.4vw,32px); }
 
 /* Fiche en petit carnet : couverture percée d'un trou rond (médaille), intérieur aquarelle. */
-.persona { --trou:88px; --trou-y:116px; position:relative; flex:0 1 380px; display:flex; flex-direction:column; padding:clamp(26px,2.6vw,34px); border:1px solid rgba(197,163,106,.35); border-radius:26px; background:var(--cream); transition:background .7s,border-color .7s,box-shadow .7s; }
+.persona { --trou:88px; --trou-y:116px; position:relative; flex:0 1 380px; display:flex; flex-direction:column; padding:clamp(26px,2.6vw,34px); border:1px solid rgba(197,163,106,.35); border-radius:26px; background:var(--cream); }
 .persona.is-abierta { border-color:transparent; background:#fffdfa; box-shadow:0 18px 50px rgba(52,40,48,.08); }
 .persona-cabecera { position:relative; height:322px; margin-bottom:14px; perspective:1400px; }
 .persona-interior { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:space-between; }
@@ -280,24 +280,35 @@ h1,h2,h3 { font-family:var(--titulo); font-weight:500; letter-spacing:-.01em; li
 .persona-nombre::first-letter { color:var(--terracotta); }
 
 /* La couverture : même fond que la fiche, percée d'un trou à l'endroit du visage. */
-.persona-portada { position:absolute; inset:-2px -12px; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:0 12px 4px; text-align:center; background:var(--cream); -webkit-mask:radial-gradient(circle var(--trou) at 50% calc(var(--trou-y) + 2px),transparent calc(var(--trou) - .5px),#000 var(--trou)); mask:radial-gradient(circle var(--trou) at 50% calc(var(--trou-y) + 2px),transparent calc(var(--trou) - .5px),#000 var(--trou)); transform-origin:0 50%; backface-visibility:hidden; transition:transform .9s cubic-bezier(.6,.05,.25,1),opacity .9s; cursor:pointer; }
-.persona-anillo { position:absolute; top:calc(var(--trou-y) + 2px - var(--trou)); left:50%; width:calc(var(--trou) * 2); height:calc(var(--trou) * 2); border-radius:50%; transform:translateX(-50%); box-shadow:0 0 0 1px var(--gold),0 0 0 9px var(--cream),0 0 0 10px rgba(197,163,106,.7),0 0 0 22px var(--cream),0 6px 30px 14px rgba(52,40,48,.07); pointer-events:none; }
+.persona-portada { position:absolute; inset:-2px -12px; overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:0 12px 4px; text-align:center; cursor:pointer; }
+/* Le trou : un anneau transparent dont l'ombre (couleur de la fiche) recouvre tout le reste de la couverture. */
+.persona-anillo { position:absolute; top:calc(var(--trou-y) + 2px - var(--trou)); left:50%; width:calc(var(--trou) * 2); height:calc(var(--trou) * 2); border-radius:50%; transform:translateX(-50%); box-shadow:0 0 0 1px var(--gold),0 0 0 9px var(--cream),0 0 0 10px rgba(197,163,106,.7),0 0 0 2000px var(--cream); pointer-events:none; }
+.persona-portada h3 { position:relative; }
 .persona-portada h3 { margin:0; font-size:24px; font-weight:600; letter-spacing:.14em; line-height:1.2; text-transform:uppercase; }
 .persona-portada h3::before { content:"✦"; display:block; margin-bottom:8px; font-size:13px; letter-spacing:0; color:var(--gold); }
-.is-abierta .persona-portada { opacity:0; transform:rotateY(-110deg); pointer-events:none; }
+.persona.is-abierta > .persona-cabecera .persona-portada { visibility:hidden; }
 
 /* Bio : hauteur fixe, lue page par page. Sans JavaScript, elle défile dans la fiche. */
 .persona-bio { position:relative; height:288px; font-size:15.5px; line-height:1.7; }
 .persona-bio p { margin:0 0 12px; }
 .persona-bio:not(.is-paginado) { overflow-y:auto; padding-right:10px; scrollbar-width:thin; scrollbar-color:color-mix(in srgb,var(--primary) 45%,transparent) transparent; }
 .persona-bio.is-paginado { overflow:hidden; touch-action:pan-y; }
-.persona-bio.is-paginado .persona-bio-texto { height:100%; column-fill:auto; transition:transform .65s cubic-bezier(.65,.05,.25,1); }
+.persona-bio.is-paginado .persona-bio-texto { height:100%; column-fill:auto; }
 .carnet-nav { display:flex; align-items:center; justify-content:center; gap:18px; margin-top:16px; padding-top:14px; border-top:1px solid var(--line); }
 .carnet-nav button { width:38px; height:38px; padding:0 0 3px; border:1px solid color-mix(in srgb,var(--gold) 70%,transparent); border-radius:50%; font:400 24px/1 var(--titulo); color:var(--ink); background:transparent; cursor:pointer; transition:background .25s,color .25s,opacity .25s; }
 .carnet-nav button:hover:not(:disabled) { color:var(--paper); background:var(--gold); }
 .carnet-nav button:disabled { opacity:.3; cursor:default; }
 .carnet-pagina { min-width:54px; font:italic 400 19px/1 var(--titulo); text-align:center; color:var(--slate-deep); }
-@media (prefers-reduced-motion:reduce) { .persona-portada,.persona-bio-texto { transition:none !important; } }
+
+/* La feuille qui tourne : copie de la fiche en bandes imbriquées (assets/js/equipo.js). */
+.feuille { position:absolute; top:-1px; left:-1px; z-index:5; perspective:2200px; pointer-events:none; }
+.feuille-bande { position:absolute; top:0; transform-origin:0 50%; transform-style:preserve-3d; }
+.feuille-recto,.feuille-verso { position:absolute; inset:0; overflow:hidden; backface-visibility:hidden; }
+.feuille-lumiere { position:absolute; inset:0; }
+.feuille-verso { --ombre:0; transform:rotateY(180deg); background:#f7f1e9; box-shadow:inset 0 0 0 999px rgba(52,40,48,var(--ombre)); }
+.feuille-verso.is-bord { border-radius:0 26px 26px 0; }
+.feuille-ombre { position:absolute; inset:-1px; z-index:4; border-radius:26px; pointer-events:none; }
+.persona.is-copie { box-shadow:none; }
 
 .sumate-grid { max-width:900px; margin:auto; display:grid; grid-template-columns:1fr 1fr; gap:24px; text-align:center; }
 .sumate-grid article { padding:34px; border-radius:26px; background:var(--paper); }
