@@ -138,4 +138,10 @@ return [
     'Las artes abren posibilidades para sentir, pensar y transformar.' => 'Les arts ouvrent des possibilités pour ressentir, penser et transformer.',
     '¿Te interesa colaborar con Oniria, inscribirte a un diplomado o agendar una sesión?' => 'Vous souhaitez collaborer avec Oniria, vous inscrire à un cursus ou prendre rendez-vous ?',
     'Redes sociales' => 'Réseaux sociaux',
+
+    // Équipe
+    'Retrato en acuarela de %s' => 'Portrait à l’aquarelle de %s',
+    'Biografía de %s' => 'Biographie de %s',
+    'Página anterior' => 'Page précédente',
+    'Página siguiente' => 'Page suivante',
 ];

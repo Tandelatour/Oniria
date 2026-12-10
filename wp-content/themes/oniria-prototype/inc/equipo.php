@@ -6,7 +6,7 @@
 return [
     [
         'nombre' => 'Aleida Cuevas Vélez',
-        'foto'   => '',
+        'foto'   => 'aleida-cuevas.webp',
         'bio'    => [
             'Soy licenciada en Psicología y maestra en Salud, Arte y Comunidad por la Universidad Veracruzana (México). También realicé el posgrado de Experta en Counselling y Regulación Emocional a través de la Arteterapia por la Universidad Autónoma de Madrid (España) y el Máster en Arteterapia por la Universitat de Girona (España). Como parte de mi formación académica, he realizado estancias de movilidad en Nantes (Francia) y Arequipa (Perú), experiencias que me permitieron ampliar mi forma de mirar distintas realidades y de conocer nuevas formas de hacer arte.',
             'Paralelamente a mi formación, me he dedicado profesionalmente a la fotografía durante 10 años. Mi trabajo ha formado parte de exposiciones colectivas en países como Vietnam, España, Sudáfrica y Estados Unidos. Disfruto mucho acompañar los procesos comunitarios a través de la fotografía sobre todo en temas de identidad y memoria, por ello actualmente me encuentro explorando las posibilidades del retrato y el autorretrato conceptual.',

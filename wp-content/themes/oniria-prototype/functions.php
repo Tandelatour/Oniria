@@ -3,7 +3,7 @@
  * Oniria Prototype — réglages du thème, navigation et pages du site.
  */
 
-const ONIRIA_VERSION = '0.8.0';
+const ONIRIA_VERSION = '0.9.2';
 
 require_once __DIR__ . '/inc/idiomas.php';
 
@@ -11,6 +11,9 @@ add_action('wp_enqueue_scripts', function () {
     wp_enqueue_style('oniria-fonts', 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Homemade+Apple&family=Italianno&family=Jost:wght@300;400;500&display=swap', [], null);
     wp_enqueue_style('oniria-style', get_stylesheet_uri(), ['oniria-fonts'], ONIRIA_VERSION);
     wp_enqueue_script('oniria-nav', get_theme_file_uri('assets/js/nav.js'), [], ONIRIA_VERSION, ['strategy' => 'defer', 'in_footer' => true]);
+    if ('nosotras' === oniria_actual()) {
+        wp_enqueue_script('oniria-equipo', get_theme_file_uri('assets/js/equipo.js'), [], ONIRIA_VERSION, ['strategy' => 'defer', 'in_footer' => true]);
+    }
 });
 
 add_theme_support('title-tag');
