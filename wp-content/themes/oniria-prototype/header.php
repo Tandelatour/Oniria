@@ -26,7 +26,7 @@ $c = oniria_contacto();
     </div>
     <nav class="nav" aria-label="Navegación principal">
         <a class="brand" href="<?php echo esc_url(home_url('/')); ?>">
-            <span class="brand-logo"><img src="<?php echo esc_url(oniria_img('logo.png')); ?>" alt="" width="56" height="56"></span>
+            <img class="brand-logo" src="<?php echo esc_url(oniria_img('logo-trazo.png')); ?>" alt="" width="360" height="338">
             <span class="brand-texto">
                 <span class="brand-nombre">Oniria</span>
                 <span class="brand-firma">Consciencia Creativa</span>

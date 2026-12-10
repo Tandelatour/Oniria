@@ -1,7 +1,7 @@
 /*
 Theme Name: Oniria Prototype
 Description: Refonte locale du site Oniria : accueil, services, équipe, projets, contact, dons et blog.
-Version: 0.5.0
+Version: 0.5.1
 */
 
 /* VOICE   occasion, tendre et engagé : un atelier d'art-thérapie
@@ -66,10 +66,10 @@ h1,h2,h3 { font-weight:400; letter-spacing:-.02em; line-height:1.05; }
 .nav { max-width:calc(1320px + 2 * max(5vw,16px)); height:86px; margin:auto; padding:0 max(5vw,16px); display:flex; align-items:center; justify-content:space-between; gap:24px; transition:height .35s; }
 .is-scrolled .nav { height:70px; }
 .brand { display:flex; align-items:center; gap:14px; }
-.brand-logo { display:grid; place-items:center; width:56px; height:56px; border-radius:50%; background:var(--cream); box-shadow:0 0 0 1px color-mix(in srgb,currentColor 25%,transparent); transition:width .35s,height .35s; }
-.brand-logo img { width:46px; height:46px; object-fit:cover; border-radius:50%; mix-blend-mode:multiply; }
-.is-scrolled .brand-logo { width:46px; height:46px; }
-.is-scrolled .brand-logo img { width:38px; height:38px; }
+.brand-logo { width:62px; height:auto; transition:width .35s,filter .35s; }
+.is-scrolled .brand-logo { width:50px; }
+.header-sobre-banda .site-header:not(.is-scrolled) .brand-logo { filter:invert(93%) sepia(10%) saturate(300%); }
+.header-sobre-banda.menu-abierto .site-header:not(.is-scrolled) .brand-logo { filter:none; }
 .brand-texto { display:flex; flex-direction:column; line-height:1; }
 .brand-nombre { font-size:clamp(28px,2.2vw,34px); font-weight:300; letter-spacing:.16em; text-transform:uppercase; }
 .brand-firma { margin-top:2px; font-family:var(--phrase); font-size:25px; color:var(--gold); }
@@ -303,8 +303,7 @@ a.red:hover,a.red:focus { color:var(--cream); background:var(--primary-deep); }
   :root { --header-h:76px; }
   .topbar { display:none; }
   .nav,.is-scrolled .nav { height:76px; }
-  .brand-logo,.is-scrolled .brand-logo { width:46px; height:46px; }
-  .brand-logo img,.is-scrolled .brand-logo img { width:38px; height:38px; }
+  .brand-logo,.is-scrolled .brand-logo { width:48px; }
   .brand-nombre { font-size:24px; }
   .brand-firma { font-size:21px; }
   .hero-inner,.page-hero-inner,.split,.mision-vision,.sumate-grid,.citas,.cta-inner { grid-template-columns:1fr; }

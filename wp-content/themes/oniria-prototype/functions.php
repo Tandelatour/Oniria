@@ -3,7 +3,7 @@
  * Oniria Prototype — réglages du thème, navigation et pages du site.
  */
 
-const ONIRIA_VERSION = '0.5.0';
+const ONIRIA_VERSION = '0.5.1';
 
 add_action('wp_enqueue_scripts', function () {
     wp_enqueue_style('oniria-fonts', 'https://fonts.googleapis.com/css2?family=Italianno&family=Jost:wght@300;400;500&display=swap', [], null);
