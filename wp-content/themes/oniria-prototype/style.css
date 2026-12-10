@@ -1,7 +1,7 @@
 /*
 Theme Name: Oniria Prototype
 Description: Refonte locale du site Oniria : accueil, services, équipe, projets, contact, dons et blog.
-Version: 0.6.0
+Version: 0.6.2
 */
 
 /* VOICE   occasion, tendre et engagé : un atelier d'art-thérapie
@@ -28,6 +28,7 @@ Version: 0.6.0
   --paper:#f8f4ee;
   --line:rgba(52,52,56,.14);
   --phrase:"Italianno","Homemade Apple",cursive;
+  --cita:"Homemade Apple","Italianno",cursive;
   --blob-1:58% 42% 47% 53% / 45% 55% 45% 55%;
   --blob-2:42% 58% 60% 40% / 52% 40% 60% 48%;
   --blob-3:50% 50% 38% 62% / 60% 46% 54% 40%;
@@ -151,7 +152,7 @@ h1,h2,h3 { font-weight:400; letter-spacing:-.02em; line-height:1.05; }
 .cita-banda img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 .cita-banda::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(52,40,48,.55),rgba(52,40,48,.72)); }
 .cita-banda figure { position:relative; z-index:1; max-width:1000px; margin:0; }
-.cita-banda blockquote { margin:0; font-family:var(--phrase); font-size:clamp(38px,4.4vw,70px); line-height:1; }
+.cita-banda blockquote { margin:0; font-family:var(--cita); font-size:clamp(22px,2.3vw,36px); line-height:1.7; }
 .cita-banda figcaption { margin-top:24px; font-size:20px; letter-spacing:.02em; }
 
 /* Mosaïque des pages */
@@ -171,7 +172,7 @@ h1,h2,h3 { font-weight:400; letter-spacing:-.02em; line-height:1.05; }
 .citas { max-width:1320px; margin:auto; display:grid; grid-template-columns:1fr 1fr; gap:clamp(30px,5vw,80px); }
 .citas figure { margin:0; padding-left:28px; border-left:3px solid var(--sage); }
 .citas figure + figure { border-color:var(--terracotta); }
-.citas blockquote { margin:0; font-family:var(--phrase); font-size:clamp(34px,3vw,50px); line-height:1.05; color:var(--primary-deep); }
+.citas blockquote { margin:0; font-family:var(--cita); font-size:clamp(19px,1.6vw,25px); line-height:1.7; color:var(--primary-deep); }
 .citas figcaption { margin-top:14px; }
 
 /* Bandeau contact */
@@ -206,7 +207,7 @@ h1,h2,h3 { font-weight:400; letter-spacing:-.02em; line-height:1.05; }
 .prose p,.prose li { max-width:68ch; }
 .prose ul { padding-left:1.2em; }
 .prose li::marker { color:var(--terracotta); }
-.cita { margin:0 0 30px; padding:24px 28px; border-radius:22px; background:var(--paper); font-family:var(--phrase); font-size:clamp(30px,2.6vw,40px); line-height:1.1; color:var(--primary-deep); }
+.cita { margin:0 0 30px; padding:24px 28px; border-radius:22px; background:var(--paper); font-family:var(--cita); font-size:clamp(17px,1.4vw,21px); line-height:1.75; color:var(--primary-deep); }
 .cita cite { display:block; margin-top:12px; font-family:"Jost",Arial,sans-serif; font-size:16px; font-style:normal; color:var(--slate-deep); }
 
 /* Diplomados */
@@ -344,7 +345,7 @@ a.red:hover,a.red:focus { color:var(--cream); background:var(--primary-deep); }
 
   /* Citation et mosaïque */
   .cita-banda { min-height:0; padding:72px 24px; }
-  .cita-banda blockquote { font-size:34px; }
+  .cita-banda blockquote { font-size:19px; line-height:1.75; }
   .cita-banda figcaption { font-size:17px; }
   .mosaico { grid-template-columns:1fr 1fr; grid-template-rows:none; grid-auto-rows:210px; gap:12px; }
   .tesela { border-radius:20px; }
@@ -354,7 +355,7 @@ a.red:hover,a.red:focus { color:var(--cream); background:var(--primary-deep); }
   .tesela-texto { display:none; }
   .tesela:first-child .tesela-texto,.tesela:last-child .tesela-texto { display:block; font-size:14.5px; }
   .citas { grid-template-columns:1fr; gap:28px; }
-  .citas blockquote { font-size:32px; }
+  .citas blockquote { font-size:18px; }
 
   /* Bandeau contact */
   .cta { padding:56px 20px; }
@@ -377,7 +378,7 @@ a.red:hover,a.red:focus { color:var(--cream); background:var(--primary-deep); }
   .split,.split-reverse { grid-template-columns:1fr; gap:22px; }
   .split-img,.split-reverse .split-img { order:0; position:static; aspect-ratio:16/10; border-radius:24px; box-shadow:none; }
   .prose h2 { font-size:32px; margin-bottom:16px; }
-  .cita { padding:20px; font-size:28px; }
+  .cita { padding:20px; font-size:16px; }
   .diplomado summary { flex-direction:column; align-items:flex-start; gap:8px; padding:18px 20px; }
   .diplomado-body { padding:0 20px 24px; }
   .mision-vision { grid-template-columns:1fr; gap:14px; }

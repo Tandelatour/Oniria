@@ -3,10 +3,10 @@
  * Oniria Prototype — réglages du thème, navigation et pages du site.
  */
 
-const ONIRIA_VERSION = '0.6.1';
+const ONIRIA_VERSION = '0.6.2';
 
 add_action('wp_enqueue_scripts', function () {
-    wp_enqueue_style('oniria-fonts', 'https://fonts.googleapis.com/css2?family=Italianno&family=Jost:wght@300;400;500&display=swap', [], null);
+    wp_enqueue_style('oniria-fonts', 'https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Italianno&family=Jost:wght@300;400;500&display=swap', [], null);
     wp_enqueue_style('oniria-style', get_stylesheet_uri(), ['oniria-fonts'], ONIRIA_VERSION);
     wp_enqueue_script('oniria-nav', get_theme_file_uri('assets/js/nav.js'), [], ONIRIA_VERSION, ['strategy' => 'defer', 'in_footer' => true]);
 });
