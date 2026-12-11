@@ -18,6 +18,14 @@ $valores = [oniria_t('Diversidad'), oniria_t('Equidad'), oniria_t('Solidaridad')
         'estilo' => 'banda',
     ]); ?>
 
+    <nav class="subnav" aria-label="<?php echo esc_attr(oniria_t('Quiénes somos')); ?>">
+        <a href="#historia"><?php echo esc_html(oniria_t('Historia')); ?></a>
+        <a href="#mision"><?php echo esc_html(oniria_t('Misión')); ?> &amp; <?php echo esc_html(oniria_t('Visión')); ?></a>
+        <a href="#valores"><?php echo esc_html(oniria_t('Valores')); ?></a>
+        <a href="#equipo"><?php echo esc_html(oniria_t('El equipo')); ?></a>
+        <a href="#sumate"><?php echo esc_html(oniria_t('Súmate')); ?></a>
+    </nav>
+
     <section class="section split" id="historia">
         <?php echo oniria_foto('pexels-kolkatarchobiwala-30575027.webp', 'split-img'); ?>
         <div class="prose">
@@ -35,7 +43,7 @@ $valores = [oniria_t('Diversidad'), oniria_t('Equidad'), oniria_t('Solidaridad')
         </figure>
     </section>
 
-    <section class="section mision-vision">
+    <section class="section mision-vision" id="mision">
         <article>
             <h2><?php echo esc_html(oniria_t('Misión')); ?></h2>
             <p><?php echo esc_html(oniria_t('Promover la salud mental, la educación y la transformación social a través de las artes, desde la perspectiva de género y con base en la defensa de los derechos humanos.')); ?></p>
@@ -72,7 +80,7 @@ $valores = [oniria_t('Diversidad'), oniria_t('Equidad'), oniria_t('Solidaridad')
         <p class="centrado"><a class="button" href="<?php echo esc_url(oniria_url('equipo')); ?>"><?php echo esc_html(oniria_t('Conoce al equipo')); ?></a></p>
     </section>
 
-    <section class="section puente">
+    <section class="section puente" id="sumate">
         <div class="puente-inner">
             <p class="frase"><?php echo esc_html(oniria_t('Súmate')); ?></p>
             <h2><?php echo esc_html(oniria_t('Construyamos juntas')); ?></h2>

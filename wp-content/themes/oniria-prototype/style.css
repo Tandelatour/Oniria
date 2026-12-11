@@ -1,7 +1,7 @@
 /*
 Theme Name: Oniria Prototype
 Description: Site Oniria : accueil, services, formation, qui sommes-nous, équipe (une page par personne), s'engager, contact et blog.
-Version: 0.10.0
+Version: 0.10.1
 */
 
 /* VOICE   tendre et engagé, sobre : un atelier d'art-thérapie
@@ -320,15 +320,6 @@ a.red:hover,a.red:focus { color:var(--cream); background:var(--primary-deep); }
 .idiomas a[aria-current] { color:var(--primary-deep); font-style:italic; font-weight:600; }
 .footer-copy { margin:0; padding:14px 16px; text-align:center; font-size:14px; color:var(--cream); background:var(--primary-deep); letter-spacing:.02em; }
 
-/* Sous-menus (Quiénes somos, Súmate) : liste qui s'ouvre au survol ou au clavier sur ordinateur, toujours visible dans le menu mobile. */
-.menu-con-sub { position:relative; }
-.menu-con-sub > a { padding-right:16px; }
-.menu-con-sub > a::before { content:""; position:absolute; right:0; top:50%; width:6px; height:6px; margin-top:-5px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:rotate(45deg); opacity:.7; }
-.submenu { position:absolute; top:100%; left:50%; z-index:5; min-width:230px; margin:0; padding:12px 0; list-style:none; color:var(--ink); background:var(--paper); border-top:2px solid var(--primary); box-shadow:0 18px 40px rgba(52,40,48,.12); opacity:0; visibility:hidden; transform:translate(-50%,8px); transition:opacity .2s,transform .2s,visibility .2s; }
-.menu-con-sub:hover > .submenu,.menu-con-sub:focus-within > .submenu { opacity:1; visibility:visible; transform:translate(-50%,0); }
-.submenu a { display:block; padding:9px 24px; font-size:15px; letter-spacing:.02em; white-space:nowrap; }
-.submenu a::after { display:none; }
-.submenu a:hover,.submenu a:focus { color:var(--primary-deep); background:#efe6ea; }
 
 /* Services et formation : une grande photo, le texte à côté */
 .lead { font-size:clamp(18px,1.4vw,20px); line-height:1.6; }
@@ -440,8 +431,6 @@ a.red:hover,a.red:focus { color:var(--cream); background:var(--primary-deep); }
   .menu { display:none; position:absolute; top:100%; left:0; right:0; flex-direction:column; align-items:flex-start; gap:4px; padding:12px max(4vw,16px) 28px; color:var(--ink); background:var(--paper); border-bottom:1px solid var(--line); font-size:20px; }
   .menu.is-open { display:flex; }
   .menu .menu-donar { margin:12px 0 0; }
-  .submenu { position:static; min-width:0; padding:0 0 8px 18px; border:0; background:none; box-shadow:none; opacity:1; visibility:visible; transform:none; }
-  .menu-con-sub > a::before { display:none; }
   .servicio,.servicio-reverso { grid-template-columns:1fr; }
   .servicio-foto { position:static; }
   .servicio-reverso .servicio-foto { order:0; }
@@ -581,9 +570,6 @@ a.red:hover,a.red:focus { color:var(--cream); background:var(--primary-deep); }
 
 /* Mobile : nouvelles pages (v0.10) */
 @media (max-width:760px) {
-  .submenu a { padding:8px 0; font-family:"Jost",Arial,sans-serif; font-size:17px; color:var(--slate-deep); }
-  .menu li.menu-con-sub { border-bottom:1px solid var(--line); }
-  .menu .submenu li { border:0; }
   .pilar img { aspect-ratio:4/5; border-radius:var(--radio); }
   .pilar-body { padding:18px 2px 0; }
   .datos { grid-template-columns:1fr; gap:10px; }

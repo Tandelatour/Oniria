@@ -3,7 +3,7 @@
  * Oniria Prototype — réglages du thème, navigation et pages du site.
  */
 
-const ONIRIA_VERSION = '0.10.0';
+const ONIRIA_VERSION = '0.10.1';
 
 require_once __DIR__ . '/inc/idiomas.php';
 
@@ -33,24 +33,17 @@ function oniria_pages(): array
 }
 
 /**
- * Menu principal : entrées de premier niveau et sous-menus (slug => sous-entrées [titre, slug, ancre]).
- * Le blog reste hors du menu tant qu'il n'a pas d'articles.
+ * Menu principal, à plat : slug => [titre, pages qui allument l'entrée].
+ * L'équipe est rattachée à Quiénes somos ; le blog reste hors du menu tant qu'il n'a pas d'articles.
  */
 function oniria_menu(): array
 {
     return [
-        'servicios' => [oniria_t('Servicios'), []],
-        'formacion' => [oniria_t('Formación'), []],
-        'nosotras'  => [oniria_t('Quiénes somos'), [
-            [oniria_t('La asociación'), 'nosotras', ''],
-            [oniria_t('El equipo'), 'equipo', ''],
-        ]],
-        'sumate'    => [oniria_t('Súmate'), [
-            [oniria_t('Voluntariado'), 'sumate', 'voluntariado'],
-            [oniria_t('Servicio social'), 'sumate', 'servicio-social'],
-            [oniria_t('Alianzas'), 'sumate', 'alianzas'],
-        ]],
-        'contacto'  => [oniria_t('Contacto'), []],
+        'servicios' => [oniria_t('Servicios'), ['servicios']],
+        'formacion' => [oniria_t('Formación'), ['formacion']],
+        'nosotras'  => [oniria_t('Quiénes somos'), ['nosotras', 'equipo']],
+        'sumate'    => [oniria_t('Súmate'), ['sumate']],
+        'contacto'  => [oniria_t('Contacto'), ['contacto']],
     ];
 }
 

@@ -21,6 +21,10 @@ $formas = [
         'estilo' => 'arco',
     ]); ?>
 
+    <nav class="subnav" aria-label="<?php echo esc_attr(oniria_t('Súmate')); ?>">
+        <?php foreach ($formas as [$id, $tono, $titulo]) : ?><a href="#<?php echo esc_attr($id); ?>"><?php echo esc_html($titulo); ?></a><?php endforeach; ?>
+    </nav>
+
     <section class="section formas" aria-label="<?php echo esc_attr(oniria_t('Formas de sumarse')); ?>">
         <div class="formas-grid">
             <?php foreach ($formas as [$id, $tono, $titulo, $texto, $foto]) : ?>
