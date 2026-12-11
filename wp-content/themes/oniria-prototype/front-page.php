@@ -57,7 +57,7 @@ $paginas = [
     </section>
 
     <section class="section resumen" id="resumen" aria-label="<?php echo esc_attr(oniria_t('Oniria en resumen')); ?>">
-        <dl class="resumen-grid">
+        <dl class="resumen-grid" tabindex="0">
             <?php foreach ($resumen as [$titulo, $texto, $mancha]) : ?>
                 <div style="--mancha:url('<?php echo esc_url(oniria_img($mancha)); ?>')">
                     <dt><?php echo esc_html($titulo); ?></dt>
