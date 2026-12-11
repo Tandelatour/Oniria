@@ -43,7 +43,7 @@ $paginas = [
                 <img class="mancha mancha-1" src="<?php echo esc_url(oniria_img('watercolor-2.webp')); ?>" alt="">
                 <img class="mancha mancha-2" src="<?php echo esc_url(oniria_img('watercolor-4.webp')); ?>" alt="">
                 <img class="mancha mancha-3" src="<?php echo esc_url(oniria_img('watercolor-3.webp')); ?>" alt="">
-                <?php echo oniria_foto(apply_filters('oniria_hero_foto', 'herbier' === oniria_axe() ? 'pexels-hannah-barata-776560167-27865631.webp' : 'pexels-cottonbro-7669343.webp'), 'foto foto-1', '', false); ?>
+                <?php echo oniria_foto(apply_filters('oniria_hero_foto', 'herbier' === oniria_axe() ? 'pexels-gulsahaydgn-17639518-oniria.webp' : 'pexels-cottonbro-7669343.webp'), 'foto foto-1', '', false); ?>
                 <?php echo oniria_foto('pexels-emeverydayliving-9743882.webp', 'foto foto-2', '', false); ?>
                 <?php echo oniria_foto('pexels-jonathanborba-4309869.webp', 'foto foto-3', '', false); ?>
                 <?php if (oniria_axe()) : ?>
