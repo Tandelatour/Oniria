@@ -3,7 +3,7 @@
  * Oniria Prototype — réglages du thème, navigation et pages du site.
  */
 
-const ONIRIA_VERSION = '0.10.1';
+const ONIRIA_VERSION = '0.11.0';
 
 require_once __DIR__ . '/inc/idiomas.php';
 
@@ -53,7 +53,7 @@ function oniria_menu(): array
  */
 function oniria_axe(): string
 {
-    return (string) apply_filters('oniria_axe', '');
+    return (string) apply_filters('oniria_axe', 'herbier');
 }
 add_filter('body_class', function (array $classes) {
     if (oniria_axe()) {

@@ -1,7 +1,7 @@
 /*
 Theme Name: Oniria Prototype
 Description: Site Oniria : accueil, services, formation, qui sommes-nous, équipe (une page par personne), s'engager, contact et blog.
-Version: 0.10.1
+Version: 0.11.0
 */
 
 /* VOICE   tendre et engagé, sobre : un atelier d'art-thérapie
@@ -714,3 +714,10 @@ body:is(.axe-herbier,.axe-editorial).header-sobre-banda .site-header:not(.is-scr
 :is(.axe-herbier,.axe-editorial) .page-hero { padding-bottom:clamp(40px,5vw,80px) !important; }
 :is(.axe-herbier,.axe-editorial) .page-hero .onda { display:none; }
 :is(.axe-herbier,.axe-editorial) .page-hero + .subnav,:is(.axe-herbier,.axe-editorial) .page-hero + .section { border-top:1px solid var(--line); }
+/* Herbier : bandeau de contact clair, avec un brin de fleurs */
+.axe-herbier .cta { color:var(--ink); background:var(--paper); border-top:1px solid var(--line); }
+.axe-herbier .cta::after { content:""; position:absolute; z-index:2; width:70px; height:70%; right:.5%; top:6%; background:url("assets/images/trazos/rama.svg") center/contain no-repeat; }
+.axe-herbier .cta .frase { color:var(--primary-deep); }
+.axe-herbier .cta h2 { font-weight:400; color:#3d3340; }
+.axe-herbier .cta-card { position:relative; z-index:1; background:var(--cream); border:1px solid var(--line); }
+@media (max-width:760px) { .axe-herbier .cta::after { display:none; } }
