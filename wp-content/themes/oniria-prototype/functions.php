@@ -3,7 +3,7 @@
  * Oniria Prototype — réglages du thème, navigation et pages du site.
  */
 
-const ONIRIA_VERSION = '0.14.0';
+const ONIRIA_VERSION = '0.14.1';
 
 require_once __DIR__ . '/inc/idiomas.php';
 require_once __DIR__ . '/inc/seo.php';

@@ -11,7 +11,7 @@ $c = oniria_contacto();
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <?php wp_head(); ?>
 </head>
-<body <?php body_class($sobre_banda ? 'header-sobre-banda' : 'header-solido'); ?>>
+<body <?php body_class(array_merge([$sobre_banda ? 'header-sobre-banda' : 'header-solido'], 'inicio' === $actual ? ['es-inicio'] : [])); ?>>
 <?php wp_body_open(); ?>
 <a class="skip-link" href="#contenido"><?php echo esc_html(oniria_t('Ir al contenido principal')); ?></a>
 <header class="site-header" id="site-header">
