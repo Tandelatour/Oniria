@@ -1,7 +1,7 @@
 /*
 Theme Name: Oniria Prototype
 Description: Refonte locale du site Oniria : accueil, services, équipe, projets, contact, dons et blog.
-Version: 0.9.2
+Version: 0.9.3
 */
 
 /* VOICE   occasion, tendre et engagé : un atelier d'art-thérapie
@@ -158,10 +158,9 @@ h1,h2,h3 { font-family:var(--titulo); font-weight:500; letter-spacing:-.01em; li
 .cita-banda figcaption::before { content:""; display:block; width:40px; height:1px; margin:0 auto 18px; background:var(--gold); }
 
 /* Mosaïque des pages */
-.mosaico { max-width:1320px; margin:auto; display:grid; grid-template-columns:1.3fr 1fr 1fr; grid-template-rows:repeat(2,minmax(240px,1fr)); gap:clamp(14px,1.6vw,22px); }
+.mosaico { max-width:1320px; margin:auto; display:grid; grid-template-columns:1.3fr 1fr; grid-template-rows:repeat(2,minmax(240px,1fr)); gap:clamp(14px,1.6vw,22px); }
 .tesela { position:relative; display:flex; align-items:flex-end; overflow:hidden; border-radius:26px; color:var(--cream); isolation:isolate; }
 .tesela:first-child { grid-row:span 2; }
-.tesela:last-child { grid-column:span 2; }
 .tesela img { position:absolute; inset:0; z-index:-2; width:100%; height:100%; object-fit:cover; transition:transform .6s; }
 .tesela::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,rgba(40,30,38,.05) 0%,rgba(40,30,38,.55) 45%,rgba(40,30,38,.9)); }
 .tesela:hover img,.tesela:focus img { transform:scale(1.05); }
@@ -439,11 +438,11 @@ a.red:hover,a.red:focus { color:var(--cream); background:var(--primary-deep); }
   .cita-banda figcaption { font-size:13px; }
   .mosaico { grid-template-columns:1fr 1fr; grid-template-rows:none; grid-auto-rows:210px; gap:12px; }
   .tesela { border-radius:20px; }
-  .tesela:first-child,.tesela:last-child { grid-column:span 2; grid-row:auto; }
+  .tesela:first-child { grid-column:span 2; grid-row:auto; }
   .tesela-body { padding:16px; }
   .tesela-titulo { font-size:30px; }
   .tesela-texto { display:none; }
-  .tesela:first-child .tesela-texto,.tesela:last-child .tesela-texto { display:block; font-size:14.5px; }
+  .tesela:first-child .tesela-texto { display:block; font-size:14.5px; }
   .cita-sola blockquote { font-size:19px; }
 
   /* Bandeau contact */

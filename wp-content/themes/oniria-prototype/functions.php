@@ -3,7 +3,7 @@
  * Oniria Prototype — réglages du thème, navigation et pages du site.
  */
 
-const ONIRIA_VERSION = '0.9.2';
+const ONIRIA_VERSION = '0.9.3';
 
 require_once __DIR__ . '/inc/idiomas.php';
 
@@ -27,12 +27,27 @@ function oniria_pages(): array
     return [
         'servicios' => oniria_t('Servicios'),
         'nosotras'  => oniria_t('Nosotras'),
-        'proyectos' => oniria_t('Proyectos'),
         'blog'      => oniria_t('Blog'),
         'contacto'  => oniria_t('Contacto'),
-        'donar'     => oniria_t('Donar'),
     ];
 }
+
+/**
+ * Pages mises de côté : Proyectos (en attendant des projets à montrer) et Donar
+ * (en attendant le statut qui autorise les dons). Leur modèle reste dans le thème ;
+ * pour les rétablir, les remettre dans oniria_pages() et les retirer d'ici.
+ */
+function oniria_paginas_retiradas(): array
+{
+    return ['proyectos', 'donar'];
+}
+
+add_action('template_redirect', function () {
+    if (is_page(oniria_paginas_retiradas())) {
+        wp_safe_redirect(home_url('/'), 302);
+        exit;
+    }
+});
 
 /** Coordonnées et réseaux. Remplir les URL des réseaux pour les afficher en lien. */
 function oniria_contacto(): array
