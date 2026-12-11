@@ -91,7 +91,7 @@ add_action('wp_head', function () {
     }
     $locales = ['es' => 'es_MX', 'fr' => 'fr_FR', 'en' => 'en_US'];
     $persona = oniria_persona_actual();
-    $imagen  = $persona && $persona['foto'] ? oniria_img('equipo/' . $persona['foto']) : oniria_img('galeria/pexels-rahulp9800-3893650.webp');
+    $imagen  = $persona && $persona['foto'] ? oniria_img('equipo/' . $persona['foto']) : oniria_img('galeria/pexels-hannah-barata-776560167-27865631.webp');
     printf('<meta name="description" content="%s">' . "\n", esc_attr($desc));
     printf('<meta property="og:site_name" content="%s">' . "\n", esc_attr(ONIRIA_NOMBRE));
     printf('<meta property="og:type" content="website">' . "\n");
