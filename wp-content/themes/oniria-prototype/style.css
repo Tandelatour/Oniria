@@ -762,7 +762,7 @@ body.axe-calido.header-sobre-banda.menu-abierto .site-header:not(.is-scrolled) .
 body.axe-calido.header-sobre-banda.menu-abierto .site-header:not(.is-scrolled) .brand-firma { color:var(--gold); }
 .axe-calido.header-sobre-banda .topbar { color:var(--cream); border-color:rgba(255,255,255,.18); }
 .axe-calido .hero { color:var(--cream); background:var(--primary-deep); }
-.axe-calido .hero::before { display:block; }
+.axe-calido .hero::before { display:none; }
 .axe-calido .hero h1 { color:var(--cream); }
 .axe-calido .hero h1 em { color:#f3d9c9; }
 .axe-calido .hero h1 em::after { background:#f3d9c9; opacity:.5; }
