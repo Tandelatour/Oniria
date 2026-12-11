@@ -1,7 +1,7 @@
 /*
 Theme Name: Oniria Prototype
 Description: Site Oniria : accueil, services, formation, qui sommes-nous, équipe (une page par personne), s'engager, contact et blog.
-Version: 0.11.0
+Version: 0.13.0
 */
 
 /* VOICE   tendre et engagé, sobre : un atelier d'art-thérapie
@@ -747,3 +747,51 @@ mark.por-completar { padding:0 4px; background:#f6dd8f; color:var(--ink); font-w
 .contacto-privacidad { padding-top:0; }
 .contacto-privacidad p { max-width:760px; margin:0 auto; font-size:15px; color:var(--slate-deep); text-align:center; }
 .contacto-privacidad a { color:var(--primary-deep); }
+
+/* ---- Entre-deux « cálido » : la base Herbier réchauffée — aplats de couleur, taches d'aquarelle, accroches manuscrites, visages ---- */
+/* Accroches à nouveau à la main (Italianno), en mauve */
+.axe-calido .section-heading .frase,.axe-calido .page-hero .frase,.axe-calido .puente .frase,.axe-calido .cta .frase { margin:0 0 4px; font:400 clamp(36px,3.2vw,50px)/1 var(--phrase); letter-spacing:0; text-transform:none; color:var(--primary); }
+.axe-calido .cta .frase { color:#f3d9c9; }
+/* Héros : la photo déchirée posée sur un grand aplat mauve et des taches d'aquarelle */
+.axe-calido .hero { background:linear-gradient(90deg,var(--cream) 0 58%,transparent 58%),var(--cream); }
+.axe-calido .hero::after { content:""; position:absolute; z-index:0; top:calc(var(--header-h) + 24px); right:0; bottom:0; width:38%; background:var(--primary-deep); border-radius:220px 0 0 0; }
+.axe-calido .hero-inner { position:relative; z-index:1; }
+.axe-calido .pastilla { display:none; }
+.axe-calido .hero-collage .mancha { display:block; opacity:.85; }
+.axe-calido .hero-collage .mancha-1 { z-index:1; width:58%; top:-4%; right:auto; left:2%; }
+.axe-calido .hero-collage .mancha-2 { z-index:3; width:34%; bottom:2%; left:4%; }
+.axe-calido .hero-collage .mancha-3 { display:none; }
+.axe-calido .rama { filter:brightness(0) invert(.94) sepia(.3); }
+/* Piliers : les photos de personnes reviennent, l'icône en pastille posée dessus */
+.axe-calido .pilares { background:var(--paper); }
+.axe-calido .pilar { position:relative; }
+.axe-calido .pilar > img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:var(--radio); }
+.axe-calido .pilar-icono { position:relative; z-index:1; width:92px; height:92px; margin-top:-46px; border:5px solid var(--paper); }
+.axe-calido .pilar-body { padding-top:14px; }
+/* Citations sur fond mauve doux, tache d'aquarelle en coin */
+.axe-calido .voces { position:relative; overflow:hidden; background:#efe4e8; }
+.axe-calido .voces::before { content:""; position:absolute; width:340px; height:340px; right:-90px; top:-110px; background:url("assets/images/watercolor-2.webp") center/contain no-repeat; opacity:.5; }
+.axe-calido .voces-grid,.axe-calido .rotulo { position:relative; }
+.axe-calido .voz + .voz { border-color:rgba(122,86,103,.2); }
+.axe-calido .franja-palabras { background:var(--terracotta-deep); }
+/* Bandeaux des pages : teinte douce de la couleur de la page et tache d'aquarelle */
+.axe-calido .page-hero { --tono:var(--suave,#efe6ea); background:var(--suave,#efe6ea); }
+.axe-calido .page-hero.tono-primary { --suave:#efe4e8; } .axe-calido .page-hero.tono-teal { --suave:#e1ecea; } .axe-calido .page-hero.tono-terracotta { --suave:#f4e2da; } .axe-calido .page-hero.tono-sage { --suave:#e9ede1; } .axe-calido .page-hero.tono-slate { --suave:#e6e8ec; }
+.axe-calido .page-hero-art::before { display:none; }
+.axe-calido .page-hero-art .mancha { display:block; z-index:0; width:72%; opacity:.8; }
+.axe-calido .page-hero-art .foto { z-index:1; }
+.axe-calido .persona-hero { background:#efe4e8; }
+/* Bandeau de contact : de nouveau un aplat de couleur chaleureux */
+.axe-calido .cta { color:var(--cream); background:var(--primary-deep); border:0; }
+.axe-calido .cta h2 { color:var(--cream); }
+.axe-calido .cta::after { filter:brightness(0) invert(.94); opacity:.7; }
+.axe-calido .cta-card { background:var(--paper); border:0; }
+/* Portraits de l'équipe : l'arche teintée d'avant */
+.axe-calido .retrato-arco { aspect-ratio:4/5; border-radius:999px 999px var(--radio) var(--radio); }
+@media (max-width:760px) {
+  .axe-calido .hero { background:var(--cream); }
+  .axe-calido .hero::after { display:none; }
+  .axe-calido .hero-collage::after { content:""; position:absolute; z-index:0; top:2%; bottom:6%; right:-10vw; width:84%; background:var(--primary-deep); border-radius:120px 0 0 0; }
+  .axe-calido .pilar-grid { display:grid; grid-template-columns:1fr; gap:40px; }
+  .axe-calido .pilar + .pilar { border-top:0; padding-top:0; }
+}

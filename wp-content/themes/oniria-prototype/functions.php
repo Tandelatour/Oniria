@@ -3,7 +3,7 @@
  * Oniria Prototype — réglages du thème, navigation et pages du site.
  */
 
-const ONIRIA_VERSION = '0.12.3';
+const ONIRIA_VERSION = '0.13.0';
 
 require_once __DIR__ . '/inc/idiomas.php';
 require_once __DIR__ . '/inc/seo.php';
@@ -96,14 +96,18 @@ function oniria_menu(): array
 
 /**
  * Axe esthétique à l'essai : '' (actuel), 'herbier' (papier déchiré, pastilles, fleurs au trait)
- * ou 'editorial' (clair, typographique, filets). Ajouté en classe du <body>.
+ * 'editorial' (clair, typographique, filets) ou 'calido' (entre-deux chaleureux, sur la base Herbier). Ajouté en classe du <body>.
  */
 function oniria_axe(): string
 {
-    return (string) apply_filters('oniria_axe', 'herbier');
+    return (string) apply_filters('oniria_axe', 'calido');
 }
 add_filter('body_class', function (array $classes) {
     if (oniria_axe()) {
+        // 'calido' = entre-deux : la base Herbier, réchauffée (aplats de couleur, aquarelle, écriture manuscrite, visages).
+        if ('calido' === oniria_axe()) {
+            $classes[] = 'axe-herbier';
+        }
         $classes[] = 'axe-' . oniria_axe();
     }
     return $classes;
