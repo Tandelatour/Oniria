@@ -19,8 +19,8 @@ function oniria_idiomas(): array
 function oniria_slugs(string $lang): array
 {
     $slugs = [
-        'fr' => ['servicios' => 'services', 'nosotras' => 'qui-sommes-nous', 'proyectos' => 'projets', 'blog' => 'blog', 'contacto' => 'contact', 'donar' => 'faire-un-don'],
-        'en' => ['servicios' => 'services', 'nosotras' => 'about-us', 'proyectos' => 'projects', 'blog' => 'blog', 'contacto' => 'contact', 'donar' => 'donate'],
+        'fr' => ['servicios' => 'services', 'formacion' => 'formations', 'nosotras' => 'qui-sommes-nous', 'equipo' => 'equipe', 'sumate' => 's-engager', 'proyectos' => 'projets', 'blog' => 'blog', 'contacto' => 'contact', 'donar' => 'faire-un-don', 'aviso-de-privacidad' => 'confidentialite', 'aviso-legal' => 'mentions-legales'],
+        'en' => ['servicios' => 'services', 'formacion' => 'training', 'nosotras' => 'about-us', 'equipo' => 'team', 'sumate' => 'get-involved', 'proyectos' => 'projects', 'blog' => 'blog', 'contacto' => 'contact', 'donar' => 'donate', 'aviso-de-privacidad' => 'privacy-notice', 'aviso-legal' => 'legal-notice'],
     ];
     return $slugs[$lang] ?? [];
 }
@@ -72,11 +72,15 @@ function oniria_actual(): string
     return is_page() ? (string) get_post_field('post_name', get_queried_object_id()) : '';
 }
 
-/** Adresses /fr/… et /en/… vers les pages espagnoles. */
+/** Adresses /fr/… et /en/… vers les pages espagnoles, et pages dédiées de l'équipe (/equipo/<persona>/). */
 add_action('init', function () {
     add_rewrite_tag('%oniria_lang%', '([a-z]{2})');
+    add_rewrite_tag('%oniria_persona%', '([a-z0-9-]+)');
+    add_rewrite_rule('^equipo/([a-z0-9-]+)/?$', 'index.php?pagename=equipo&oniria_persona=$matches[1]', 'top');
     foreach (array_slice(array_keys(oniria_idiomas()), 1) as $lang) {
         add_rewrite_rule('^' . $lang . '/?$', 'index.php?oniria_lang=' . $lang, 'top');
+        $equipo = oniria_slugs($lang)['equipo'];
+        add_rewrite_rule('^' . $lang . '/' . $equipo . '/([a-z0-9-]+)/?$', 'index.php?oniria_lang=' . $lang . '&pagename=equipo&oniria_persona=$matches[1]', 'top');
         foreach (oniria_slugs($lang) as $es => $slug) {
             add_rewrite_rule('^' . $lang . '/' . $slug . '/page/([0-9]+)/?$', 'index.php?oniria_lang=' . $lang . '&pagename=' . $es . '&paged=$matches[1]', 'top');
             add_rewrite_rule('^' . $lang . '/' . $slug . '/?$', 'index.php?oniria_lang=' . $lang . '&pagename=' . $es, 'top');
@@ -119,24 +123,53 @@ add_filter('document_title_parts', function (array $parts) {
     return $parts;
 });
 
-/** Liens hreflang vers les autres langues, pour les moteurs de recherche. */
-add_action('wp_head', function () {
+/**
+ * Adresse de la page affichée dans une langue (page du thème, ou page dédiée d'une personne de l'équipe),
+ * ou null pour un autre contenu.
+ */
+function oniria_url_actual(string $lang): ?string
+{
     $actual = oniria_actual();
     if ('' === $actual || ('inicio' !== $actual && !array_key_exists($actual, oniria_pages()))) {
+        return null;
+    }
+    $persona = oniria_persona_actual();
+    if ($persona) {
+        return oniria_persona_url($persona, $lang);
+    }
+    return oniria_url('inicio' === $actual ? '' : $actual, $lang);
+}
+
+/** Liens hreflang vers les autres langues, pour les moteurs de recherche. */
+add_action('wp_head', function () {
+    if (null === oniria_url_actual('es')) {
         return;
     }
-    $slug = 'inicio' === $actual ? '' : $actual;
     foreach (array_keys(oniria_idiomas()) as $lang) {
-        printf('<link rel="alternate" hreflang="%s" href="%s">' . "\n", esc_attr(oniria_codigo($lang)), esc_url(oniria_url($slug, $lang)));
+        printf('<link rel="alternate" hreflang="%s" href="%s">' . "\n", esc_attr(oniria_codigo($lang)), esc_url(oniria_url_actual($lang)));
     }
-    printf('<link rel="alternate" hreflang="x-default" href="%s">' . "\n", esc_url(oniria_url($slug, 'es')));
+    printf('<link rel="alternate" hreflang="x-default" href="%s">' . "\n", esc_url(oniria_url_actual('es')));
 }, 2);
 
-/** Adresse canonique dans la langue affichée (sinon WordPress indique l'adresse espagnole). */
+/** Adresse canonique dans la langue affichée (sinon WordPress indique l'adresse de la page espagnole). */
 add_filter('get_canonical_url', function (string $url) {
-    $actual = oniria_actual();
-    if ('es' === oniria_lang() || ('inicio' !== $actual && !array_key_exists($actual, oniria_pages()))) {
-        return $url;
+    return oniria_url_actual(oniria_lang()) ?? $url;
+});
+
+/** Page dédiée d'une personne : son nom en titre d'onglet ; adresse inconnue : page introuvable. */
+add_filter('document_title_parts', function (array $parts) {
+    $persona = oniria_persona_actual();
+    if ($persona) {
+        $parts['title'] = $persona['nombre'];
     }
-    return oniria_url('inicio' === $actual ? '' : $actual);
+    return $parts;
+}, 20);
+add_action('template_redirect', function () {
+    if ('' !== (string) get_query_var('oniria_persona') && !oniria_persona_actual()) {
+        global $wp_query;
+        if ($wp_query) {
+            $wp_query->set_404();
+        }
+        status_header(404);
+    }
 });

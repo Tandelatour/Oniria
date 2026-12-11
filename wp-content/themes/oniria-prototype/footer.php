@@ -22,7 +22,12 @@ $c = oniria_contacto();
             </div>
         </div>
     </div>
-    <p class="footer-copy">© <?php echo esc_html(wp_date('Y')); ?> Oniria · Consciencia Creativa A.C.</p>
+    <p class="footer-copy">
+        <span>© <?php echo esc_html(wp_date('Y')); ?> Oniria · Consciencia Creativa A.C.</span>
+        <?php foreach (oniria_paginas_legales() as $slug) : ?>
+            <a href="<?php echo esc_url(oniria_url($slug)); ?>"><?php echo esc_html(oniria_pages()[$slug]); ?></a>
+        <?php endforeach; ?>
+    </p>
 </footer>
 <?php wp_footer(); ?>
 </body>
