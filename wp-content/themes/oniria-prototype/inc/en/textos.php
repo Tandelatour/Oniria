@@ -180,4 +180,5 @@ return [
     'Hay muchas maneras de formar parte de Oniria y de acompañar su trabajo.' => 'There are many ways to be part of Oniria and support its work.',
     'Formas de sumarse' => 'Ways to get involved',
     'Escríbenos' => 'Write to us',
+    '“El arte es la expresión suprema del ser humano.”' => '“Art is the supreme expression of the human being.”',
 ];

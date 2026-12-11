@@ -58,6 +58,13 @@ $paginas = [
         <p class="deslizar" aria-hidden="true"><?php echo esc_html(oniria_t('Desliza →')); ?></p>
     </section>
 
+    <section class="section cita-sola" aria-label="<?php echo esc_attr(oniria_t('Cita')); ?>">
+        <figure>
+            <blockquote><?php echo esc_html(oniria_t('“El arte es la expresión suprema del ser humano.”')); ?></blockquote>
+            <figcaption>Isadora Duncan</figcaption>
+        </figure>
+    </section>
+
     <section class="section pilares" id="pilares" aria-labelledby="pilares-title">
         <div class="section-heading">
             <p class="frase"><?php echo esc_html(oniria_t('Lo que nos mueve')); ?></p>
