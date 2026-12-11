@@ -6,7 +6,7 @@ return [
         'tono'    => 'primary',
         'corto'   => 'Art-thérapie individuelle',
         'titulo'  => 'Art-thérapie individuelle',
-        'foto'    => 'pexels-rahulp9800-3893650.webp',
+        'foto'    => 'pexels-rethaferguson-3817580.webp',
         'intro'   => [
             'L’art-thérapie est une discipline d’accompagnement thérapeutique qui trouve dans l’acte de création une voie pour favoriser des processus de transformation personnelle. À travers leurs productions, les personnes peuvent explorer des aspects de leur expérience et de leur monde intérieur, et leur donner forme par l’expression et l’élaboration symbolique. Chaque œuvre s’inscrit dans un parcours singulier, où peuvent naître de nouvelles significations et de nouvelles perspectives.',
         ],
@@ -86,7 +86,7 @@ return [
         'tono'    => 'terracotta',
         'corto'   => 'Médiation artistique',
         'titulo'  => 'Projets de médiation artistique',
-        'foto'    => 'pexels-shvetsa-5642025.webp',
+        'foto'    => 'pexels-vlada-karpovich-7356468.webp',
         'intro'   => [
             'La médiation artistique est une méthode d’intervention socio-éducative qui utilise l’art et les processus de création comme outils pour favoriser le développement personnel, l’inclusion sociale et la transformation des personnes et de leur environnement.',
             'Dans cette perspective, l’art devient un moyen d’explorer ses capacités, d’exprimer ses émotions, de partager des expériences et d’apprendre. Par la création, les personnes peuvent trouver de nouvelles façons de communiquer, de se reconnaître et d’entrer en relation avec les autres.',

@@ -6,7 +6,7 @@ return [
         'tono'    => 'primary',
         'corto'   => 'Individual art therapy',
         'titulo'  => 'Individual art therapy',
-        'foto'    => 'pexels-rahulp9800-3893650.webp',
+        'foto'    => 'pexels-rethaferguson-3817580.webp',
         'intro'   => [
             'Art therapy is a form of therapeutic support that finds in the act of creating a path towards personal transformation. Through their work, people can explore aspects of their experience and inner world, giving them form through expression and symbolic elaboration. Each piece is part of a unique journey, in which new meanings and perspectives can emerge.',
         ],
@@ -86,7 +86,7 @@ return [
         'tono'    => 'terracotta',
         'corto'   => 'Art mediation',
         'titulo'  => 'Art mediation projects',
-        'foto'    => 'pexels-shvetsa-5642025.webp',
+        'foto'    => 'pexels-vlada-karpovich-7356468.webp',
         'intro'   => [
             'Art mediation is a socio-educational approach that uses art and creative processes as tools to support personal development, social inclusion and the transformation of people and their surroundings.',
             'From this perspective, art becomes a way to explore abilities, express emotions, share experiences and learn. Through creating, people can find new ways to communicate, recognise themselves and relate to others.',

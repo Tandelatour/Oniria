@@ -27,7 +27,7 @@ $valores = [oniria_t('Diversidad'), oniria_t('Equidad'), oniria_t('Solidaridad')
     </nav>
 
     <section class="section split" id="historia">
-        <?php echo oniria_foto('pexels-kolkatarchobiwala-30575027.webp', 'split-img'); ?>
+        <?php echo oniria_foto('pexels-jhovani-morales-242490132-13401924.webp', 'split-img'); ?>
         <div class="prose">
             <h2><?php echo esc_html(oniria_t('Historia')); ?></h2>
             <p><?php echo esc_html(oniria_t('ONIRIA. Consciencia Creativa A.C. nace en 2020, en un contexto marcado por la pandemia de COVID-19 y por los cambios que esta produjo en la vida social. En medio del confinamiento, identificamos la necesidad de generar alternativas para la preservación de la salud mental, reconociendo la importancia de sostener los vínculos y fortalecer el tejido social como parte fundamental del bienestar.')); ?></p>

@@ -10,7 +10,7 @@ $diplomados = oniria_datos('diplomados');
         'frase'  => oniria_t('Para organizaciones y profesionales'),
         'titulo' => oniria_t('Formación'),
         'intro'  => oniria_t('Capacitaciones a la medida para equipos y organizaciones, y diplomados para profesionales que desean integrar las artes en su práctica.'),
-        'imagen' => 'galeria/pexels-pavel-danilyuk-8381882.webp',
+        'imagen' => 'galeria/pexels-jadson-thomas-164235-542556.webp',
         'estilo' => 'arco',
     ]); ?>
 

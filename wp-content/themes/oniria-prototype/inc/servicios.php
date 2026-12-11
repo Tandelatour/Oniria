@@ -10,7 +10,7 @@ return [
         'tono'    => 'primary',
         'corto'   => 'Arteterapia individual',
         'titulo'  => 'Arteterapia individual',
-        'foto'    => 'pexels-rahulp9800-3893650.webp',
+        'foto'    => 'pexels-rethaferguson-3817580.webp',
         'intro'   => [
             'La Arteterapia es una disciplina de acompañamiento terapéutico que encuentra en el hacer creador una vía para favorecer procesos de transformación personal. A través de las producciones, las personas pueden explorar aspectos de su experiencia y su mundo interior, dando lugar a formas de expresión y elaboración simbólica. Cada obra forma parte de un recorrido singular, en el que pueden surgir nuevos significados y perspectivas.',
         ],
@@ -90,7 +90,7 @@ return [
         'tono'    => 'terracotta',
         'corto'   => 'Mediación Artística',
         'titulo'  => 'Proyectos de Mediación Artística',
-        'foto'    => 'pexels-shvetsa-5642025.webp',
+        'foto'    => 'pexels-vlada-karpovich-7356468.webp',
         'intro'   => [
             'La Mediación Artística es una metodología de intervención socioeducativa que utiliza el arte y los procesos de creación artística como herramientas para favorecer el desarrollo personal, la inclusión social y la transformación de las personas y sus entornos.',
             'Desde esta perspectiva, el arte se convierte en un medio para explorar capacidades, expresar emociones, compartir experiencias y generar aprendizajes. A través de la creación artística, las personas pueden encontrar nuevas formas de comunicarse, reconocerse y relacionarse con los demás.',

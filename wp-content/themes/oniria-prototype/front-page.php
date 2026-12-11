@@ -10,14 +10,14 @@ $resumen = [
 ];
 
 $pilares = [
-    [oniria_t('Salud mental'), oniria_t('Acompañamos procesos orientados a la promoción y preservación de la salud mental, atendiendo las experiencias individuales y colectivas mediante la Arteterapia y la Psicoeducación a través de las Artes.'), 'pexels-rahulp9800-3893650.webp', 'primary'],
-    [oniria_t('Transformación social'), oniria_t('Facilitamos espacios de transformación en distintos contextos, favoreciendo la participación, la construcción de vínculos, la reflexión sobre las realidades sociales y el fortalecimiento de las comunidades mediante procesos de Arte Comunitario y Mediación Artística.'), 'pexels-hannah-barata-776560167-27865630.webp', 'teal'],
+    [oniria_t('Salud mental'), oniria_t('Acompañamos procesos orientados a la promoción y preservación de la salud mental, atendiendo las experiencias individuales y colectivas mediante la Arteterapia y la Psicoeducación a través de las Artes.'), 'pexels-pavel-danilyuk-8422171.webp', 'primary'],
+    [oniria_t('Transformación social'), oniria_t('Facilitamos espacios de transformación en distintos contextos, favoreciendo la participación, la construcción de vínculos, la reflexión sobre las realidades sociales y el fortalecimiento de las comunidades mediante procesos de Arte Comunitario y Mediación Artística.'), 'pexels-hannah-barata-776560167-27865631.webp', 'teal'],
     [oniria_t('Educación'), oniria_t('Desarrollamos propuestas de Educación Artística y Educación a través de las Artes que reconocen estos procesos como espacios humanos de intercambio y creación conjunta, que contribuyen al desarrollo integral de las personas.'), 'pexels-anastasia-shuraeva-6966321.webp', 'terracotta'],
 ];
 
 $paginas = [
     ['servicios', oniria_t('Servicios'), oniria_t('Arteterapia individual, proyectos de arte comunitario y de mediación artística.'), 'pexels-anete-lusina-31280577.webp'],
-    ['formacion', oniria_t('Formación'), oniria_t('Capacitaciones para organizaciones y diplomados para profesionales.'), 'pexels-pavel-danilyuk-8381882.webp'],
+    ['formacion', oniria_t('Formación'), oniria_t('Capacitaciones para organizaciones y diplomados para profesionales.'), 'pexels-shvetsa-5642025.webp'],
     ['nosotras', oniria_t('Quiénes somos'), oniria_t('Nuestra historia, misión, visión y valores, y el equipo que hace posible Oniria.'), 'pexels-roberto-hund-5318960.webp'],
 ];
 ?>
@@ -126,7 +126,7 @@ $paginas = [
         <?php echo oniria_foto('pexels-pavel-danilyuk-8381882.webp'); ?>
         <?php echo oniria_foto('pexels-jonathanborba-35842243.webp'); ?>
         <p class="franja-palabras"><?php echo esc_html(oniria_t('Arte.')); ?><br><?php echo esc_html(oniria_t('Encuentro.')); ?><br><?php echo esc_html(oniria_t('Cuidado.')); ?><br><?php echo esc_html(oniria_t('Transformación.')); ?></p>
-        <?php echo oniria_foto('pexels-anete-lusina-31280577.webp'); ?>
+        <?php echo oniria_foto('pexels-steve-933967.webp'); ?>
         <?php echo oniria_foto('pexels-nuta-sorokina-11018834.webp'); ?>
     </section>
     <?php endif; ?>
