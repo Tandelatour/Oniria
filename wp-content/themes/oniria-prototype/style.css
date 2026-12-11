@@ -1,7 +1,7 @@
 /*
 Theme Name: Oniria Prototype
 Description: Site Oniria : accueil, services, formation, qui sommes-nous, équipe (une page par personne), s'engager, contact et blog.
-Version: 0.13.0
+Version: 0.14.0
 */
 
 /* VOICE   tendre et engagé, sobre : un atelier d'art-thérapie
@@ -37,7 +37,7 @@ Version: 0.13.0
   --blob-3:50% 50% 38% 62% / 60% 46% 54% 40%;
 }
 * { box-sizing:border-box; min-width:0; }
-html { scroll-behavior:smooth; }
+@media (prefers-reduced-motion:no-preference) { html:not(.calma) { scroll-behavior:smooth; } }
 body { margin:0; color:var(--ink); background:var(--cream); font-family:"Jost",Arial,sans-serif; font-size:17px; line-height:1.65; overflow-x:clip; }
 img { max-width:100%; display:block; }
 a { color:inherit; text-decoration:none; }
@@ -808,3 +808,77 @@ body.axe-calido.header-sobre-banda.menu-abierto .site-header:not(.is-scrolled) .
   .axe-calido .pilar-grid { display:grid; grid-template-columns:1fr; gap:40px; }
   .axe-calido .pilar + .pilar { border-top:0; padding-top:0; }
 }
+
+/* ==========================================================================
+   Animations douces (v0.14.0)
+   Public sensible au mouvement : tout est lent (1 à 2 s), joué UNE fois, sans boucle,
+   sans parallaxe ni clignotement, de faible amplitude (quelques pixels, fondus).
+   Rien ne bouge avec « réduire les animations » (système) ou le bouton du pied de page (html.calma).
+   ========================================================================== */
+:root { --doux:cubic-bezier(.22,.61,.36,1); }
+
+/* Bouton du pied de page */
+.calma-toggle { display:inline-flex; align-items:center; gap:8px; padding:0; border:0; color:var(--cream); background:none; font:inherit; letter-spacing:inherit; cursor:pointer; }
+.calma-interruptor { position:relative; width:30px; height:16px; border:1px solid currentColor; border-radius:999px; opacity:.85; }
+.calma-interruptor::after { content:""; position:absolute; top:2px; left:2px; width:10px; height:10px; border-radius:50%; background:currentColor; transition:transform .3s var(--doux); }
+.calma-toggle[aria-pressed="true"] .calma-interruptor { background:color-mix(in srgb,var(--cream) 25%,transparent); }
+.calma-toggle[aria-pressed="true"] .calma-interruptor::after { transform:translateX(14px); }
+.calma-toggle:hover,.calma-toggle:focus-visible { text-decoration:underline; text-underline-offset:3px; }
+@media (prefers-reduced-motion:reduce) { .calma-toggle { display:none; } }
+
+@keyframes o-sube { from { opacity:0; translate:0 18px; } }
+@keyframes o-aparece { from { opacity:0; } }
+@keyframes o-florece { from { opacity:0; scale:.94; } }
+@keyframes o-traza { from { clip-path:inset(-30% 100% -40% -10%); } to { clip-path:inset(-30% -10% -40% -10%); } }
+@keyframes o-subraya { from { width:0; } }
+
+/* Ouverture de page : le texte monte doucement, les photos et l'aquarelle « fleurissent », le trait se dessine. */
+html.anim :is(.hero-copy,.page-hero-copy,.persona-hero-texto) > * { animation:o-sube 1.2s var(--doux) both; }
+html.anim :is(.hero-copy,.page-hero-copy,.persona-hero-texto) > :nth-child(2) { animation-delay:.15s; }
+html.anim :is(.hero-copy,.page-hero-copy,.persona-hero-texto) > :nth-child(3) { animation-delay:.3s; }
+html.anim :is(.hero-copy,.page-hero-copy,.persona-hero-texto) > :nth-child(4) { animation-delay:.45s; }
+html.anim :is(.hero-copy,.page-hero-copy,.persona-hero-texto) > :nth-child(n+5) { animation-delay:.6s; }
+html.anim :is(.hero,.page-hero) .frase { animation:o-traza 1.8s var(--doux) .2s both; }
+html.anim .hero h1 em::after { animation:o-subraya 1.4s var(--doux) 1s both; }
+html.anim :is(.hero-collage,.page-hero-art) .mancha { animation:o-aparece 2.4s ease-out .2s both; }
+html.anim :is(.hero-collage,.page-hero-art) .foto,html.anim .persona-hero-retrato { animation:o-florece 1.6s var(--doux) .35s both; }
+html.anim .hero-collage .foto-2 { animation-delay:.6s; }
+html.anim .hero-collage .foto-3 { animation-delay:.85s; }
+html.anim .hero-collage :is(.rama,.linea) { animation:o-traza 2.2s var(--doux) 1.1s both; }
+
+/* Au défilement : chaque bloc apparaît une seule fois ; dans une grille, les éléments suivent à 0,12 s d'écart. */
+html.anim .revela { opacity:0; translate:0 22px; transition:opacity 1.1s var(--doux),translate 1.1s var(--doux); transition-delay:calc(var(--i,0) * .12s); }
+html.anim .revela.visto { opacity:1; translate:none; }
+html.anim .revela .frase { clip-path:inset(-30% 100% -40% -10%); transition:clip-path 1.8s var(--doux) .25s; }
+html.anim .revela.visto .frase { clip-path:inset(-30% -10% -40% -10%); }
+
+/* Survol : les cartes se soulèvent à peine. */
+@media (hover:hover) {
+  html:not(.calma):not(.anim) :is(.tesela,.ficha,.formas-grid > *,.persona-otra,.equipo-retratos a) { transition:translate .6s var(--doux); }
+  html.anim .revela.fini { transition:translate .6s var(--doux); }
+  html:not(.calma) :is(.tesela,.ficha,.formas-grid > *,.persona-otra,.equipo-retratos a):hover { translate:0 -5px; }
+}
+
+/* Questions dépliables : ouverture en douceur (navigateurs récents ; les autres s'ouvrent d'un coup). */
+@supports (interpolate-size:allow-keywords) {
+  @media (prefers-reduced-motion:no-preference) {
+    html:not(.calma) { interpolate-size:allow-keywords; }
+    html:not(.calma) .desplegable::details-content { height:0; overflow:clip; transition:height .6s var(--doux),content-visibility .6s allow-discrete; }
+    html:not(.calma) .desplegable[open]::details-content { height:auto; }
+  }
+}
+
+/* D'une page à l'autre : fondu enchaîné (Chrome, Edge, Safari récents). */
+@media (prefers-reduced-motion:no-preference) {
+  @view-transition { navigation:auto; }
+  ::view-transition-old(root),::view-transition-new(root) { animation-duration:.5s; animation-timing-function:ease; }
+}
+html.calma::view-transition-group(*),html.calma::view-transition-old(*),html.calma::view-transition-new(*) { animation:none; }
+
+/* Mouvement réduit : plus aucune animation ni transition de mouvement. */
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+}
+html.calma *,html.calma *::before,html.calma *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+html.calma .calma-interruptor::after { transition:none; }
+@media print { html.anim .revela { opacity:1; translate:none; } }

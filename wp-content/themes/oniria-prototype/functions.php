@@ -3,7 +3,7 @@
  * Oniria Prototype — réglages du thème, navigation et pages du site.
  */
 
-const ONIRIA_VERSION = '0.13.0';
+const ONIRIA_VERSION = '0.14.0';
 
 require_once __DIR__ . '/inc/idiomas.php';
 require_once __DIR__ . '/inc/seo.php';
@@ -13,7 +13,20 @@ add_action('wp_enqueue_scripts', function () {
     wp_enqueue_style('oniria-fonts', get_theme_file_uri('assets/fonts.css'), [], ONIRIA_VERSION);
     wp_enqueue_style('oniria-style', get_stylesheet_uri(), ['oniria-fonts'], ONIRIA_VERSION);
     wp_enqueue_script('oniria-nav', get_theme_file_uri('assets/js/nav.js'), [], ONIRIA_VERSION, ['strategy' => 'defer', 'in_footer' => true]);
+    wp_enqueue_script('oniria-anima', get_theme_file_uri('assets/js/anima.js'), [], ONIRIA_VERSION, ['strategy' => 'defer', 'in_footer' => true]);
 });
+
+/**
+ * Animations douces : décide AVANT l'affichage si la page s'anime (classe html.anim),
+ * pour qu'aucun bloc n'apparaisse puis disparaisse. Pas d'animation si le système demande
+ * de réduire les mouvements, ou si la personne l'a demandé avec le bouton du pied de page (html.calma).
+ * Si anima.js ne se charge pas, tout redevient visible au bout de 3 s.
+ */
+add_action('wp_head', function () {
+    echo "<script>(function(d){try{if(localStorage.getItem('oniria-calma')){d.classList.add('calma');return}}catch(e){}"
+        . "if(!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches)return;"
+        . "d.classList.add('anim');setTimeout(function(){if(!window.oniriaAnima)d.classList.remove('anim')},3000)})(document.documentElement);</script>\n";
+}, 1);
 
 add_theme_support('title-tag');
 add_theme_support('post-thumbnails');
