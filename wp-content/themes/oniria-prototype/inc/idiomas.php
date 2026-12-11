@@ -19,8 +19,8 @@ function oniria_idiomas(): array
 function oniria_slugs(string $lang): array
 {
     $slugs = [
-        'fr' => ['servicios' => 'services', 'formacion' => 'formations', 'nosotras' => 'qui-sommes-nous', 'equipo' => 'equipe', 'sumate' => 's-engager', 'proyectos' => 'projets', 'blog' => 'blog', 'contacto' => 'contact', 'donar' => 'faire-un-don'],
-        'en' => ['servicios' => 'services', 'formacion' => 'training', 'nosotras' => 'about-us', 'equipo' => 'team', 'sumate' => 'get-involved', 'proyectos' => 'projects', 'blog' => 'blog', 'contacto' => 'contact', 'donar' => 'donate'],
+        'fr' => ['servicios' => 'services', 'formacion' => 'formations', 'nosotras' => 'qui-sommes-nous', 'equipo' => 'equipe', 'sumate' => 's-engager', 'proyectos' => 'projets', 'blog' => 'blog', 'contacto' => 'contact', 'donar' => 'faire-un-don', 'aviso-de-privacidad' => 'confidentialite', 'aviso-legal' => 'mentions-legales'],
+        'en' => ['servicios' => 'services', 'formacion' => 'training', 'nosotras' => 'about-us', 'equipo' => 'team', 'sumate' => 'get-involved', 'proyectos' => 'projects', 'blog' => 'blog', 'contacto' => 'contact', 'donar' => 'donate', 'aviso-de-privacidad' => 'privacy-notice', 'aviso-legal' => 'legal-notice'],
     ];
     return $slugs[$lang] ?? [];
 }

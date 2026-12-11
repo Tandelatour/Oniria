@@ -131,6 +131,46 @@ $paginas = [
     </section>
     <?php endif; ?>
 
+    <?php
+    // Textes ajoutés le 11/12/2026 pour étoffer l'accueil (référencement), à partir du document de contenu.
+    // À FAIRE VALIDER PAR ALEIDA : historia (reprise du Doc), preguntas frecuentes (en partie rédigées).
+    ?>
+    <section class="section historia" aria-labelledby="historia-title">
+        <div class="historia-inner">
+            <div class="historia-texto">
+                <p class="frase"><?php echo esc_html(oniria_t('Desde 2020')); ?></p>
+                <h2 id="historia-title"><?php echo esc_html(oniria_t('Arte para cuidar la salud mental y el tejido social')); ?></h2>
+                <p><?php echo esc_html(oniria_t('Oniria Consciencia Creativa A.C. nace en Xalapa en 2020, en plena pandemia de COVID-19. En medio del confinamiento, identificamos la necesidad de generar alternativas para la preservación de la salud mental, de sostener los vínculos y de fortalecer el tejido social como parte fundamental del bienestar.')); ?></p>
+                <p><?php echo esc_html(oniria_t('Desde entonces, las artes ocupan un lugar central en nuestro trabajo por sus posibilidades simbólicas, afectivas, relacionales y pedagógicas. Acompañamos a personas, grupos, escuelas, empresas y comunidades con propuestas que se mantienen en continua escucha y movimiento.')); ?></p>
+                <a class="link-mas" href="<?php echo esc_url(oniria_url('nosotras')); ?>"><?php echo esc_html(oniria_t('Conoce nuestra historia')); ?> <span aria-hidden="true">→</span></a>
+            </div>
+            <figure class="historia-mision">
+                <figcaption><?php echo esc_html(oniria_t('Nuestra misión')); ?></figcaption>
+                <p><?php echo esc_html(oniria_t('Promover la salud mental, la educación y la transformación social a través de las artes, desde la perspectiva de género y con base en la defensa de los derechos humanos.')); ?></p>
+            </figure>
+        </div>
+    </section>
+
+    <section class="section preguntas" aria-labelledby="preguntas-title">
+        <div class="section-heading">
+            <p class="frase"><?php echo esc_html(oniria_t('Para empezar')); ?></p>
+            <h2 id="preguntas-title"><?php echo esc_html(oniria_t('Preguntas frecuentes')); ?></h2>
+        </div>
+        <div class="preguntas-lista">
+            <?php foreach ([
+                [oniria_t('¿Qué es la arteterapia?'), oniria_t('La arteterapia es una disciplina de acompañamiento terapéutico que encuentra en el hacer creador una vía para favorecer procesos de transformación personal. A través de sus producciones, las personas exploran su experiencia y su mundo interior, y pueden surgir nuevos significados y perspectivas.')],
+                [oniria_t('¿Necesito saber dibujar o tener experiencia artística?'), oniria_t('No. No se requieren conocimientos ni formación artística previa: lo importante es el proceso de creación y lo que se descubre en él, no el resultado estético.')],
+                [oniria_t('¿Las sesiones son presenciales o en línea?'), oniria_t('Ambas. Ofrecemos sesiones presenciales en Xalapa, Veracruz, y sesiones virtuales para personas de cualquier lugar de México y del mundo.')],
+                [oniria_t('¿Trabajan con escuelas, empresas y organizaciones?'), oniria_t('Sí. Diseñamos talleres, capacitaciones y proyectos de arte comunitario y mediación artística a la medida de cada institución, y ofrecemos diplomados para profesionales que desean integrar las artes en su práctica.')],
+            ] as $i => [$pregunta, $respuesta]) : ?>
+                <details class="desplegable"<?php echo 0 === $i ? ' open' : ''; ?>>
+                    <summary><?php echo esc_html($pregunta); ?></summary>
+                    <p><?php echo esc_html($respuesta); ?></p>
+                </details>
+            <?php endforeach; ?>
+        </div>
+    </section>
+
     <section class="section paginas" aria-labelledby="paginas-title">
         <div class="section-heading">
             <p class="frase"><?php echo esc_html(oniria_t('Conoce Oniria')); ?></p>

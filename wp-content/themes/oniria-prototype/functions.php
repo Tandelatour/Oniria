@@ -3,12 +3,14 @@
  * Oniria Prototype — réglages du thème, navigation et pages du site.
  */
 
-const ONIRIA_VERSION = '0.11.0';
+const ONIRIA_VERSION = '0.12.0';
 
 require_once __DIR__ . '/inc/idiomas.php';
+require_once __DIR__ . '/inc/seo.php';
 
 add_action('wp_enqueue_scripts', function () {
-    wp_enqueue_style('oniria-fonts', 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Homemade+Apple&family=Italianno&family=Jost:wght@300;400;500&display=swap', [], null);
+    // Polices hébergées sur le site (assets/fonts) : aucune requête vers Google, donc aucune donnée de visite transmise.
+    wp_enqueue_style('oniria-fonts', get_theme_file_uri('assets/fonts.css'), [], ONIRIA_VERSION);
     wp_enqueue_style('oniria-style', get_stylesheet_uri(), ['oniria-fonts'], ONIRIA_VERSION);
     wp_enqueue_script('oniria-nav', get_theme_file_uri('assets/js/nav.js'), [], ONIRIA_VERSION, ['strategy' => 'defer', 'in_footer' => true]);
 });
@@ -29,7 +31,52 @@ function oniria_pages(): array
         'sumate'    => oniria_t('Súmate'),
         'blog'      => oniria_t('Blog'),
         'contacto'  => oniria_t('Contacto'),
+        'aviso-de-privacidad' => oniria_t('Aviso de privacidad'),
+        'aviso-legal'         => oniria_t('Aviso legal'),
     ];
+}
+
+/** Pages légales, liées depuis le pied de page (hors menu). */
+function oniria_paginas_legales(): array
+{
+    return ['aviso-de-privacidad', 'aviso-legal'];
+}
+
+/**
+ * Données des pages légales. Les champs vides s'affichent surlignés « por completar » :
+ * à remplir avec les informations de l'acte constitutif de l'A.C. avant la mise en ligne.
+ */
+function oniria_legal(): array
+{
+    return [
+        'razon'         => 'Oniria Consciencia Creativa, A.C.',
+        'rfc'           => '',
+        'domicilio'     => '',
+        'representante' => '',
+        'hosting'       => 'Hostinger International Ltd., 61 Lordou Vironos Street, 6023 Larnaca, ' . oniria_t('Chipre') . ' (hostinger.com)',
+    ];
+}
+
+/** Paragraphe légal échappé, avec les jetons {…} remplacés par les données (ou un repère surligné). */
+function oniria_legal_texto(string $texto): string
+{
+    $c     = oniria_contacto();
+    $datos = oniria_legal() + [
+        'correo'   => $c['correo'],
+        'telefono' => $c['telefono'],
+        'sitio'    => preg_replace('#^https?://|/$#', '', home_url('/')),
+    ];
+    $html = esc_html($texto);
+    return preg_replace_callback('/\{(\w+)\}/', function ($m) use ($datos) {
+        if ('privacidad' === $m[1]) {
+            return sprintf('<a href="%s">%s</a>', esc_url(oniria_url('aviso-de-privacidad')), esc_html(mb_strtolower(oniria_t('Aviso de privacidad'))));
+        }
+        if ('correo' === $m[1]) {
+            return sprintf('<a href="mailto:%1$s">%1$s</a>', esc_html($datos['correo']));
+        }
+        $valor = $datos[$m[1]] ?? '';
+        return '' !== $valor ? esc_html($valor) : '<mark class="por-completar">[' . esc_html($m[1]) . ' — ' . esc_html(oniria_t('por completar')) . ']</mark>';
+    }, $html);
 }
 
 /**
