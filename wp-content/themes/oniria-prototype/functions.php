@@ -48,6 +48,28 @@ function oniria_menu(): array
 }
 
 /**
+ * Axe esthétique à l'essai : '' (actuel), 'herbier' (papier déchiré, pastilles, fleurs au trait)
+ * ou 'editorial' (clair, typographique, filets). Ajouté en classe du <body>.
+ */
+function oniria_axe(): string
+{
+    return (string) apply_filters('oniria_axe', '');
+}
+add_filter('body_class', function (array $classes) {
+    if (oniria_axe()) {
+        $classes[] = 'axe-' . oniria_axe();
+    }
+    return $classes;
+});
+
+/** Titre dont le dernier mot passe en italique (« Arte para transformar <em>realidades</em> »). */
+function oniria_titulo_em(string $titulo): string
+{
+    $partes = preg_split('/\s+(?=\S+$)/u', trim($titulo));
+    return 2 === count($partes) ? esc_html($partes[0]) . ' <em>' . esc_html($partes[1]) . '</em>' : esc_html($titulo);
+}
+
+/**
  * Photos : un léger traitement harmonise toutes les photos avec la charte (tons chauds, saturation adoucie).
  * Les photos qui détonnent reçoivent une correction plus marquée :
  * 'vivo' = couleurs trop vives, 'frio' = dominante bleue ou verte, 'oscuro' = trop sombre et contrasté.

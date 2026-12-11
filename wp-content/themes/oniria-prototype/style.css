@@ -588,3 +588,129 @@ a.red:hover,a.red:focus { color:var(--cream); background:var(--primary-deep); }
   .areas-grid { grid-template-columns:1fr; gap:30px; }
   .mision-vision article,.mision-vision article + article { border-radius:0; padding:22px 0 0; }
 }
+
+/* ==== Axes esthétiques à l'essai (oniria_axe()) : d'après les maquettes aimées par Aleida ==== */
+/* Commun aux deux axes : fond clair, titres fins avec un mot en italique, étiquettes en capitales espacées,
+   boutons pilule avec flèche, citations sur trois colonnes, bande de photos. */
+:is(.axe-herbier,.axe-editorial) { --sobre:var(--cream); }
+body:is(.axe-herbier,.axe-editorial).header-sobre-banda .site-header:not(.is-scrolled) { color:var(--ink); }
+body:is(.axe-herbier,.axe-editorial).header-sobre-banda .site-header:not(.is-scrolled) .brand-logo { filter:none; }
+body:is(.axe-herbier,.axe-editorial).header-sobre-banda .site-header:not(.is-scrolled) .brand-firma { color:var(--gold); }
+:is(.axe-herbier,.axe-editorial) .topbar { border-color:var(--line); }
+:is(.axe-herbier,.axe-editorial) .hero { color:var(--ink); background:var(--cream); padding-bottom:clamp(40px,5vw,80px) !important; }
+:is(.axe-herbier,.axe-editorial) .hero .onda { display:none; }
+:is(.axe-herbier,.axe-editorial) .hero::before { display:none; }
+:is(.axe-herbier,.axe-editorial) .hero .frase { display:none; }
+:is(.axe-herbier,.axe-editorial) .hero h1 { font-weight:400; color:#3d3340; }
+:is(.axe-herbier,.axe-editorial) h1 em { font-style:italic; color:var(--primary-deep); }
+:is(.axe-herbier,.axe-editorial) .hero h1 em { position:relative; display:inline-block; }
+:is(.axe-herbier,.axe-editorial) .hero h1 em::after { content:""; position:absolute; left:2%; bottom:-.08em; width:46%; height:.11em; border-radius:999px; background:var(--primary); opacity:.55; transform:rotate(-1.5deg); }
+:is(.axe-herbier,.axe-editorial) .hero-copy p:not(.frase) { color:color-mix(in srgb,var(--ink) 88%,transparent); }
+:is(.axe-herbier,.axe-editorial) .hero-copy p + p { display:none; }
+:is(.axe-herbier,.axe-editorial) .button { padding:15px 30px; font-size:13px; font-weight:500; letter-spacing:.18em; text-transform:uppercase; }
+:is(.axe-herbier,.axe-editorial) .button::after { content:"→"; font-size:17px; letter-spacing:0; transition:transform .25s; }
+:is(.axe-herbier,.axe-editorial) .button:hover::after { transform:translateX(4px); }
+:is(.axe-herbier,.axe-editorial) .hero .button-light { --b:var(--primary-deep); --b-txt:#fff; --b-hover:var(--primary); }
+:is(.axe-herbier,.axe-editorial) .hero .link-light { color:var(--ink); }
+.hero-etiquetas { display:flex; flex-wrap:wrap; gap:6px 0; margin:38px 0 0; padding:0; list-style:none; font-size:12.5px; letter-spacing:.24em; text-transform:uppercase; color:var(--slate-deep); }
+.hero-etiquetas li:not(:last-child)::after { content:"·"; margin:0 1.4em; color:var(--gold); }
+/* Accroches en petites capitales au lieu de l'écriture manuscrite */
+:is(.axe-herbier,.axe-editorial) .section-heading .frase,:is(.axe-herbier,.axe-editorial) .page-hero .frase,:is(.axe-herbier,.axe-editorial) .puente .frase,:is(.axe-herbier,.axe-editorial) .cta .frase { margin-bottom:14px; font:500 13px/1.4 "Jost",Arial,sans-serif; letter-spacing:.26em; text-transform:uppercase; }
+:is(.axe-herbier,.axe-editorial) .section-heading h2 { font-weight:400; }
+.rotulo { display:flex; align-items:center; gap:24px; max-width:1320px; margin:0 auto 46px; font:500 13.5px/1.4 "Jost",Arial,sans-serif; letter-spacing:.26em; text-transform:uppercase; color:var(--ink); }
+.rotulo::after { content:""; flex:1; height:1px; background:var(--line); }
+/* Bandeaux des pages intérieures : clairs */
+:is(.axe-herbier,.axe-editorial) .page-hero { --tono:var(--cream); --tono-txt:var(--ink); --tono-frase:var(--primary-deep); }
+:is(.axe-herbier,.axe-editorial) .page-hero h1 { font-weight:400; color:#3d3340; }
+:is(.axe-herbier,.axe-editorial) .page-hero-art .foto { border:0; }
+:is(.axe-herbier,.axe-editorial) .estilo-arco .page-hero-art .foto { outline-color:color-mix(in srgb,var(--primary) 55%,transparent); }
+:is(.axe-herbier,.axe-editorial) .persona-hero { --tono-txt:var(--ink); --tono-frase:var(--primary-deep); background:var(--paper); }
+/* Citations sur trois colonnes séparées par des filets */
+.voces { background:var(--paper); }
+.voces-grid { max-width:1320px; margin:auto; display:grid; grid-template-columns:1fr 1fr 1.35fr; }
+.voz { position:relative; margin:0; padding:6px clamp(20px,3vw,44px) 0; }
+.voz + .voz { border-left:1px solid var(--line); }
+.voz::before { content:"“"; display:block; height:46px; font:400 82px/1 var(--titulo); color:var(--primary); }
+.voz:nth-child(2)::before { color:#7f8f6b; }
+.voz:nth-child(3)::before { color:var(--gold); }
+.voz blockquote { margin:0; font-family:var(--cita); font-size:clamp(15px,1.15vw,18px); line-height:1.9; color:#4b3f48; }
+.voz figcaption { margin-top:22px; font-size:12.5px; letter-spacing:.24em; text-transform:uppercase; color:var(--slate-deep); }
+.voz figcaption::before { content:""; display:inline-block; width:28px; height:1px; margin-right:12px; vertical-align:middle; background:var(--gold); }
+/* Bande de photos */
+.franja { display:grid; grid-template-columns:1.1fr .8fr 1fr 1.1fr .9fr; grid-template-rows:100%; height:clamp(220px,22vw,340px); overflow:hidden; }
+.franja img { width:100%; height:100%; object-fit:cover; }
+.franja-palabras { margin:0; display:flex; flex-direction:column; justify-content:center; padding:0 clamp(20px,2.4vw,36px); font:400 clamp(24px,2.1vw,32px)/1.2 var(--titulo); color:var(--cream); background:#8d9b79; }
+
+/* ---- Axe A : Herbier — papier déchiré, pastilles de couleur, fleurs au trait ---- */
+.axe-herbier .hero-collage { aspect-ratio:1/1; max-width:620px; }
+.axe-herbier .hero-collage .mancha,.axe-herbier .foto-2,.axe-herbier .foto-3 { display:none; }
+.axe-herbier .foto-1 { z-index:2; width:70%; aspect-ratio:.86; top:12%; left:20%; border-radius:0; box-shadow:none; -webkit-mask:url("assets/images/trazos/papel.svg") center/100% 100% no-repeat; mask:url("assets/images/trazos/papel.svg") center/100% 100% no-repeat; filter:var(--foto) drop-shadow(0 0 0 transparent); }
+.axe-herbier .hero-collage::before { content:""; position:absolute; z-index:1; top:8%; left:16%; width:78%; height:80%; background:#ede4d8; transform:rotate(-4deg); -webkit-mask:url("assets/images/trazos/papel.svg") center/100% 100% no-repeat; mask:url("assets/images/trazos/papel.svg") center/100% 100% no-repeat; }
+.pastilla { position:absolute; border-radius:50%; }
+.axe-herbier .pastilla-1 { z-index:0; width:42%; aspect-ratio:1; top:2%; left:4%; background:radial-gradient(circle at 40% 35%,#b08a9b,#9a7183 70%); opacity:.85; }
+.axe-herbier .pastilla-2 { z-index:3; width:22%; aspect-ratio:1; top:30%; left:6%; background:radial-gradient(circle at 40% 35%,#dcbf7c,#c5a36a 70%); opacity:.9; mix-blend-mode:multiply; }
+.axe-herbier .rama { position:absolute; z-index:4; width:30%; right:-4%; top:-2%; transform:rotate(8deg); opacity:.9; }
+.axe-herbier .linea { position:absolute; z-index:4; width:80%; left:-6%; bottom:-2%; opacity:.7; }
+.rama,.linea,.pastilla { display:none; }
+.axe-herbier .rama,.axe-herbier .linea,.axe-herbier .pastilla { display:block; }
+.axe-herbier .resumen-grid > div::before { opacity:.4; }
+/* Piliers en pastilles rondes, colonnes séparées par des filets */
+.pilar-icono { display:none; }
+.axe-herbier .pilares { background:var(--cream); }
+.axe-herbier .pilar-grid { gap:0; }
+.axe-herbier .pilar { align-items:center; padding:0 clamp(18px,2.6vw,40px); text-align:center; }
+.axe-herbier .pilar + .pilar { border-left:1px solid var(--line); }
+.axe-herbier .pilar > img { display:none; }
+.axe-herbier .pilar-icono { display:grid; place-items:center; width:128px; height:128px; border-radius:50%; background:var(--acento); }
+.axe-herbier .pilar.tono-teal .pilar-icono { background:#5f8f8d; }
+.axe-herbier .pilar.tono-terracotta .pilar-icono { background:#8d9b79; }
+.axe-herbier .pilar-icono img { width:58%; }
+.axe-herbier .pilar h3 { border:0; padding-bottom:0; color:var(--ink); font-weight:400; }
+.axe-herbier .pilar-body { padding-top:22px; }
+.axe-herbier .pilar p { font-size:15.5px; }
+/* Photos des pages intérieures : bord de papier déchiré, pastille derrière */
+.axe-herbier .page-hero-art .mancha { display:none; }
+.axe-herbier .page-hero-art::before { content:""; position:absolute; width:52%; aspect-ratio:1; left:-14%; top:-6%; border-radius:50%; background:#c9adb9; opacity:.7; }
+.axe-herbier .page-hero-art::after { content:""; position:absolute; width:34%; height:60%; right:-20%; top:-8%; background:url("assets/images/trazos/rama.svg") center/contain no-repeat; }
+.axe-herbier .estilo-arco .page-hero-art .foto,.axe-herbier .servicio-foto img,.axe-herbier .forma-foto,.axe-herbier .split-img { border-radius:0; outline:0; -webkit-mask:url("assets/images/trazos/papel.svg") center/100% 100% no-repeat; mask:url("assets/images/trazos/papel.svg") center/100% 100% no-repeat; }
+.axe-herbier .retrato-arco { border-radius:50%; aspect-ratio:1; }
+
+/* ---- Axe B : Éditorial — clair, typographique, filets fins, photos nettes, sans ornement ---- */
+.axe-editorial .hero-collage .mancha,.axe-editorial .foto-3 { display:none; }
+.axe-editorial .hero-collage { aspect-ratio:1/1.05; }
+.axe-editorial .foto-1 { width:66%; aspect-ratio:.72; top:0; left:4%; border-radius:999px 999px 0 0; box-shadow:none; outline:1px solid color-mix(in srgb,var(--primary) 60%,transparent); outline-offset:14px; }
+.axe-editorial .foto-2 { width:44%; aspect-ratio:.8; right:0; top:auto; bottom:0; border-radius:0; box-shadow:none; border:10px solid var(--cream); }
+.axe-editorial .resumen-grid > div::before { display:none; }
+.axe-editorial .resumen-grid > div { padding-top:18px; border-top:1px solid var(--ink); }
+.axe-editorial .resumen-grid dt { font:400 30px/1.1 var(--titulo); }
+.axe-editorial .pilar-grid { counter-reset:pilar; }
+.axe-editorial .pilar { counter-increment:pilar; }
+.axe-editorial .pilar h3 { border-bottom:1px solid var(--line); color:var(--ink); font-weight:400; }
+.axe-editorial .pilar h3::before { content:counter(pilar,decimal-leading-zero); display:block; margin-bottom:10px; font:500 12.5px/1 "Jost",Arial,sans-serif; letter-spacing:.24em; color:var(--tono); }
+.axe-editorial .page-hero-art .mancha { display:none; }
+.axe-editorial .estilo-arco .page-hero-art .foto { border-radius:999px 999px 0 0; }
+
+@media (max-width:760px) {
+  :is(.axe-herbier,.axe-editorial) .hero { padding-bottom:60px !important; }
+  :is(.axe-herbier,.axe-editorial) .hero-actions .link-light { color:var(--ink); }
+  .hero-etiquetas { order:6; justify-content:center; margin-top:26px; font-size:11px; letter-spacing:.18em; }
+  .hero-etiquetas li:not(:last-child)::after { margin:0 .8em; }
+  .axe-herbier .hero-collage { width:96%; max-width:360px; }
+  .axe-herbier .pilar-grid { display:grid; grid-template-columns:1fr; gap:34px; margin:0; padding:0; overflow:visible; }
+  .axe-herbier .pilar + .pilar { border-left:0; border-top:1px solid var(--line); padding-top:34px; }
+  .axe-herbier .pilar-icono { width:104px; height:104px; }
+  .axe-herbier .pilar { border-radius:0; flex:none; }
+  .axe-herbier .pilares .deslizar { display:none; }
+  .voces-grid { grid-template-columns:1fr; gap:30px; }
+  .voz { padding:0; }
+  .voz + .voz { border-left:0; border-top:1px solid var(--line); padding-top:26px; }
+  .franja { grid-template-columns:1fr 1fr; grid-template-rows:auto; height:auto; }
+  .franja img { aspect-ratio:1; }
+  .franja img:nth-of-type(n+3) { display:none; }
+  .franja-palabras { grid-column:span 2; order:-1; padding:28px 22px; font-size:26px; }
+  .axe-herbier .page-hero-art::before,.axe-herbier .page-hero-art::after { display:none; }
+  :is(.axe-herbier,.axe-editorial) .page-hero::after { background:linear-gradient(180deg,color-mix(in srgb,var(--cream) 30%,transparent),color-mix(in srgb,var(--cream) 92%,transparent) 62%); }
+}
+:is(.axe-herbier,.axe-editorial) .page-hero { padding-bottom:clamp(40px,5vw,80px) !important; }
+:is(.axe-herbier,.axe-editorial) .page-hero .onda { display:none; }
+:is(.axe-herbier,.axe-editorial) .page-hero + .subnav,:is(.axe-herbier,.axe-editorial) .page-hero + .section { border-top:1px solid var(--line); }

@@ -26,21 +26,31 @@ $paginas = [
         <div class="hero-inner">
             <div class="hero-copy">
                 <p class="frase"><?php echo esc_html(oniria_t('Consciencia creativa')); ?></p>
-                <h1 id="hero-title"><?php echo esc_html(oniria_t('Arte para transformar realidades')); ?></h1>
+                <h1 id="hero-title"><?php echo oniria_axe() ? oniria_titulo_em(oniria_t('Arte para transformar realidades')) : esc_html(oniria_t('Arte para transformar realidades')); ?></h1>
                 <p><?php echo esc_html(oniria_t('Somos una organización mexicana que explora el encuentro entre las artes, la salud mental, la educación y los procesos comunitarios, desarrollando propuestas que responden a las particularidades de cada contexto desde una perspectiva transdisciplinaria.')); ?></p>
                 <p><?php echo esc_html(oniria_t('A través de nuestro trabajo buscamos abrir posibilidades para la expresión, la reflexión, el diálogo y la acción, reconociendo las artes como espacios desde los que podemos elaborar nuestras experiencias, construir sentidos y relacionarnos de manera compleja con el mundo que habitamos.')); ?></p>
                 <div class="hero-actions">
                     <a class="button button-light" href="<?php echo esc_url(oniria_url('servicios')); ?>"><?php echo esc_html(oniria_t('Nuestros servicios')); ?></a>
                     <a class="link-light" href="#resumen"><?php echo esc_html(oniria_t('Descubre Oniria')); ?></a>
                 </div>
+                <?php if (oniria_axe()) : ?>
+                    <ul class="hero-etiquetas">
+                        <li><?php echo esc_html(oniria_t('Arte')); ?></li><li><?php echo esc_html(oniria_t('Salud mental')); ?></li><li><?php echo esc_html(oniria_t('Educación')); ?></li><li><?php echo esc_html(oniria_t('Comunidad')); ?></li>
+                    </ul>
+                <?php endif; ?>
             </div>
             <div class="hero-collage" aria-hidden="true">
                 <img class="mancha mancha-1" src="<?php echo esc_url(oniria_img('watercolor-2.webp')); ?>" alt="">
                 <img class="mancha mancha-2" src="<?php echo esc_url(oniria_img('watercolor-4.webp')); ?>" alt="">
                 <img class="mancha mancha-3" src="<?php echo esc_url(oniria_img('watercolor-3.webp')); ?>" alt="">
-                <?php echo oniria_foto('pexels-cottonbro-7669343.webp', 'foto foto-1', '', false); ?>
+                <?php echo oniria_foto('herbier' === oniria_axe() ? 'pexels-rahulp9800-3893650.webp' : 'pexels-cottonbro-7669343.webp', 'foto foto-1', '', false); ?>
                 <?php echo oniria_foto('pexels-emeverydayliving-9743882.webp', 'foto foto-2', '', false); ?>
                 <?php echo oniria_foto('pexels-jonathanborba-4309869.webp', 'foto foto-3', '', false); ?>
+                <?php if (oniria_axe()) : ?>
+                    <span class="pastilla pastilla-1"></span><span class="pastilla pastilla-2"></span>
+                    <img class="rama" src="<?php echo esc_url(oniria_img('trazos/rama.svg')); ?>" alt="">
+                    <img class="linea" src="<?php echo esc_url(oniria_img('trazos/linea.svg')); ?>" alt="">
+                <?php endif; ?>
             </div>
         </div>
         <?php get_template_part('parts/onda'); ?>
@@ -58,12 +68,14 @@ $paginas = [
         <p class="deslizar" aria-hidden="true"><?php echo esc_html(oniria_t('Desliza →')); ?></p>
     </section>
 
+    <?php if (!oniria_axe()) : ?>
     <section class="section cita-sola" aria-label="<?php echo esc_attr(oniria_t('Cita')); ?>">
         <figure>
             <blockquote><?php echo esc_html(oniria_t('“El arte es la expresión suprema del ser humano.”')); ?></blockquote>
             <figcaption>Isadora Duncan</figcaption>
         </figure>
     </section>
+    <?php endif; ?>
 
     <section class="section pilares" id="pilares" aria-labelledby="pilares-title">
         <div class="section-heading">
@@ -74,6 +86,7 @@ $paginas = [
             <?php foreach ($pilares as [$titulo, $texto, $foto, $tono]) : ?>
                 <article class="pilar tono-<?php echo esc_attr($tono); ?>">
                     <?php echo oniria_foto($foto); ?>
+                    <?php if (oniria_axe()) : ?><span class="pilar-icono" aria-hidden="true"><img src="<?php echo esc_url(oniria_img('trazos/icono-' . ['primary' => 'salud', 'teal' => 'comunidad', 'terracotta' => 'educacion'][$tono] . '.svg')); ?>" alt=""></span><?php endif; ?>
                     <div class="pilar-body">
                         <h3><?php echo esc_html($titulo); ?></h3>
                         <p><?php echo esc_html($texto); ?></p>
@@ -84,6 +97,7 @@ $paginas = [
         <p class="deslizar" aria-hidden="true"><?php echo esc_html(oniria_t('Desliza →')); ?></p>
     </section>
 
+    <?php if (!oniria_axe()) : ?>
     <section class="cita-banda" aria-label="<?php echo esc_attr(oniria_t('Cita')); ?>">
         <?php echo oniria_foto('pexels-nuta-sorokina-11018834.webp'); ?>
         <figure>
@@ -91,6 +105,31 @@ $paginas = [
             <figcaption>Juhani Pallasmaa</figcaption>
         </figure>
     </section>
+    <?php else : ?>
+    <section class="section voces" aria-labelledby="voces-title">
+        <h2 class="rotulo" id="voces-title"><span><?php echo esc_html(oniria_t('Voces que inspiran')); ?></span></h2>
+        <div class="voces-grid">
+            <?php foreach ([
+                [oniria_t('“Mi arte es una manera de restablecer los vínculos que me unen al universo.”'), 'Ana Mendieta'],
+                [oniria_t('“El arte es la expresión suprema del ser humano.”'), 'Isadora Duncan'],
+                [oniria_t('“El arte no debería aumentar ni reforzar la desgracia humana, sino aliviarla. El deber del arte es concebir nuevos ideales y modos de percepción y experiencia y, por tanto, ensanchar y abrir los límites del mundo.”'), 'Juhani Pallasmaa'],
+            ] as [$cita, $autor]) : ?>
+                <figure class="voz">
+                    <blockquote><?php echo esc_html($cita); ?></blockquote>
+                    <figcaption><?php echo esc_html($autor); ?></figcaption>
+                </figure>
+            <?php endforeach; ?>
+        </div>
+    </section>
+
+    <section class="franja" aria-hidden="true">
+        <?php echo oniria_foto('pexels-pavel-danilyuk-8381882.webp'); ?>
+        <?php echo oniria_foto('pexels-jonathanborba-35842243.webp'); ?>
+        <p class="franja-palabras"><?php echo esc_html(oniria_t('Arte.')); ?><br><?php echo esc_html(oniria_t('Encuentro.')); ?><br><?php echo esc_html(oniria_t('Cuidado.')); ?><br><?php echo esc_html(oniria_t('Transformación.')); ?></p>
+        <?php echo oniria_foto('pexels-anete-lusina-31280577.webp'); ?>
+        <?php echo oniria_foto('pexels-nuta-sorokina-11018834.webp'); ?>
+    </section>
+    <?php endif; ?>
 
     <section class="section paginas" aria-labelledby="paginas-title">
         <div class="section-heading">

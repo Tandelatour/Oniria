@@ -181,4 +181,10 @@ return [
     'Formas de sumarse' => 'Ways to get involved',
     'Escríbenos' => 'Write to us',
     '“El arte es la expresión suprema del ser humano.”' => '“Art is the supreme expression of the human being.”',
+    'Voces que inspiran' => 'Voices that inspire',
+    'Arte' => 'Art',
+    'Arte.' => 'Art.',
+    'Encuentro.' => 'Encounter.',
+    'Cuidado.' => 'Care.',
+    'Transformación.' => 'Transformation.',
 ];
