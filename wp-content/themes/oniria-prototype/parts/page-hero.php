@@ -13,7 +13,7 @@ $banda   = 'banda' === $args['estilo'] && $args['imagen'];
 ?>
 <section class="page-hero tono-<?php echo esc_attr($args['tono']); ?> estilo-<?php echo esc_attr($args['estilo']); ?>">
     <?php if ($banda) : ?>
-        <img class="page-hero-fondo" src="<?php echo esc_url(oniria_img($args['imagen'])); ?>" alt="" loading="eager">
+        <?php echo oniria_foto($args['imagen'], 'page-hero-fondo', '', false); ?>
     <?php endif; ?>
     <div class="page-hero-inner">
         <div class="page-hero-copy">
@@ -24,7 +24,7 @@ $banda   = 'banda' === $args['estilo'] && $args['imagen'];
         <?php if ($args['imagen'] && !$banda) : ?>
             <div class="page-hero-art">
                 <img class="mancha" src="<?php echo esc_url(oniria_img($mancha)); ?>" alt="">
-                <img class="foto" src="<?php echo esc_url(oniria_img($args['imagen'])); ?>" alt="" loading="eager">
+                <?php echo oniria_foto($args['imagen'], 'foto', '', false); ?>
             </div>
         <?php endif; ?>
     </div>

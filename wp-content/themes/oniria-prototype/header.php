@@ -1,5 +1,5 @@
 <?php
-/** En-tête commun : barre de contact, logo avec signature, navigation et bouton Donar. */
+/** En-tête commun : barre de contact, logo avec signature et navigation (avec sous-menus). */
 $actual = oniria_actual();
 // En-tête transparent sur les pages qui commencent par un bandeau coloré.
 $sobre_banda = 'inicio' === $actual || array_key_exists($actual, oniria_pages());
@@ -34,9 +34,19 @@ $c = oniria_contacto();
         </a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal"><span class="menu-toggle-barras" aria-hidden="true"></span><?php echo esc_html(oniria_t('Menú')); ?></button>
         <ul class="menu" id="menu-principal">
-            <?php foreach (oniria_pages() as $slug => $title) : ?>
-                <li class="<?php echo 'donar' === $slug ? 'menu-donar' : ''; ?>">
-                    <a href="<?php echo esc_url(oniria_url($slug)); ?>"<?php echo $actual === $slug ? ' aria-current="page"' : ''; ?>><?php echo esc_html($title); ?></a>
+            <?php foreach (oniria_menu() as $slug => [$title, $hijos]) :
+                $slugs_hijos = array_column($hijos, 1);
+                $en_rama     = $actual === $slug || in_array($actual, $slugs_hijos, true);
+                ?>
+                <li class="<?php echo $hijos ? 'menu-con-sub' : ''; ?>">
+                    <a href="<?php echo esc_url(oniria_url($slug)); ?>"<?php echo $en_rama ? ' aria-current="page"' : ''; ?>><?php echo esc_html($title); ?></a>
+                    <?php if ($hijos) : ?>
+                        <ul class="submenu">
+                            <?php foreach ($hijos as [$t, $s, $ancla]) : ?>
+                                <li><a href="<?php echo esc_url(oniria_url($s) . ($ancla ? '#' . $ancla : '')); ?>"><?php echo esc_html($t); ?></a></li>
+                            <?php endforeach; ?>
+                        </ul>
+                    <?php endif; ?>
                 </li>
             <?php endforeach; ?>
         </ul>

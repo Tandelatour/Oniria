@@ -16,9 +16,9 @@ $pilares = [
 ];
 
 $paginas = [
-    ['servicios', oniria_t('Servicios'), oniria_t('Arteterapia individual, proyectos de arte comunitario y mediación artística, capacitaciones y diplomados.'), 'pexels-anete-lusina-31280577.webp'],
-    ['nosotras', oniria_t('Nosotras'), oniria_t('Nuestra historia, misión, visión y valores, y el equipo que hace posible Oniria.'), 'pexels-roberto-hund-5318960.webp'],
-    ['contacto', oniria_t('Contacto'), oniria_t('¿Tienes una pregunta o quieres colaborar? Escríbenos.'), 'pexels-jadson-thomas-164235-542556.webp'],
+    ['servicios', oniria_t('Servicios'), oniria_t('Arteterapia individual, proyectos de arte comunitario y de mediación artística.'), 'pexels-anete-lusina-31280577.webp'],
+    ['formacion', oniria_t('Formación'), oniria_t('Capacitaciones para organizaciones y diplomados para profesionales.'), 'pexels-pavel-danilyuk-8381882.webp'],
+    ['nosotras', oniria_t('Quiénes somos'), oniria_t('Nuestra historia, misión, visión y valores, y el equipo que hace posible Oniria.'), 'pexels-roberto-hund-5318960.webp'],
 ];
 ?>
 <main id="contenido">
@@ -38,9 +38,9 @@ $paginas = [
                 <img class="mancha mancha-1" src="<?php echo esc_url(oniria_img('watercolor-2.webp')); ?>" alt="">
                 <img class="mancha mancha-2" src="<?php echo esc_url(oniria_img('watercolor-4.webp')); ?>" alt="">
                 <img class="mancha mancha-3" src="<?php echo esc_url(oniria_img('watercolor-3.webp')); ?>" alt="">
-                <img class="foto foto-1" src="<?php echo esc_url(oniria_img('galeria/pexels-cottonbro-7669343.webp')); ?>" alt="">
-                <img class="foto foto-2" src="<?php echo esc_url(oniria_img('galeria/pexels-emeverydayliving-9743882.webp')); ?>" alt="">
-                <img class="foto foto-3" src="<?php echo esc_url(oniria_img('galeria/pexels-jonathanborba-4309869.webp')); ?>" alt="">
+                <?php echo oniria_foto('pexels-cottonbro-7669343.webp', 'foto foto-1', '', false); ?>
+                <?php echo oniria_foto('pexels-emeverydayliving-9743882.webp', 'foto foto-2', '', false); ?>
+                <?php echo oniria_foto('pexels-jonathanborba-4309869.webp', 'foto foto-3', '', false); ?>
             </div>
         </div>
         <?php get_template_part('parts/onda'); ?>
@@ -66,7 +66,7 @@ $paginas = [
         <div class="pilar-grid">
             <?php foreach ($pilares as [$titulo, $texto, $foto, $tono]) : ?>
                 <article class="pilar tono-<?php echo esc_attr($tono); ?>">
-                    <img src="<?php echo esc_url(oniria_img('galeria/' . $foto)); ?>" alt="" loading="lazy">
+                    <?php echo oniria_foto($foto); ?>
                     <div class="pilar-body">
                         <h3><?php echo esc_html($titulo); ?></h3>
                         <p><?php echo esc_html($texto); ?></p>
@@ -78,7 +78,7 @@ $paginas = [
     </section>
 
     <section class="cita-banda" aria-label="<?php echo esc_attr(oniria_t('Cita')); ?>">
-        <img src="<?php echo esc_url(oniria_img('galeria/pexels-nuta-sorokina-11018834.webp')); ?>" alt="" loading="lazy">
+        <?php echo oniria_foto('pexels-nuta-sorokina-11018834.webp'); ?>
         <figure>
             <blockquote><?php echo esc_html(oniria_t('“El arte no debería aumentar ni reforzar la desgracia humana, sino aliviarla. El deber del arte es concebir nuevos ideales y modos de percepción y experiencia y, por tanto, ensanchar y abrir los límites del mundo.”')); ?></blockquote>
             <figcaption>Juhani Pallasmaa</figcaption>
@@ -93,7 +93,7 @@ $paginas = [
         <div class="mosaico">
             <?php foreach ($paginas as [$slug, $titulo, $texto, $foto]) : ?>
                 <a class="tesela" href="<?php echo esc_url(oniria_url($slug)); ?>">
-                    <img src="<?php echo esc_url(oniria_img('galeria/' . $foto)); ?>" alt="" loading="lazy">
+                    <?php echo oniria_foto($foto); ?>
                     <span class="tesela-body">
                         <span class="tesela-titulo"><?php echo esc_html($titulo); ?></span>
                         <span class="tesela-texto"><?php echo esc_html($texto); ?></span>

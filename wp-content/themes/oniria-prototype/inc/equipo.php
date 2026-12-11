@@ -2,12 +2,15 @@
 /**
  * Équipe d'Oniria, reprise du document de contenu.
  * 'foto' : fichier dans assets/images/equipo/ (laisser vide tant qu'il n'y a pas de photo).
+ * 'titulos' : titres affichés sous le nom ; 'intro' : courte présentation de la fiche ; 'bio' : page dédiée.
  */
 return [
     [
-        'nombre' => 'Aleida Cuevas Vélez',
-        'foto'   => 'aleida-cuevas.webp',
-        'bio'    => [
+        'nombre'  => 'Aleida Cuevas Vélez',
+        'foto'    => 'aleida-cuevas.webp',
+        'titulos' => 'Psicóloga, arteterapeuta, mediadora artística, fotógrafa',
+        'intro'   => 'Fundadora de Oniria. Acompaño sobre todo a mujeres e infancias, desde la arteterapia, la fotografía y el arte comunitario, en torno a la violencia de género, el cuerpo y la memoria.',
+        'bio'     => [
             'Soy licenciada en Psicología y maestra en Salud, Arte y Comunidad por la Universidad Veracruzana (México). También realicé el posgrado de Experta en Counselling y Regulación Emocional a través de la Arteterapia por la Universidad Autónoma de Madrid (España) y el Máster en Arteterapia por la Universitat de Girona (España). Como parte de mi formación académica, he realizado estancias de movilidad en Nantes (Francia) y Arequipa (Perú), experiencias que me permitieron ampliar mi forma de mirar distintas realidades y de conocer nuevas formas de hacer arte.',
             'Paralelamente a mi formación, me he dedicado profesionalmente a la fotografía durante 10 años. Mi trabajo ha formado parte de exposiciones colectivas en países como Vietnam, España, Sudáfrica y Estados Unidos. Disfruto mucho acompañar los procesos comunitarios a través de la fotografía sobre todo en temas de identidad y memoria, por ello actualmente me encuentro explorando las posibilidades del retrato y el autorretrato conceptual.',
             'Mi interés por las posibilidades de las artes como herramientas para promover la salud mental, la educación y la transformación social me llevó a fundar la asociación civil Oniria Consciencia Creativa, desde donde he impulsado y dirigido diversos proyectos de arteterapia, mediación artística, arte comunitario y educación a través de las artes.',
@@ -16,9 +19,11 @@ return [
         ],
     ],
     [
-        'nombre' => 'Lenin Herrera Ortega',
-        'foto'   => '',
-        'bio'    => [
+        'nombre'  => 'Lenin Herrera Ortega',
+        'foto'    => '',
+        'titulos' => 'Educador, psicólogo',
+        'intro'   => 'Docente de primaria y psicólogo. Acompaño a niñas y niños a expresar y gestionar sus emociones a través de la música, el juego y la escritura.',
+        'bio'     => [
             'Soy docente de educación primaria. Estudié la Licenciatura en Educación Básica con Especialidad en Educación Primaria en la Universidad Pedagógica Nacional y la Licenciatura en Psicología en la Universidad Veracruzana. A lo largo de mi camino profesional he buscado tender un puente natural entre ambas disciplinas, convencido de que los procesos formativos y de aprendizaje florecen cuando van acompañados de escucha, contención y bienestar afectivo.',
             'Mi trabajo frente a grupo en nivel primaria me ha permitido concebir el aula como un espacio vivo de convivencia, creatividad y autodescubrimiento. Dentro de este entorno me he enfocado en facilitar la expresión y la gestión emocional de mis alumnas y alumnos a través de mediaciones artísticas, integrando de manera constante la música, la lúdica y la escritura fantástica para que las infancias reconozcan, nombren y canalicen sus vivencias de una forma significativa y segura.',
             'A partir de esta visión, diseñé e implementé talleres permanentes de Fomento y Promoción a la Lectura Recreativa en educación básica, iniciativa que se replicó en diversos centros escolares y espacios culturales. Asimismo, he desarrollado e impartido talleres de Inteligencia y Gestión Emocional dirigidos a niñas, niños y adolescentes, orientados a fortalecer el autoconocimiento, la empatía, la resolución pacífica de desacuerdos y la vinculación con su comunidad.',
@@ -26,9 +31,11 @@ return [
         ],
     ],
     [
-        'nombre' => 'Rocío Elizabeth Rivera Guzmán',
-        'foto'   => '',
-        'bio'    => [
+        'nombre'  => 'Rocío Elizabeth Rivera Guzmán',
+        'foto'    => '',
+        'titulos' => 'Editora y psicóloga en Arte, Salud y Comunidad',
+        'intro'   => 'Poeta y costurera de textos. Acompaño a mujeres desde la psicología y los servicios editoriales académicos y literarios.',
+        'bio'     => [
             'Poeta y costurera de textos. Me dedico al acompañamiento de mujeres desde la psicología y los servicios editoriales académicos y literarios. Soy licenciada en psicología por la Universidad Autónoma del Estado de Hidalgo y maestra en salud, arte y comunidad por la Universidad Veracruzana.',
             'He cursado los diplomados en Terapia narrativa por el Instituto de Género, Familia y Comunidad (Oaxaca, México), Enseñanza interdisciplinar de las artes en la educación básica por el Centro Nacional de las Artes (Ciudad de México) y Mediación de la lectura por el Fondo de Cultura Económica y Universidad Autónoma Metropolitana Xochimilco (Ciudad de México). Actualmente curso un diplomado en Abordaje psicoterapéutico del trauma en Instituto Soma (Chiapas, México).',
             'Desde esta formación, los ejes de mi trabajo se intersectan en el acompañamiento al trabajo creativo, el cual abarca desde el ámbito afectivo, emocional y de autoconocimiento, hasta su expresión en la escritura corporeizada, lo político y en la construcción de saberes, poéticas y narrativas.',
@@ -38,9 +45,11 @@ return [
         ],
     ],
     [
-        'nombre' => 'Brissia Delil Pulido Ramírez',
-        'foto'   => '',
-        'bio'    => [
+        'nombre'  => 'Brissia Delil Pulido Ramírez',
+        'foto'    => '',
+        'titulos' => 'Psicóloga',
+        'intro'   => 'Trece años de atención psicológica a personas adultas y una larga trayectoria en la prevención y atención de las violencias de género.',
+        'bio'     => [
             'Soy licenciada en Psicología por la Universidad Veracruzana (México) y maestría en Salud, Arte y Comunidad por la misma institución. En ese transitar estuve muy cerca en el abordaje de violencias, subjetividad, autocuidado y mediación artística.',
             'He realizado diversos diplomados y cursos en temas de Perspectiva de Género, Atención a víctimas de violencia, Psiconutrición, Primeros Auxilios Psicológicos, Prácticas Narrativas, Ansiedad, Depresión, Migración y Autocuidado.',
             'Cuento con experiencia de 13 años en atención psicológica a personas adultas en consulta privada.',
@@ -53,9 +62,11 @@ return [
         ],
     ],
     [
-        'nombre' => 'Arianna Savariego Lara',
-        'foto'   => '',
-        'bio'    => [
+        'nombre'  => 'Arianna Savariego Lara',
+        'foto'    => '',
+        'titulos' => 'Psicóloga, arteterapeuta',
+        'intro'   => 'Psicóloga, arteterapeuta y bailarina. Acompaño sobre todo a personas adultas, en procesos individuales y grupales, con perspectiva de género.',
+        'bio'     => [
             'Soy licenciada en Psicología por la Universidad Autónoma Metropolitana (México) y máster en Arteterapia por la Universidad de Girona (España).',
             'Mi recorrido artístico ha estado especialmente vinculado a la danza, con una trayectoria de 25 años, principalmente en Raqs Sharqi (danza oriental) y FCBD (Fat Chance Belly Dance). Esta dimensión artística, presente de manera transversal a lo largo de mi vida, se extiende a la música, el teatro y la escritura creativa, entre otras expresiones artísticas.',
             'Asimismo, realicé el seminario “Estudios de Género. Teorías contemporáneas y acción política” en la Universidad del Claustro de Sor Juana (México), cuyos contenidos han contribuido a la construcción de una práctica clínica con perspectiva de género.',

@@ -2,9 +2,11 @@
 /** Équipe d'Oniria, en français (traduction de inc/equipo.php). */
 return [
     [
-        'nombre' => 'Aleida Cuevas Vélez',
-        'foto'   => 'aleida-cuevas.webp',
-        'bio'    => [
+        'nombre'  => 'Aleida Cuevas Vélez',
+        'foto'    => 'aleida-cuevas.webp',
+        'titulos' => 'Psychologue, art-thérapeute, médiatrice artistique, photographe',
+        'intro'   => 'Fondatrice d’Oniria. J’accompagne surtout des femmes et des enfants, par l’art-thérapie, la photographie et l’art communautaire, autour des violences de genre, du corps et de la mémoire.',
+        'bio'     => [
             'Je suis diplômée en psychologie et titulaire d’un master en Santé, Art et Communauté de l’Université Veracruzana (Mexique). J’ai également suivi le diplôme d’Experte en Counselling et Régulation émotionnelle par l’art-thérapie à l’Université autonome de Madrid (Espagne) et le Master en art-thérapie de l’Université de Gérone (Espagne). Au cours de ma formation, j’ai fait des séjours de mobilité à Nantes (France) et à Arequipa (Pérou), des expériences qui m’ont permis d’élargir mon regard sur différentes réalités et de découvrir d’autres manières de faire de l’art.',
             'En parallèle, je suis photographe professionnelle depuis 10 ans. Mon travail a fait partie d’expositions collectives au Vietnam, en Espagne, en Afrique du Sud et aux États-Unis. J’aime beaucoup accompagner les démarches communautaires par la photographie, surtout autour de l’identité et de la mémoire ; c’est pourquoi j’explore aujourd’hui les possibilités du portrait et de l’autoportrait conceptuels.',
             'Mon intérêt pour les arts comme outils de promotion de la santé mentale, d’éducation et de transformation sociale m’a menée à fonder l’association Oniria Consciencia Creativa, au sein de laquelle j’ai lancé et dirigé de nombreux projets d’art-thérapie, de médiation artistique, d’art communautaire et d’éducation par les arts.',
@@ -13,9 +15,11 @@ return [
         ],
     ],
     [
-        'nombre' => 'Lenin Herrera Ortega',
-        'foto'   => '',
-        'bio'    => [
+        'nombre'  => 'Lenin Herrera Ortega',
+        'foto'    => '',
+        'titulos' => 'Éducateur, psychologue',
+        'intro'   => 'Enseignant en primaire et psychologue. J’aide les enfants à exprimer et à apprivoiser leurs émotions par la musique, le jeu et l’écriture.',
+        'bio'     => [
             'Je suis enseignant en école primaire. J’ai étudié l’éducation de base, spécialité enseignement primaire, à l’Université pédagogique nationale, puis la psychologie à l’Université Veracruzana. Tout au long de mon parcours, j’ai cherché à jeter un pont naturel entre ces deux disciplines, convaincu que l’apprentissage s’épanouit lorsqu’il s’accompagne d’écoute, de soutien et de bien-être affectif.',
             'Mon travail en classe m’a permis de concevoir la salle de classe comme un espace vivant de vie commune, de créativité et de découverte de soi. J’y facilite l’expression et la gestion des émotions de mes élèves par la médiation artistique, en intégrant sans cesse la musique, le jeu et l’écriture fantastique, pour que les enfants reconnaissent, nomment et canalisent ce qu’ils vivent de façon sereine et porteuse de sens.',
             'Dans cet esprit, j’ai conçu et animé des ateliers permanents de promotion de la lecture plaisir à l’école, une initiative reprise dans plusieurs établissements et lieux culturels. J’ai aussi créé et animé des ateliers d’intelligence et de gestion émotionnelles pour enfants et adolescents, afin de renforcer la connaissance de soi, l’empathie, la résolution pacifique des désaccords et le lien avec leur communauté.',
@@ -23,9 +27,11 @@ return [
         ],
     ],
     [
-        'nombre' => 'Rocío Elizabeth Rivera Guzmán',
-        'foto'   => '',
-        'bio'    => [
+        'nombre'  => 'Rocío Elizabeth Rivera Guzmán',
+        'foto'    => '',
+        'titulos' => 'Éditrice et psychologue en Art, Santé et Communauté',
+        'intro'   => 'Poète et couturière de textes. J’accompagne des femmes par la psychologie et l’édition, académique comme littéraire.',
+        'bio'     => [
             'Poète et couturière de textes. J’accompagne des femmes en tant que psychologue et à travers des services éditoriaux universitaires et littéraires. Je suis diplômée en psychologie de l’Université autonome de l’État d’Hidalgo et titulaire d’un master en Santé, Art et Communauté de l’Université Veracruzana.',
             'J’ai suivi des formations en thérapie narrative à l’Institut de Genre, Famille et Communauté (Oaxaca, Mexique), en enseignement interdisciplinaire des arts à l’école au Centre national des arts (Mexico) et en médiation de la lecture au Fondo de Cultura Económica et à l’Université autonome métropolitaine de Xochimilco (Mexico). Je suis actuellement une formation sur l’approche psychothérapeutique du traumatisme à l’Institut Soma (Chiapas, Mexique).',
             'Forte de ce parcours, mon travail s’articule autour de l’accompagnement de la création, depuis la dimension affective, émotionnelle et la connaissance de soi jusqu’à son expression dans l’écriture incarnée, le politique et la construction de savoirs, de poétiques et de récits.',
@@ -35,9 +41,11 @@ return [
         ],
     ],
     [
-        'nombre' => 'Brissia Delil Pulido Ramírez',
-        'foto'   => '',
-        'bio'    => [
+        'nombre'  => 'Brissia Delil Pulido Ramírez',
+        'foto'    => '',
+        'titulos' => 'Psychologue',
+        'intro'   => 'Treize ans d’accompagnement psychologique d’adultes et un long engagement dans la prévention et la prise en charge des violences de genre.',
+        'bio'     => [
             'Je suis diplômée en psychologie de l’Université Veracruzana (Mexique), où j’ai aussi obtenu un master en Santé, Art et Communauté. Ce parcours m’a amenée à travailler de près sur les violences, la subjectivité, le soin de soi et la médiation artistique.',
             'J’ai suivi de nombreuses formations sur la perspective de genre, l’accompagnement des victimes de violences, la psychonutrition, les premiers secours psychologiques, les pratiques narratives, l’anxiété, la dépression, la migration et le soin de soi.',
             'J’exerce depuis 13 ans comme psychologue auprès d’adultes en cabinet privé.',
@@ -50,9 +58,11 @@ return [
         ],
     ],
     [
-        'nombre' => 'Arianna Savariego Lara',
-        'foto'   => '',
-        'bio'    => [
+        'nombre'  => 'Arianna Savariego Lara',
+        'foto'    => '',
+        'titulos' => 'Psychologue, art-thérapeute',
+        'intro'   => 'Psychologue, art-thérapeute et danseuse. J’accompagne surtout des adultes, en individuel comme en groupe, avec une perspective de genre.',
+        'bio'     => [
             'Je suis diplômée en psychologie de l’Université autonome métropolitaine (Mexique) et titulaire d’un master en art-thérapie de l’Université de Gérone (Espagne).',
             'Mon parcours artistique est surtout lié à la danse, que je pratique depuis 25 ans, principalement le raqs sharqi (danse orientale) et le FCBD (Fat Chance Belly Dance). Cette dimension artistique, présente tout au long de ma vie, s’étend à la musique, au théâtre et à l’écriture créative, entre autres.',
             'J’ai également suivi le séminaire « Études de genre. Théories contemporaines et action politique » à l’Université du Cloître de Sor Juana (Mexique), qui a nourri une pratique clinique attentive aux questions de genre.',

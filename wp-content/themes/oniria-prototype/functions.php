@@ -3,7 +3,7 @@
  * Oniria Prototype — réglages du thème, navigation et pages du site.
  */
 
-const ONIRIA_VERSION = '0.9.3';
+const ONIRIA_VERSION = '0.10.0';
 
 require_once __DIR__ . '/inc/idiomas.php';
 
@@ -11,9 +11,6 @@ add_action('wp_enqueue_scripts', function () {
     wp_enqueue_style('oniria-fonts', 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Homemade+Apple&family=Italianno&family=Jost:wght@300;400;500&display=swap', [], null);
     wp_enqueue_style('oniria-style', get_stylesheet_uri(), ['oniria-fonts'], ONIRIA_VERSION);
     wp_enqueue_script('oniria-nav', get_theme_file_uri('assets/js/nav.js'), [], ONIRIA_VERSION, ['strategy' => 'defer', 'in_footer' => true]);
-    if ('nosotras' === oniria_actual()) {
-        wp_enqueue_script('oniria-equipo', get_theme_file_uri('assets/js/equipo.js'), [], ONIRIA_VERSION, ['strategy' => 'defer', 'in_footer' => true]);
-    }
 });
 
 add_theme_support('title-tag');
@@ -26,10 +23,113 @@ function oniria_pages(): array
 {
     return [
         'servicios' => oniria_t('Servicios'),
-        'nosotras'  => oniria_t('Nosotras'),
+        'formacion' => oniria_t('Formación'),
+        'nosotras'  => oniria_t('Quiénes somos'),
+        'equipo'    => oniria_t('Equipo'),
+        'sumate'    => oniria_t('Súmate'),
         'blog'      => oniria_t('Blog'),
         'contacto'  => oniria_t('Contacto'),
     ];
+}
+
+/**
+ * Menu principal : entrées de premier niveau et sous-menus (slug => sous-entrées [titre, slug, ancre]).
+ * Le blog reste hors du menu tant qu'il n'a pas d'articles.
+ */
+function oniria_menu(): array
+{
+    return [
+        'servicios' => [oniria_t('Servicios'), []],
+        'formacion' => [oniria_t('Formación'), []],
+        'nosotras'  => [oniria_t('Quiénes somos'), [
+            [oniria_t('La asociación'), 'nosotras', ''],
+            [oniria_t('El equipo'), 'equipo', ''],
+        ]],
+        'sumate'    => [oniria_t('Súmate'), [
+            [oniria_t('Voluntariado'), 'sumate', 'voluntariado'],
+            [oniria_t('Servicio social'), 'sumate', 'servicio-social'],
+            [oniria_t('Alianzas'), 'sumate', 'alianzas'],
+        ]],
+        'contacto'  => [oniria_t('Contacto'), []],
+    ];
+}
+
+/**
+ * Photos : un léger traitement harmonise toutes les photos avec la charte (tons chauds, saturation adoucie).
+ * Les photos qui détonnent reçoivent une correction plus marquée :
+ * 'vivo' = couleurs trop vives, 'frio' = dominante bleue ou verte, 'oscuro' = trop sombre et contrasté.
+ */
+function oniria_foto_tono(string $file): string
+{
+    $tonos = [
+        'pexels-cottonbro-7117276.webp'                   => 'vivo',
+        'pexels-emeverydayliving-9743882.webp'            => 'vivo',
+        'pexels-jadson-thomas-164235-542556.webp'         => 'vivo',
+        'pexels-jhovani-morales-242490132-13401924.webp'  => 'vivo',
+        'pexels-hannah-barata-776560167-27865630.webp'    => 'vivo',
+        'pexels-hannah-barata-776560167-27865631.webp'    => 'vivo',
+        'pexels-hannah-barata-776560167-27865633.webp'    => 'vivo',
+        'pexels-kolkatarchobiwala-30575027.webp'          => 'frio',
+        'pexels-emma-mayo-147013879-34432480.webp'        => 'frio',
+        'pexels-bobotaks-4583874.webp'                    => 'frio',
+        'pexels-nadin-nandin-134952564-39790962.webp'     => 'frio',
+        'pexels-rahulp9800-3893650.webp'                  => 'oscuro',
+        'pexels-vladimirsrajber-13755604.webp'            => 'oscuro',
+    ];
+    return $tonos[basename($file)] ?? '';
+}
+
+/** Balise <img> d'une photo de la galerie, avec son traitement colorimétrique. */
+function oniria_foto(string $file, string $class = '', string $alt = '', bool $lazy = true): string
+{
+    $tono    = oniria_foto_tono($file);
+    $classes = trim('foto-oniria ' . ($tono ? 'foto-' . $tono . ' ' : '') . $class);
+    return sprintf(
+        '<img class="%s" src="%s" alt="%s"%s>',
+        esc_attr($classes),
+        esc_url(oniria_img(str_contains($file, '/') ? $file : 'galeria/' . $file)),
+        esc_attr($alt),
+        $lazy ? ' loading="lazy"' : ''
+    );
+}
+
+/** Équipe : slug de la page dédiée d'une personne (prénom-nom, sans accents). */
+function oniria_persona_slug(array $persona): string
+{
+    return sanitize_title(remove_accents($persona['nombre']));
+}
+
+/** Personne affichée sur sa page dédiée (/equipo/<slug>/), ou null. */
+function oniria_persona_actual(): ?array
+{
+    $slug = (string) get_query_var('oniria_persona');
+    if ('' === $slug || 'equipo' !== oniria_actual()) {
+        return null;
+    }
+    foreach (oniria_datos('equipo') as $persona) {
+        if (oniria_persona_slug($persona) === $slug) {
+            return $persona;
+        }
+    }
+    return null;
+}
+
+/** Portrait aquarelle, ou monogramme (prénom + premier nom de famille) s'il n'y a pas encore de photo. */
+function oniria_retrato(array $persona): void
+{
+    if ($persona['foto']) {
+        printf('<img src="%s" alt="%s" loading="lazy">', esc_url(oniria_img('equipo/' . $persona['foto'])), esc_attr(sprintf(oniria_t('Retrato en acuarela de %s'), $persona['nombre'])));
+        return;
+    }
+    $partes   = preg_split('/\s+/', trim($persona['nombre']));
+    $apellido = $partes[max(1, count($partes) - 2)] ?? '';
+    printf('<span class="persona-monograma" aria-hidden="true"><span>%s</span><span>%s</span></span>', esc_html(mb_substr($partes[0], 0, 1)), esc_html(mb_substr($apellido, 0, 1)));
+}
+
+/** URL de la page dédiée d'une personne. */
+function oniria_persona_url(array $persona, ?string $lang = null): string
+{
+    return oniria_url('equipo', $lang) . oniria_persona_slug($persona) . '/';
 }
 
 /**
@@ -119,7 +219,7 @@ function oniria_crear_paginas(): void
     update_option('oniria_paginas_version', ONIRIA_VERSION);
 }
 add_action('after_switch_theme', 'oniria_crear_paginas');
-add_action('admin_init', function () {
+add_action('init', function () {
     if (get_option('oniria_paginas_version') !== ONIRIA_VERSION) {
         oniria_crear_paginas();
     }

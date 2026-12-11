@@ -2,9 +2,11 @@
 /** Oniria team, in English (translation of inc/equipo.php). */
 return [
     [
-        'nombre' => 'Aleida Cuevas Vélez',
-        'foto'   => 'aleida-cuevas.webp',
-        'bio'    => [
+        'nombre'  => 'Aleida Cuevas Vélez',
+        'foto'    => 'aleida-cuevas.webp',
+        'titulos' => 'Psychologist, art therapist, art mediator, photographer',
+        'intro'   => 'Founder of Oniria. I mainly work with women and children, through art therapy, photography and community art, around gender-based violence, the body and memory.',
+        'bio'     => [
             'I hold a degree in Psychology and a master’s in Health, Art and Community from the Universidad Veracruzana (Mexico). I also completed the postgraduate Expert in Counselling and Emotional Regulation through Art Therapy at the Universidad Autónoma de Madrid (Spain) and the Master’s in Art Therapy at the University of Girona (Spain). As part of my studies, I spent exchange periods in Nantes (France) and Arequipa (Peru), experiences that broadened the way I look at different realities and introduced me to new ways of making art.',
             'Alongside my studies, I have worked professionally as a photographer for 10 years. My work has been part of group exhibitions in Vietnam, Spain, South Africa and the United States. I especially enjoy accompanying community processes through photography, above all around identity and memory, which is why I am currently exploring the possibilities of conceptual portraiture and self-portraiture.',
             'My interest in the arts as tools to promote mental health, education and social transformation led me to found the non-profit Oniria Consciencia Creativa, where I have launched and led many projects in art therapy, artistic mediation, community art and education through the arts.',
@@ -13,9 +15,11 @@ return [
         ],
     ],
     [
-        'nombre' => 'Lenin Herrera Ortega',
-        'foto'   => '',
-        'bio'    => [
+        'nombre'  => 'Lenin Herrera Ortega',
+        'foto'    => '',
+        'titulos' => 'Educator, psychologist',
+        'intro'   => 'Primary school teacher and psychologist. I help children express and manage their emotions through music, play and writing.',
+        'bio'     => [
             'I am a primary school teacher. I studied Basic Education with a specialization in Primary Education at the Universidad Pedagógica Nacional and Psychology at the Universidad Veracruzana. Throughout my career I have tried to build a natural bridge between the two disciplines, convinced that learning flourishes when it goes hand in hand with listening, support and emotional well-being.',
             'Teaching primary school has allowed me to see the classroom as a living space for coexistence, creativity and self-discovery. There, I help my students express and manage their emotions through artistic mediation, constantly bringing in music, play and fantasy writing so that children can recognize, name and channel their experiences in a meaningful and safe way.',
             'With this vision, I designed and ran ongoing reading-for-pleasure workshops in schools, an initiative that was replicated in several schools and cultural spaces. I have also designed and taught emotional intelligence and emotional management workshops for children and teenagers, aimed at strengthening self-knowledge, empathy, peaceful conflict resolution and connection with their community.',
@@ -23,9 +27,11 @@ return [
         ],
     ],
     [
-        'nombre' => 'Rocío Elizabeth Rivera Guzmán',
-        'foto'   => '',
-        'bio'    => [
+        'nombre'  => 'Rocío Elizabeth Rivera Guzmán',
+        'foto'    => '',
+        'titulos' => 'Editor and psychologist in Art, Health and Community',
+        'intro'   => 'Poet and seamstress of texts. I support women through psychology and academic and literary editorial work.',
+        'bio'     => [
             'Poet and seamstress of texts. I accompany women through psychology and through academic and literary editorial services. I hold a degree in Psychology from the Universidad Autónoma del Estado de Hidalgo and a master’s in Health, Art and Community from the Universidad Veracruzana.',
             'I have completed certificate programs in Narrative Therapy at the Instituto de Género, Familia y Comunidad (Oaxaca, Mexico), Interdisciplinary Arts Teaching in Basic Education at the Centro Nacional de las Artes (Mexico City) and Reading Mediation at the Fondo de Cultura Económica and the Universidad Autónoma Metropolitana Xochimilco (Mexico City). I am currently taking a program on the psychotherapeutic approach to trauma at the Instituto Soma (Chiapas, Mexico).',
             'Building on this background, my work centers on accompanying creative work, from the emotional, affective and self-knowledge dimensions to their expression in embodied writing, in the political sphere and in the building of knowledge, poetics and narratives.',
@@ -35,9 +41,11 @@ return [
         ],
     ],
     [
-        'nombre' => 'Brissia Delil Pulido Ramírez',
-        'foto'   => '',
-        'bio'    => [
+        'nombre'  => 'Brissia Delil Pulido Ramírez',
+        'foto'    => '',
+        'titulos' => 'Psychologist',
+        'intro'   => 'Thirteen years of psychological care for adults and a long commitment to preventing and addressing gender-based violence.',
+        'bio'     => [
             'I hold a degree in Psychology from the Universidad Veracruzana (Mexico) and a master’s in Health, Art and Community from the same university. Along the way I worked closely on violence, subjectivity, self-care and artistic mediation.',
             'I have completed several certificate programs and courses on the gender perspective, care for victims of violence, psychonutrition, psychological first aid, narrative practices, anxiety, depression, migration and self-care.',
             'I have 13 years of experience providing psychological care to adults in private practice.',
@@ -50,9 +58,11 @@ return [
         ],
     ],
     [
-        'nombre' => 'Arianna Savariego Lara',
-        'foto'   => '',
-        'bio'    => [
+        'nombre'  => 'Arianna Savariego Lara',
+        'foto'    => '',
+        'titulos' => 'Psychologist, art therapist',
+        'intro'   => 'Psychologist, art therapist and dancer. I mainly work with adults, individually and in groups, from a gender perspective.',
+        'bio'     => [
             'I hold a degree in Psychology from the Universidad Autónoma Metropolitana (Mexico) and a master’s in Art Therapy from the University of Girona (Spain).',
             'My artistic path has been closely tied to dance, with 25 years of practice, mainly in Raqs Sharqi (oriental dance) and FCBD (Fat Chance Belly Dance). This artistic dimension, present throughout my life, extends to music, theater and creative writing, among other forms of expression.',
             'I also took the seminar “Gender Studies. Contemporary Theories and Political Action” at the Universidad del Claustro de Sor Juana (Mexico), which has helped me build a clinical practice with a gender perspective.',
