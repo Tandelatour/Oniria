@@ -27,6 +27,7 @@ $c = oniria_contacto();
         <?php foreach (oniria_paginas_legales() as $slug) : ?>
             <a href="<?php echo esc_url(oniria_url($slug)); ?>"><?php echo esc_html(oniria_pages()[$slug]); ?></a>
         <?php endforeach; ?>
+        <button type="button" class="calma-toggle" aria-pressed="false"><span class="calma-interruptor" aria-hidden="true"></span><?php echo esc_html(oniria_t('Reducir animaciones')); ?></button>
     </p>
 </footer>
 <?php wp_footer(); ?>
