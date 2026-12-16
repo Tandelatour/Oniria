@@ -31,6 +31,7 @@ $c = oniria_contacto();
     </p>
 </footer>
 <?php oniria_sitio_insignia(); ?>
+<?php oniria_materia_script(); ?>
 <?php wp_footer(); ?>
 </body>
 </html>

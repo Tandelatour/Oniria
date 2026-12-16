@@ -219,4 +219,6 @@ return [
     'Diplomados para profesionales que desean integrar las artes en su práctica.' => 'Des diplomados pour les professionnels qui veulent intégrer les arts à leur pratique.',
     '¿Quieres formarte en arteterapia y mediación artística? Descubre nuestros diplomados para profesionales.' => 'Vous souhaitez vous former à l’art-thérapie et à la médiation artistique ? Découvrez nos diplomados pour les professionnels.',
     'Ver los diplomados' => 'Voir les diplomados',
+    'Mueve el cursor o el dedo para pintar' => 'Déplacez la souris ou le doigt pour peindre',
+    'Nueva tela' => 'Nouvelle toile',
 ];

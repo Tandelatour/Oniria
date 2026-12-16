@@ -219,4 +219,6 @@ return [
     'Diplomados para profesionales que desean integrar las artes en su práctica.' => 'Certificate programs for professionals who want to bring the arts into their practice.',
     '¿Quieres formarte en arteterapia y mediación artística? Descubre nuestros diplomados para profesionales.' => 'Would you like to train in art therapy and art mediation? Discover our certificate programs for professionals.',
     'Ver los diplomados' => 'See the certificate programs',
+    'Mueve el cursor o el dedo para pintar' => 'Move your cursor or finger to paint',
+    'Nueva tela' => 'New canvas',
 ];

@@ -1,7 +1,7 @@
 /*
 Theme Name: Oniria Prototype
 Description: Site Oniria : accueil, services, formation, qui sommes-nous, équipe (une page par personne), s'engager, contact et blog.
-Version: 0.17.0
+Version: 0.18.0
 */
 
 /* VOICE   tendre et engagé, sobre : un atelier d'art-thérapie
@@ -1189,3 +1189,163 @@ body.axe-vivo .site-header:not(.is-scrolled) .menu a:hover,body.axe-vivo .site-h
 .axe-vivo .equipo-retratos li:nth-child(5n+4) .retrato-arco { background:var(--v-azul); }
 .axe-vivo .equipo-retratos li:nth-child(5n+5) .retrato-arco { background:var(--v-verde); }
 .axe-vivo .equipo-retratos .persona-monograma,.axe-vivo .persona-monograma { color:#fff !important; }
+
+/* =====================================================================
+   Sitio 4 — « Materia » (16/12, brief de Tan) : « L'art est une matière vivante ».
+   Revue d'art plutôt que site institutionnel : papier, encre, terre, cobalt, soleil ;
+   Fraunces pour les titres, Space Grotesk pour les étiquettes ; grain de papier ;
+   toile de pigments interactive (assets/js/materia.js) derrière les grands titres.
+   ===================================================================== */
+.axe-materia { --m-papel:#f3ebdd; --m-tinta:#22201d; --m-tierra:#d45138; --m-cobalto:#293fc1; --m-sol:#e3b940; --ink:var(--m-tinta); --cream:var(--m-papel); --paper:#f8f2e7; --line:rgba(34,32,29,.2); --primary:var(--m-tierra); --primary-deep:var(--m-tinta); --primary-boton:var(--m-tinta); --gold:var(--m-sol); --gold-texto:#8a5a12; --titulo:"Fraunces",Georgia,serif; --radio:0; --foto:saturate(1.02) contrast(1.03); background:var(--m-papel); }
+.axe-materia::after { content:""; position:fixed; inset:0; z-index:60; pointer-events:none; opacity:.22; mix-blend-mode:multiply; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .13 0 0 0 0 .12 0 0 0 0 .11 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); }
+.axe-materia :is(.tono-primary,.tono-teal,.tono-terracotta,.tono-sage,.tono-slate) { --tono:var(--m-tinta); --tono-texto:var(--m-tierra); --tono-txt:var(--m-tinta); --tono-frase:var(--m-tierra); --acento:var(--m-tinta); --acento-txt:var(--m-papel); --acento-hover:var(--m-tierra); --suave:var(--paper); }
+.axe-materia .tono-teal { --tono-texto:var(--m-cobalto); } .axe-materia .tono-sage { --tono-texto:#7a5a00; }
+.axe-materia h1,.axe-materia h2,.axe-materia h3 { font-family:var(--titulo); font-weight:400; font-variation-settings:"opsz" 144,"SOFT" 50; letter-spacing:-.035em; line-height:.95; color:var(--m-tinta); }
+.axe-materia :is(h1,h2) em { font-style:italic; font-weight:300; color:inherit !important; }
+.axe-materia .hero h1 em::after { display:none; }
+.axe-materia :is(.section-heading,.page-hero,.puente,.cta,.historia) .frase,.axe-materia .rotulo { color:var(--m-tierra); font:500 12px/1.4 "Space Grotesk",Arial,sans-serif; letter-spacing:.3em; text-transform:uppercase; }
+.axe-materia .section-heading h2 { font-size:clamp(50px,6.4vw,104px); }
+.axe-materia :is(.button,.button-sage,.button-teal,.button-terracotta,.button-tono,.button-light) { --b:var(--m-tinta); --b-txt:var(--m-papel); --b-hover:var(--m-tierra); --b-hover-txt:#fff; padding:16px 28px; border-radius:0; font:500 13px/1 "Space Grotesk",Arial,sans-serif; letter-spacing:.2em; text-transform:uppercase; }
+.axe-materia .link-light,.axe-materia .hero .link-light { color:var(--m-tinta); }
+/* En-tête : sur le papier, marque en capitales */
+.axe-materia .site-header,body.axe-materia.header-sobre-banda .site-header:not(.is-scrolled) { color:var(--m-tinta); }
+body.axe-materia.header-sobre-banda .site-header:not(.is-scrolled) .brand-logo { filter:none !important; }
+.axe-materia .site-header .brand-firma { color:var(--m-tierra) !important; }
+.axe-materia .topbar { border-color:var(--line); font-family:"Space Grotesk",Arial,sans-serif; font-size:12px; letter-spacing:.14em; text-transform:uppercase; }
+.axe-materia .menu { font:500 12.5px/1 "Space Grotesk",Arial,sans-serif; letter-spacing:.22em; text-transform:uppercase; }
+.axe-materia .menu a::after { left:0; width:100%; height:2px; border-radius:0; background:var(--m-tierra); transform:scaleX(0); transform-origin:left; }
+.axe-materia .menu a:hover::after,.axe-materia .menu a[aria-current="page"]::after { transform:scaleX(1); }
+.axe-materia .site-header.is-scrolled,.axe-materia.menu-abierto .site-header { background:color-mix(in srgb,var(--m-papel) 94%,transparent); }
+.axe-materia .menu-toggle { border-radius:0; }
+/* 01 — L'arrivée : la toile de pigments occupe tout l'écran, le titre au centre */
+.materia-tela { position:absolute; inset:0; z-index:0; width:100%; height:100%; pointer-events:none; }
+.axe-materia .hero { position:relative; min-height:100vh; min-height:100svh; display:grid; align-items:center; color:var(--m-tinta); background:var(--m-papel); text-align:center; }
+.axe-materia .hero-inner { position:relative; z-index:1; grid-template-columns:1fr; justify-items:center; pointer-events:none; }
+.axe-materia .hero-inner a,.axe-materia .hero-inner button { pointer-events:auto; }
+.axe-materia .hero-collage { display:none; }
+.axe-materia .hero h1 { max-width:12ch; margin:0 auto 28px; font-size:clamp(64px,10.5vw,176px); line-height:.86; }
+.axe-materia .hero-copy p:not(.frase) { max-width:620px; margin:0 auto 16px; font-size:clamp(16px,1.25vw,19px); color:var(--m-tinta); }
+.axe-materia .hero-actions { justify-content:center; }
+.axe-materia .hero-etiquetas { justify-content:center; color:var(--m-tinta); font-family:"Space Grotesk",Arial,sans-serif; }
+.axe-materia .hero-etiquetas li::after { color:var(--m-tierra); }
+.materia-pie { position:absolute; z-index:2; left:max(5vw,16px); right:max(5vw,16px); bottom:22px; display:flex; justify-content:space-between; align-items:center; gap:16px; font:400 12.5px/1.3 "Space Grotesk",Arial,sans-serif; letter-spacing:.08em; color:var(--m-tinta); }
+.materia-nueva { padding:10px 18px; border:1px solid var(--m-tinta); color:var(--m-tinta); background:color-mix(in srgb,var(--m-papel) 80%,transparent); font:inherit; letter-spacing:.14em; text-transform:uppercase; cursor:pointer; }
+.materia-nueva:hover,.materia-nueva:focus-visible { color:var(--m-papel); background:var(--m-tinta); }
+/* 02 — Résumé : colonnes de revue, grands numéros */
+.axe-materia .resumen { background:var(--m-papel); border-top:1px solid var(--m-tinta); }
+.axe-materia .resumen-grid { counter-reset:r; gap:0; }
+.axe-materia .resumen-grid > div { counter-increment:r; padding:10px 22px 0; border-left:1px solid var(--line); }
+.axe-materia .resumen-grid > div::before { content:counter(r); position:static; display:block; width:auto; height:auto; margin-bottom:12px; background:none; opacity:1; font:italic 300 72px/1 var(--titulo); color:var(--m-tierra); }
+.axe-materia .resumen-grid > div:nth-child(2)::before { color:var(--m-cobalto); } .axe-materia .resumen-grid > div:nth-child(3)::before { color:var(--m-sol); }
+.axe-materia .resumen-grid dt { font:400 30px/1 var(--titulo); letter-spacing:-.02em; color:var(--m-tinta); }
+/* 03 — Piliers : trois formes, trois couleurs */
+.axe-materia .pilares { background:var(--paper); }
+.axe-materia .pilar-grid { gap:clamp(20px,3vw,48px); }
+.axe-materia .pilar,.axe-materia .pilar + .pilar { padding:0; border:0; text-align:left; align-items:flex-start; }
+.axe-materia .pilar-icono,.axe-materia .pilar.tono-teal .pilar-icono,.axe-materia .pilar.tono-terracotta .pilar-icono { width:100%; height:auto; aspect-ratio:1.2; border:0; border-radius:0; background:var(--m-cobalto); transition:border-radius .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1); }
+.axe-materia .pilar:nth-child(1) .pilar-icono { border-radius:50%; aspect-ratio:1; width:84%; background:var(--m-cobalto); }
+.axe-materia .pilar:nth-child(2) .pilar-icono { background:var(--m-tierra); clip-path:polygon(50% 0,100% 38%,82% 100%,18% 100%,0 38%); }
+.axe-materia .pilar:nth-child(3) .pilar-icono { border-radius:999px 999px 0 0; background:var(--m-sol); }
+.axe-materia .pilar:nth-child(1):hover .pilar-icono { border-radius:42% 58% 63% 37% / 41% 44% 56% 59%; }
+.axe-materia .pilar:nth-child(2):hover .pilar-icono { transform:rotate(-6deg); }
+.axe-materia .pilar:nth-child(3):hover .pilar-icono { border-radius:999px; }
+.axe-materia .pilar-icono img { width:36%; }
+.axe-materia .pilar:nth-child(3) .pilar-icono img { filter:brightness(0) opacity(.8); }
+.axe-materia .pilar h3 { margin-top:6px; font-size:clamp(34px,3vw,48px); }
+.axe-materia .pilar p { font-size:16px; }
+/* Citations */
+.axe-materia .voces { background:var(--m-papel); }
+.axe-materia .voz + .voz { border-color:var(--line); }
+.axe-materia .voz::before,.axe-materia .voz:nth-child(2)::before,.axe-materia .voz:nth-child(3)::before { font-family:var(--titulo); font-style:italic; color:var(--m-tierra); }
+.axe-materia .voz:nth-child(2)::before { color:var(--m-cobalto); } .axe-materia .voz:nth-child(3)::before { color:var(--m-sol); }
+.axe-materia .voz blockquote { color:var(--m-tinta); }
+.axe-materia .voz figcaption::before { background:var(--m-tierra); }
+/* 04 + 05 — Le manifeste (mots géants, une couleur par ligne) puis une galerie libre */
+.axe-materia .franja { position:relative; display:grid; grid-template-columns:repeat(12,1fr); grid-auto-rows:auto; height:auto; overflow:visible; gap:18px; padding:clamp(60px,8vw,130px) max(5vw,16px); background:var(--m-papel); border-top:1px solid var(--m-tinta); }
+.axe-materia .franja-palabras { grid-column:1 / -1; order:-1; padding:0 0 clamp(40px,5vw,80px); font:400 clamp(64px,13vw,230px)/.9 var(--titulo); letter-spacing:-.05em; color:transparent; background:linear-gradient(180deg,var(--m-cobalto) 0 25%,var(--m-tierra) 25% 50%,#c99a1d 50% 75%,var(--m-tinta) 75% 100%) 0 0/100% calc(100% - clamp(40px,5vw,80px)) no-repeat; -webkit-background-clip:text; background-clip:text; }
+.axe-materia .franja img { width:100%; height:auto; object-fit:cover; box-shadow:none; }
+.axe-materia .franja img:nth-of-type(1) { grid-column:1 / span 4; aspect-ratio:4/5; transform:rotate(-2deg); }
+.axe-materia .franja img:nth-of-type(2) { grid-column:6 / span 3; aspect-ratio:1; margin-top:90px; transform:rotate(3deg); }
+.axe-materia .franja img:nth-of-type(3) { grid-column:10 / span 3; aspect-ratio:3/4; margin-top:-30px; transform:rotate(-1.5deg); }
+.axe-materia .franja img:nth-of-type(4) { grid-column:4 / span 5; aspect-ratio:16/10; margin-top:-40px; transform:rotate(1deg); }
+/* Histoire, questions, mosaïque */
+.axe-materia .historia,.axe-materia .preguntas,.axe-materia .paginas { background:var(--m-papel); }
+.axe-materia .historia-mision { border:0; border-top:6px solid var(--m-cobalto); background:var(--paper); }
+.axe-materia .historia-mision figcaption { color:var(--m-cobalto); }
+.axe-materia .historia-mision p { font-family:var(--titulo); font-style:italic; font-weight:300; }
+.axe-materia .desplegable,.axe-materia .desplegable + .desplegable { border-color:var(--m-tinta); }
+.axe-materia .desplegable summary { font-family:var(--titulo); font-weight:400; }
+.axe-materia .desplegable summary::after { color:var(--m-tierra); }
+.axe-materia .tesela { border-radius:0; }
+.axe-materia .tesela::after { background:linear-gradient(180deg,transparent 30%,rgba(34,32,29,.86)); }
+.axe-materia .tesela:nth-child(1)::after { background:linear-gradient(180deg,transparent 35%,color-mix(in srgb,var(--m-cobalto) 90%,transparent)); }
+.axe-materia .tesela:nth-child(2)::after { background:linear-gradient(180deg,transparent 20%,color-mix(in srgb,var(--m-tierra) 92%,transparent)); }
+.axe-materia .tesela-titulo { font-family:var(--titulo); font-weight:400; }
+.axe-materia .tesela-link { color:var(--m-sol); font-family:"Space Grotesk",Arial,sans-serif; letter-spacing:.12em; text-transform:uppercase; font-size:13px; }
+/* 06 — Construisons ensemble : appel final sur une toile où l'on peut peindre */
+.axe-materia .cta { position:relative; color:var(--m-tinta); background:var(--m-papel); border-top:1px solid var(--m-tinta); }
+.axe-materia .cta-inner { z-index:1; pointer-events:none; }
+.axe-materia .cta-inner a,.axe-materia .cta-inner button { pointer-events:auto; }
+.axe-materia .cta h2 { color:var(--m-tinta); font-size:clamp(44px,5vw,84px); }
+.axe-materia .cta::after { display:none; }
+.axe-materia .cta-card { border:1px solid var(--m-tinta); border-radius:0; background:color-mix(in srgb,var(--m-papel) 88%,transparent); pointer-events:auto; }
+/* Pages intérieures : titre immense sur une toile de pigments, sans photo */
+.axe-materia .page-hero { position:relative; --tono:var(--m-papel); color:var(--m-tinta); background:var(--m-papel); border-bottom:1px solid var(--m-tinta); min-height:0 !important; padding-bottom:clamp(50px,6vw,90px) !important; }
+.axe-materia .page-hero-art,.axe-materia .page-hero .onda,.axe-materia .page-hero-fondo,.axe-materia .page-hero::before,.axe-materia .estilo-banda::after { display:none !important; }
+.axe-materia .page-hero-inner { position:relative; z-index:1; grid-template-columns:minmax(0,1fr); pointer-events:none; }
+.axe-materia .page-hero h1 { font-size:clamp(70px,11vw,190px); line-height:.86; }
+.axe-materia .page-hero-intro { max-width:640px; font-size:clamp(18px,1.5vw,22px); color:var(--m-tinta); }
+.axe-materia .persona-hero { position:relative; background:var(--m-papel); border-bottom:1px solid var(--m-tinta); }
+.axe-materia .persona-hero > :not(.materia-tela) { position:relative; z-index:1; }
+.axe-materia .subnav a { color:var(--m-tinta); font-family:"Space Grotesk",Arial,sans-serif; font-size:12.5px; letter-spacing:.2em; }
+.axe-materia .subnav a::after { height:2px; background:var(--m-tierra); }
+.axe-materia .section,.axe-materia .servicio,.axe-materia .areas,.axe-materia .diplomados,.axe-materia .formas { background:var(--m-papel); }
+.axe-materia .servicio + .servicio { border-top:1px solid var(--line); }
+.axe-materia :is(.servicio-foto img,.forma-foto,.split-img) { -webkit-mask:none; mask:none; border-radius:0; }
+.axe-materia .servicio:nth-of-type(3n+1) .servicio-foto img { box-shadow:-18px 18px 0 var(--m-cobalto); }
+.axe-materia .servicio:nth-of-type(3n+2) .servicio-foto img { box-shadow:18px 18px 0 var(--m-tierra); }
+.axe-materia .servicio:nth-of-type(3n) .servicio-foto img { box-shadow:-18px 18px 0 var(--m-sol); }
+.axe-materia .servicio-num { font:italic 300 54px/1 var(--titulo); letter-spacing:0; color:var(--m-tierra); }
+.axe-materia .servicio-num::after { display:none; }
+.axe-materia .servicio h2 { font-size:clamp(44px,4.4vw,72px); }
+.axe-materia .nota { font-family:var(--titulo); color:var(--m-cobalto); }
+.axe-materia .etiquetas li { border-color:var(--m-tinta); border-radius:0; }
+.axe-materia .areas-grid > li { border-top:3px solid var(--m-tinta); }
+.axe-materia .areas-grid > li:nth-child(3n+1) { border-color:var(--m-cobalto); } .axe-materia .areas-grid > li:nth-child(3n+2) { border-color:var(--m-tierra); } .axe-materia .areas-grid > li:nth-child(3n) { border-color:var(--m-sol); }
+.axe-materia .puente { background:var(--paper); border-top:1px solid var(--m-tinta); }
+.axe-materia .forma h2 { color:var(--m-tinta); }
+.axe-materia .retrato-arco { border-radius:50% 50% 0 0; }
+.axe-materia .equipo-retratos li .retrato-arco { background:var(--m-cobalto); }
+.axe-materia .equipo-retratos li:nth-child(3n+2) .retrato-arco { background:var(--m-tierra); }
+.axe-materia .equipo-retratos li:nth-child(3n) .retrato-arco { background:var(--m-sol); }
+.axe-materia .persona-monograma { color:var(--m-papel) !important; opacity:1; font-family:var(--titulo); }
+/* Pied de page : l'aquarelle garde ses couleurs, bande d'encre */
+.axe-materia .site-footer { background:var(--m-papel); }
+.axe-materia .footer-info { border-radius:0; background:color-mix(in srgb,var(--m-papel) 84%,transparent); }
+.axe-materia .footer-copy { color:var(--m-papel); background:var(--m-tinta); }
+@media (max-width:760px) {
+  .axe-materia .hero { min-height:92svh; padding-bottom:90px !important; }
+  .axe-materia .hero h1 { font-size:clamp(54px,15vw,84px); }
+  .axe-materia .materia-pie span { display:none; }
+  .axe-materia .materia-pie { justify-content:center; bottom:72px; }
+  .axe-materia .resumen-grid > div { border:1px solid var(--line); background:var(--paper); border-radius:0; padding:20px; }
+  .axe-materia .pilar-grid { display:grid; grid-template-columns:1fr; gap:48px; }
+  .axe-materia .pilar-icono,.axe-materia .pilar:nth-child(1) .pilar-icono { width:70%; }
+  .axe-materia .franja { grid-template-columns:repeat(6,1fr); }
+  .axe-materia .franja img:nth-of-type(1) { grid-column:1 / span 4; display:block; }
+  .axe-materia .franja img:nth-of-type(2) { grid-column:4 / span 3; margin-top:-60px; display:block; }
+  .axe-materia .franja img:nth-of-type(3) { grid-column:1 / span 3; margin-top:0; display:block; }
+  .axe-materia .franja img:nth-of-type(4) { grid-column:3 / span 4; margin-top:-20px; display:block; }
+  .axe-materia .page-hero { padding-top:120px !important; }
+  body.axe-materia.header-sobre-banda:not(.es-inicio):not(.menu-abierto) .site-header:not(.is-scrolled) { background:none; }
+}
+.axe-materia .hero-copy p:not(.frase),.axe-materia .page-hero-intro,.axe-materia .hero-etiquetas,.materia-pie span { text-shadow:0 0 14px var(--m-papel),0 0 28px var(--m-papel),0 0 2px var(--m-papel); }
+.axe-materia .hero h1 { font-size:clamp(58px,8.6vw,146px); }
+.axe-materia .franja { grid-template-rows:none; align-items:start; }
+.axe-materia .franja-palabras { padding:0; margin:0 0 clamp(40px,5vw,80px); background-size:100% 100%; }
+.sitio-insignia .sitio-num { min-width:32px; padding:8px 0; text-align:center; text-decoration:none; border:1px solid #d9d6d1; }
+@media (max-width:520px) { .sitio-insignia { gap:3px; } }
+.axe-materia .ficha .retrato-arco { background:var(--m-cobalto); }
+.axe-materia .ficha:nth-child(3n+2) .retrato-arco { background:var(--m-tierra); }
+.axe-materia .ficha:nth-child(3n) .retrato-arco { background:var(--m-sol); }
+.axe-materia .ficha .persona-monograma { color:var(--m-papel) !important; opacity:1; }

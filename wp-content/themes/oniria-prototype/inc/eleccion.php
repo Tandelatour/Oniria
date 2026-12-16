@@ -16,6 +16,7 @@ function oniria_sitios(): array
         '1' => 'calido',    // le site actuel (entre-deux chaleureux)
         '2' => 'nocturno',  // univers à part : nuit, noir et blanc, grande typographie (Tan, 16/12)
         '3' => 'vivo',      // très coloré et joyeux, couleurs de la charte saturées (Tan, 16/12)
+        '4' => 'materia',   // « L'art est une matière vivante » : revue d'art, toile de pigments (brief de Tan, 16/12)
     ];
 }
 
@@ -97,9 +98,22 @@ function oniria_sitio_insignia(): void
     <nav class="sitio-insignia" aria-label="<?php echo esc_attr(oniria_t('Versión del sitio')); ?>">
         <span><?php echo esc_html(sprintf(oniria_t('Sitio %s'), $sitio)); ?></span>
         <?php foreach (array_keys(oniria_sitios()) as $otro) : if ((string) $otro === $sitio) { continue; } ?>
-            <a href="<?php echo esc_url(oniria_con_sitio(oniria_url_actual(oniria_lang()) ?? oniria_url(''), (string) $otro)); ?>"><?php echo esc_html(sprintf(oniria_t('Ver sitio %s'), $otro)); ?></a>
+            <a class="sitio-num" href="<?php echo esc_url(oniria_con_sitio(oniria_url_actual(oniria_lang()) ?? oniria_url(''), (string) $otro)); ?>" aria-label="<?php echo esc_attr(sprintf(oniria_t('Ver sitio %s'), $otro)); ?>"><?php echo esc_html((string) $otro); ?></a>
         <?php endforeach; ?>
         <a href="<?php echo esc_url(oniria_sitio_url('elegir')); ?>"><?php echo esc_html(oniria_t('Volver a elegir')); ?></a>
     </nav>
     <?php
+}
+
+/** Sitio 4 : script de la toile de pigments (assets/js/materia.js), avec ses deux textes traduits. */
+function oniria_materia_script(): void
+{
+    if ('materia' !== oniria_axe()) {
+        return;
+    }
+    printf(
+        '<script>window.oniriaMateria=%s;</script><script defer src="%s"></script>' . "\n",
+        wp_json_encode(['mueve' => oniria_t('Mueve el cursor o el dedo para pintar'), 'nueva' => oniria_t('Nueva tela')]),
+        esc_url(get_theme_file_uri('assets/js/materia.js') . '?v=' . ONIRIA_VERSION)
+    );
 }
