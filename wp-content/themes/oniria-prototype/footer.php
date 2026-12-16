@@ -30,6 +30,7 @@ $c = oniria_contacto();
         <button type="button" class="calma-toggle" aria-pressed="false"><span class="calma-interruptor" aria-hidden="true"></span><?php echo esc_html(oniria_t('Reducir animaciones')); ?></button>
     </p>
 </footer>
+<?php oniria_sitio_insignia(); ?>
 <?php wp_footer(); ?>
 </body>
 </html>
