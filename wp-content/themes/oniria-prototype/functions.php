@@ -3,7 +3,7 @@
  * Oniria Prototype — réglages du thème, navigation et pages du site.
  */
 
-const ONIRIA_VERSION = '0.16.0';
+const ONIRIA_VERSION = '0.17.0';
 
 require_once __DIR__ . '/inc/idiomas.php';
 require_once __DIR__ . '/inc/seo.php';
@@ -112,7 +112,7 @@ function oniria_menu(): array
  * Axe esthétique à l'essai : '' (actuel), 'herbier' (papier déchiré, pastilles, fleurs au trait)
 
  * 'editorial' (clair, typographique, filets), 'calido' (entre-deux chaleureux, sur la base Herbier)
- * ou 'sobrio' (retours d'Aleida du 16/12 : sans pastels, accents discrets, en-têtes de rubrique sans photo, sur la base Herbier). Ajouté en classe du <body>.
+ * 'nocturno' (Sitio 2 : fond nuit, photos noir et blanc, grande typographie) ou 'vivo' (Sitio 3 : couleurs saturées, joyeux), ces deux-là sur la base Herbier. Ajouté en classe du <body>.
  */
 function oniria_axe(): string
 {
@@ -121,7 +121,7 @@ function oniria_axe(): string
 add_filter('body_class', function (array $classes) {
     if (oniria_axe()) {
         // 'calido' = entre-deux : la base Herbier, réchauffée (aplats de couleur, aquarelle, écriture manuscrite, visages).
-        if (in_array(oniria_axe(), ['calido', 'sobrio'], true)) {
+        if (in_array(oniria_axe(), ['calido', 'nocturno', 'vivo'], true)) {
             $classes[] = 'axe-herbier';
         }
         $classes[] = 'axe-' . oniria_axe();
