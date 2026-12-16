@@ -211,4 +211,9 @@ return [
     'Sí. Diseñamos talleres, capacitaciones y proyectos de arte comunitario y mediación artística a la medida de cada institución, y ofrecemos diplomados para profesionales que desean integrar las artes en su práctica.' => 'Oui. Nous concevons des ateliers, des formations et des projets d’art communautaire et de médiation artistique sur mesure pour chaque structure, et proposons des diplômes aux professionnels qui souhaitent intégrer les arts à leur pratique.',
     'Chipre' => 'Chypre',
     'Reducir animaciones' => 'Réduire les animations',
+    'Elige un estilo para descubrir el sitio.' => 'Choisissez un style pour découvrir le site.',
+    'Sitio %s' => 'Site %s',
+    'Ver sitio %s' => 'Voir le site %s',
+    'Volver a elegir' => 'Revenir au choix',
+    'Versión del sitio' => 'Version du site',
 ];

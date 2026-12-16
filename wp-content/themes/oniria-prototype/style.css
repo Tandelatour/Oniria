@@ -1,7 +1,7 @@
 /*
 Theme Name: Oniria Prototype
 Description: Site Oniria : accueil, services, formation, qui sommes-nous, équipe (une page par personne), s'engager, contact et blog.
-Version: 0.14.1
+Version: 0.15.0
 */
 
 /* VOICE   tendre et engagé, sobre : un atelier d'art-thérapie
@@ -896,3 +896,10 @@ html.calma .calma-interruptor::after { transition:none; }
   /* Pages intérieures sur mobile : un voile de papier sous le logo et le bouton Menu, posés sur la photo. */
   body.header-sobre-banda:not(.es-inicio):not(.menu-abierto) .site-header:not(.is-scrolled) { background:linear-gradient(180deg,color-mix(in srgb,var(--paper) 92%,transparent) 65%,color-mix(in srgb,var(--paper) 0%,transparent)); }
 }
+
+/* ==== Essai TEMPORAIRE Sitio 1 / Sitio 2 (inc/eleccion.php) : pastille pour changer de version ==== */
+.sitio-insignia { position:fixed; z-index:50; left:16px; bottom:16px; display:flex; align-items:center; gap:4px; padding:5px; border:1px solid var(--line); border-radius:999px; color:var(--ink); background:#fff; box-shadow:0 6px 24px rgba(52,40,48,.14); font:400 13px/1 "Jost",Arial,sans-serif; letter-spacing:.04em; }
+.sitio-insignia span { padding:8px 12px; border-radius:999px; color:#fff; background:var(--ink); }
+.sitio-insignia a { padding:8px 12px; border-radius:999px; text-decoration:underline; text-underline-offset:3px; }
+.sitio-insignia a:hover,.sitio-insignia a:focus-visible { background:var(--cream); }
+@media (max-width:520px) { .sitio-insignia { left:10px; right:10px; bottom:10px; justify-content:center; font-size:12.5px; } }

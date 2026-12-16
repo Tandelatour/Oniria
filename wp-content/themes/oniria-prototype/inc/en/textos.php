@@ -211,4 +211,9 @@ return [
     'Sí. Diseñamos talleres, capacitaciones y proyectos de arte comunitario y mediación artística a la medida de cada institución, y ofrecemos diplomados para profesionales que desean integrar las artes en su práctica.' => 'Yes. We design tailor-made workshops, training and community art and art mediation projects for each institution, and offer diploma courses for professionals who want to bring the arts into their practice.',
     'Chipre' => 'Cyprus',
     'Reducir animaciones' => 'Reduce motion',
+    'Elige un estilo para descubrir el sitio.' => 'Choose a style to explore the site.',
+    'Sitio %s' => 'Site %s',
+    'Ver sitio %s' => 'See site %s',
+    'Volver a elegir' => 'Back to the choice',
+    'Versión del sitio' => 'Site version',
 ];
