@@ -104,7 +104,7 @@ return [
     'Arteterapia individual' => 'Art-thérapie individuelle',
     'Arte Comunitario y Mediación Artística' => 'Art communautaire et médiation artistique',
     'Capacitaciones' => 'Formations',
-    'Diplomados' => 'Cursus certifiants',
+    'Diplomados' => 'Diplomados',
     'Arteterapia individual presencial y online' => 'Art-thérapie individuelle, en présentiel et en ligne',
     '«La arteterapia es un acompañamiento terapéutico de personas puestas en situación de creación, de tal manera que su recorrido de obra en obra haga proceso de transformación de sí mismas.»' => '« L’art-thérapie est un accompagnement thérapeutique de personnes mises en situation de création, de telle sorte que leur parcours d’œuvre en œuvre fasse processus de transformation d’elles-mêmes. »',
     'Agendar una sesión' => 'Prendre rendez-vous',
@@ -216,4 +216,7 @@ return [
     'Ver sitio %s' => 'Voir le site %s',
     'Volver a elegir' => 'Revenir au choix',
     'Versión del sitio' => 'Version du site',
+    'Diplomados para profesionales que desean integrar las artes en su práctica.' => 'Des diplomados pour les professionnels qui veulent intégrer les arts à leur pratique.',
+    '¿Quieres formarte en arteterapia y mediación artística? Descubre nuestros diplomados para profesionales.' => 'Vous souhaitez vous former à l’art-thérapie et à la médiation artistique ? Découvrez nos diplomados pour les professionnels.',
+    'Ver los diplomados' => 'Voir les diplomados',
 ];

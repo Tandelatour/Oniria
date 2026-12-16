@@ -17,7 +17,7 @@ $pilares = [
 
 $paginas = [
     ['servicios', oniria_t('Servicios'), oniria_t('Arteterapia individual, proyectos de arte comunitario y de mediación artística.'), 'pexels-anete-lusina-31280577.webp'],
-    ['formacion', oniria_t('Formación'), oniria_t('Capacitaciones para organizaciones y diplomados para profesionales.'), 'pexels-shvetsa-5642025.webp'],
+    ['formacion', oniria_t('Diplomados'), oniria_t('Diplomados para profesionales que desean integrar las artes en su práctica.'), 'pexels-shvetsa-5642025.webp'],
     ['nosotras', oniria_t('Quiénes somos'), oniria_t('Nuestra historia, misión, visión y valores, y el equipo que hace posible Oniria.'), 'pexels-roberto-hund-5318960.webp'],
 ];
 ?>
@@ -43,7 +43,7 @@ $paginas = [
                 <img class="mancha mancha-1" src="<?php echo esc_url(oniria_img('watercolor-2.webp')); ?>" alt="">
                 <img class="mancha mancha-2" src="<?php echo esc_url(oniria_img('watercolor-4.webp')); ?>" alt="">
                 <img class="mancha mancha-3" src="<?php echo esc_url(oniria_img('watercolor-3.webp')); ?>" alt="">
-                <?php echo oniria_foto(apply_filters('oniria_hero_foto', in_array(oniria_axe(), ['herbier', 'calido'], true) ? 'pexels-gulsahaydgn-17639518-oniria.webp' : 'pexels-cottonbro-7669343.webp'), 'foto foto-1', '', false); ?>
+                <?php echo oniria_foto(apply_filters('oniria_hero_foto', in_array(oniria_axe(), ['herbier', 'calido', 'sobrio'], true) ? 'pexels-gulsahaydgn-17639518-oniria.webp' : 'pexels-cottonbro-7669343.webp'), 'foto foto-1', '', false); ?>
                 <?php echo oniria_foto('pexels-emeverydayliving-9743882.webp', 'foto foto-2', '', false); ?>
                 <?php echo oniria_foto('pexels-jonathanborba-4309869.webp', 'foto foto-3', '', false); ?>
                 <?php if (oniria_axe()) : ?>

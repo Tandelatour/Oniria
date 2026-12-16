@@ -15,6 +15,7 @@ function oniria_sitios(): array
     return [
         '1' => 'calido',    // le site actuel (entre-deux chaleureux)
         '2' => 'herbier',   // Herbier pur (choisi par Tan le 16/12)
+        '3' => 'sobrio',    // d'après les retours d'Aleida du 16/12
     ];
 }
 

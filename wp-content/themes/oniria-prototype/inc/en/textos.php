@@ -216,4 +216,7 @@ return [
     'Ver sitio %s' => 'See site %s',
     'Volver a elegir' => 'Back to the choice',
     'Versión del sitio' => 'Site version',
+    'Diplomados para profesionales que desean integrar las artes en su práctica.' => 'Certificate programs for professionals who want to bring the arts into their practice.',
+    '¿Quieres formarte en arteterapia y mediación artística? Descubre nuestros diplomados para profesionales.' => 'Would you like to train in art therapy and art mediation? Discover our certificate programs for professionals.',
+    'Ver los diplomados' => 'See the certificate programs',
 ];

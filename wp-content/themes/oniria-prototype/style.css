@@ -1,7 +1,7 @@
 /*
 Theme Name: Oniria Prototype
 Description: Site Oniria : accueil, services, formation, qui sommes-nous, équipe (une page par personne), s'engager, contact et blog.
-Version: 0.15.0
+Version: 0.16.0
 */
 
 /* VOICE   tendre et engagé, sobre : un atelier d'art-thérapie
@@ -903,3 +903,56 @@ html.calma .calma-interruptor::after { transition:none; }
 .sitio-insignia a { padding:8px 12px; border-radius:999px; text-decoration:underline; text-underline-offset:3px; }
 .sitio-insignia a:hover,.sitio-insignia a:focus-visible { background:var(--cream); }
 @media (max-width:520px) { .sitio-insignia { left:10px; right:10px; bottom:10px; justify-content:center; font-size:12.5px; } }
+
+/* ---- Axe C : Sobrio (Sitio 3) — retours d'Aleida du 16/12 : pas de pastels, couleurs d'accent discrètes,
+   en-têtes de rubrique sans photo. Base Herbier ; fond presque blanc, encre profonde, une seule couleur
+   d'accent (prune foncée) réservée aux petits détails. ---- */
+.axe-sobrio { --cream:#faf9f7; --paper:#fff; --ink:#26252a; --line:rgba(38,37,42,.14); --primary-deep:#4e3241; --primary-boton:#26252a; --acento-sobrio:#6b4457; --foto:saturate(.9) contrast(1.02); }
+.axe-sobrio :is(.tono-primary,.tono-teal,.tono-terracotta,.tono-slate,.tono-sage) { --tono:var(--ink); --tono-texto:var(--acento-sobrio); --tono-txt:var(--ink); --tono-frase:var(--acento-sobrio); --acento:var(--ink); --acento-txt:#fff; --acento-hover:#000; --suave:#f3f2f0; }
+.axe-sobrio :is(.button,.button-sage,.button-teal,.button-terracotta,.button-tono) { --b:var(--ink); --b-txt:#fff; --b-hover:#000; --b-hover-txt:#fff; border-radius:0; }
+.axe-sobrio .button-light { --b:#fff; --b-txt:var(--ink); --b-hover:#e9e7e4; --b-hover-txt:var(--ink); }
+.axe-sobrio h1 em,.axe-sobrio .hero h1 em { color:var(--acento-sobrio); }
+.axe-sobrio .hero h1 em::after { display:none; }
+.axe-sobrio :is(.hero h1,.page-hero h1) { color:var(--ink); }
+.axe-sobrio :is(.section-heading,.page-hero,.puente,.cta,.historia) .frase { color:var(--acento-sobrio); }
+/* Accueil : photo nette, cadre fin décalé, sans pastilles ni fleurs */
+.axe-sobrio .pastilla,.axe-sobrio .rama,.axe-sobrio .linea,.axe-sobrio .hero-collage::before { display:none; }
+.axe-sobrio .foto-1 { top:6%; left:14%; width:72%; -webkit-mask:none; mask:none; outline:1px solid var(--ink); outline-offset:14px; }
+.axe-sobrio .resumen-grid > div::before { display:none; }
+.axe-sobrio .resumen-grid > div { padding-top:18px; border-top:1px solid var(--ink); }
+/* Piliers : icône au trait, sans pastille de couleur */
+.axe-sobrio .pilares { background:var(--paper); }
+.axe-sobrio .pilar-icono,.axe-sobrio .pilar.tono-teal .pilar-icono,.axe-sobrio .pilar.tono-terracotta .pilar-icono { width:84px; height:84px; border:1px solid var(--ink); background:none; }
+.axe-sobrio .pilar-icono img { filter:brightness(0) saturate(0); opacity:.85; }
+/* Citations, bandeau de mots, appel final : plus d'aplats de couleur */
+.axe-sobrio .voces { background:var(--cream); }
+.axe-sobrio .voz::before,.axe-sobrio .voz:nth-child(2)::before,.axe-sobrio .voz:nth-child(3)::before { color:var(--ink); opacity:.35; }
+.axe-sobrio .voz blockquote { color:var(--ink); }
+.axe-sobrio .voz figcaption::before { background:var(--ink); }
+.axe-sobrio .franja-palabras { color:#fff; background:var(--ink); }
+.axe-sobrio .cta { color:var(--ink); background:var(--cream); border-top:1px solid var(--line); }
+.axe-sobrio .cta h2 { color:var(--ink); }
+.axe-sobrio .cta::after { display:none; }
+.axe-sobrio .cta-card { border:1px solid var(--ink); border-radius:0; background:#fff; }
+.axe-sobrio .tesela,.axe-sobrio .tesela img { border-radius:0; }
+/* En-têtes de rubrique sans photo : titre seul, grand, filet en dessous */
+.axe-sobrio .page-hero { --tono:#fff; background:#fff; padding-bottom:clamp(40px,5vw,70px); border-bottom:1px solid var(--line); }
+.axe-sobrio .page-hero-art,.axe-sobrio .page-hero .onda,.axe-sobrio .page-hero-fondo,.axe-sobrio .estilo-banda::after { display:none; }
+.axe-sobrio .page-hero-inner { grid-template-columns:minmax(0,860px); justify-content:start; }
+.axe-sobrio .page-hero h1 { font-size:clamp(48px,6vw,88px); line-height:1.02; }
+.axe-sobrio .page-hero-intro { max-width:640px; color:color-mix(in srgb,var(--ink) 85%,transparent); }
+.axe-sobrio .persona-hero { background:#fff; border-bottom:1px solid var(--line); }
+/* Photos dans les pages : bords nets */
+.axe-sobrio :is(.servicio-foto img,.forma-foto,.split-img) { -webkit-mask:none; mask:none; border-radius:0; }
+.axe-sobrio .retrato-arco { border-radius:0; aspect-ratio:4/5; }
+.axe-sobrio .subnav a { color:var(--ink); }
+.axe-sobrio .subnav a::after { background:var(--ink); }
+.axe-sobrio .forma h2,.axe-sobrio .pilar h3 { border-bottom-color:var(--line); }
+/* Pied de page : paysage aquarelle en gris doux, bande du bas en encre */
+.axe-sobrio .footer-paisaje img { filter:grayscale(1) contrast(.9) brightness(1.06); opacity:.75; }
+.axe-sobrio .footer-copy { background:var(--ink); }
+@media (max-width:760px) {
+  .axe-sobrio .page-hero::after { display:none; }
+  .axe-sobrio .page-hero { padding-top:110px !important; min-height:0 !important; }
+}
+.axe-sobrio .hero .button-light { --b:var(--ink); --b-txt:#fff; --b-hover:#000; --b-hover-txt:#fff; }

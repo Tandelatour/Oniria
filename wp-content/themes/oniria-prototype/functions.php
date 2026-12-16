@@ -3,7 +3,7 @@
  * Oniria Prototype — réglages du thème, navigation et pages du site.
  */
 
-const ONIRIA_VERSION = '0.15.0';
+const ONIRIA_VERSION = '0.16.0';
 
 require_once __DIR__ . '/inc/idiomas.php';
 require_once __DIR__ . '/inc/seo.php';
@@ -39,7 +39,7 @@ function oniria_pages(): array
 {
     return [
         'servicios' => oniria_t('Servicios'),
-        'formacion' => oniria_t('Formación'),
+        'formacion' => oniria_t('Diplomados'),
         'nosotras'  => oniria_t('Quiénes somos'),
         'equipo'    => oniria_t('Equipo'),
         'sumate'    => oniria_t('Súmate'),
@@ -101,7 +101,7 @@ function oniria_menu(): array
 {
     return [
         'servicios' => [oniria_t('Servicios'), ['servicios']],
-        'formacion' => [oniria_t('Formación'), ['formacion']],
+        'formacion' => [oniria_t('Diplomados'), ['formacion']],
         'nosotras'  => [oniria_t('Quiénes somos'), ['nosotras', 'equipo']],
         'sumate'    => [oniria_t('Súmate'), ['sumate']],
         'contacto'  => [oniria_t('Contacto'), ['contacto']],
@@ -110,7 +110,9 @@ function oniria_menu(): array
 
 /**
  * Axe esthétique à l'essai : '' (actuel), 'herbier' (papier déchiré, pastilles, fleurs au trait)
- * 'editorial' (clair, typographique, filets) ou 'calido' (entre-deux chaleureux, sur la base Herbier). Ajouté en classe du <body>.
+
+ * 'editorial' (clair, typographique, filets), 'calido' (entre-deux chaleureux, sur la base Herbier)
+ * ou 'sobrio' (retours d'Aleida du 16/12 : sans pastels, accents discrets, en-têtes de rubrique sans photo, sur la base Herbier). Ajouté en classe du <body>.
  */
 function oniria_axe(): string
 {
@@ -119,7 +121,7 @@ function oniria_axe(): string
 add_filter('body_class', function (array $classes) {
     if (oniria_axe()) {
         // 'calido' = entre-deux : la base Herbier, réchauffée (aplats de couleur, aquarelle, écriture manuscrite, visages).
-        if ('calido' === oniria_axe()) {
+        if (in_array(oniria_axe(), ['calido', 'sobrio'], true)) {
             $classes[] = 'axe-herbier';
         }
         $classes[] = 'axe-' . oniria_axe();
