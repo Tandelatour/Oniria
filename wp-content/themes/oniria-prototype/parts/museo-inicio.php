@@ -29,7 +29,7 @@ $pilares = [
 ?>
 <main id="contenido">
     <section class="m-taller" aria-labelledby="hero-title">
-        <canvas class="m-lienzo" tabindex="0" role="img" aria-label="<?php echo esc_attr(oniria_t('Lienzo interactivo con formas de colores y el rostro de Oniria. Con el teclado: Intro elige una forma, las flechas la mueven, + y − cambian su tamaño.')); ?>"></canvas>
+        <div class="m-escena"><canvas class="m-lienzo" tabindex="0" role="img" aria-label="<?php echo esc_attr(oniria_t('Lienzo interactivo con formas de colores y el rostro de Oniria. Con el teclado: Intro elige una forma, las flechas la mueven, + y − cambian su tamaño.')); ?>"></canvas></div>
         <div class="m-taller-texto">
             <h1 id="hero-title"><?php echo esc_html(oniria_t('Arte para transformar realidades')); ?></h1>
             <p><?php echo esc_html(oniria_t('Explora, mezcla y da forma a tu propia obra.')); ?></p>
@@ -64,11 +64,11 @@ $pilares = [
             </fieldset>
             <div class="m-acciones">
                 <button type="button" class="m-guardar" data-accion="guardar"><?php echo esc_html(oniria_t('Guardar mi obra')); ?> <?php echo $icono('<path d="M12 5v10m-4-4 4 4 4-4M6 19h12"/>'); ?></button>
-                <button type="button" data-accion="deshacer"><?php echo esc_html(oniria_t('Deshacer')); ?></button>
-                <button type="button" data-accion="vaciar"><?php echo esc_html(oniria_t('Vaciar')); ?></button>
+                <button type="button" data-accion="deshacer"><?php echo $icono('<path d="M9 6 5 10l4 4M5 10h9a5 5 0 0 1 0 10h-3"/>'); ?><span><?php echo esc_html(oniria_t('Deshacer')); ?></span></button>
+                <button type="button" data-accion="vaciar"><?php echo $icono('<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>'); ?><span><?php echo esc_html(oniria_t('Vaciar')); ?></span></button>
             </div>
         </div>
-        <button type="button" class="m-salir"><?php echo esc_html(oniria_t('Salir del taller')); ?> <span aria-hidden="true">×</span></button>
+        <button type="button" class="m-salir"><b><?php echo esc_html(oniria_t('Salir del taller')); ?></b> <span aria-hidden="true">×</span></button>
         <p class="m-aviso" role="status" data-guardada="<?php echo esc_attr(oniria_t('Tu obra se guardó en tu dispositivo.')); ?>"></p>
     </section>
 

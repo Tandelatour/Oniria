@@ -5,8 +5,9 @@
  * Rien n'est envoyé : tout reste dans le navigateur.
  *
  * L'œuvre est une liste d'éléments vectoriels (formes et tracés) en « unités d'art » (1280 de large, centre 640,295) :
- * elle se redessine nette à toute taille. Les éléments terminés sont gardés dans une toile cachée (capa),
- * seul l'élément en cours se redessine à chaque image.
+ * elle se redessine nette à toute taille. Fluidité (v0.19.1) : quatre toiles superposées, chacune ne change que si nécessaire.
+ *   lienzo (l'œuvre terminée) < vivo (l'élément en cours, pas plus grand que lui) < alto (ce qui est devant la forme déplacée) < cara (le visage, dessiné une fois).
+ * Un trait n'ajoute que son dernier segment ; une forme déplacée ne redessine qu'elle-même. L'anneau est un élément HTML.
  */
 (function () {
 	'use strict';
@@ -44,15 +45,22 @@
 
 	var seccion = document.querySelector('.m-taller');
 	if (!seccion) { return; }
-	var lienzo = seccion.querySelector('.m-lienzo'), ctx = lienzo.getContext('2d');
-	var capa = document.createElement('canvas'), cap = capa.getContext('2d');
+	var lienzo = seccion.querySelector('.m-lienzo'), ctx = lienzo.getContext('2d'), escena = lienzo.parentNode;
+	var vivo = capaNueva(), alto = capaNueva(), cara = capaNueva();
+	var aro = document.createElement('div'); aro.className = 'm-anillo'; aro.hidden = true; aro.appendChild(document.createElement('i')); escena.appendChild(aro);
 	var panel = seccion.querySelector('.m-panel'), aviso = seccion.querySelector('.m-aviso');
-	var rostro = new Path2D(ROSTRO), grano = hacerGrano();
-	var fino = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+	var rostro = new Path2D(ROSTRO), tintes = hacerTintes();
+	var fino = window.matchMedia('(hover: hover) and (pointer: fine)').matches, abajo = window.matchMedia('(max-width: 1000px)');
 
 	var obra = [], pasado = [], sel = null, actual = null, gesto = null;
 	var util = 'pincel', color = 'malva', estilo = 'papel', molde = 0;
-	var w = 0, h = 0, dpr = 1, S = 1, ox = 0, oy = 0, creando = false, muestra = false, pendiente = false, inicio = 0;
+	var dedos = {}, caja = null, marco = null, libre = 0;
+	var w = 0, h = 0, dpr = 1, S = 1, ox = 0, oy = 0, creando = false, muestra = false, pendiente = false, inicio = 0, medida = '';
+
+	function capaNueva() {
+		var c = document.createElement('canvas'); c.className = 'm-capa'; c.setAttribute('aria-hidden', 'true'); escena.appendChild(c);
+		return c.getContext('2d');
+	}
 
 	/* ---------- Géométrie ---------- */
 	function centrar(pts) {
@@ -72,6 +80,14 @@
 			p.bezierCurveTo(b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6, c[0], c[1]);
 		}
 		if (cerrada) { p.closePath(); }
+		return p;
+	}
+	// Trait à main levée : arcs d'un milieu à l'autre. `desde` = premier point pas encore dessiné ; `fin` = va jusqu'au bout.
+	function trazo(pts, desde, fin) {
+		var p = new Path2D(), n = pts.length, i = Math.max(1, desde), a = pts[i - 1], b = pts[i];
+		if (i === 1) { p.moveTo(a[0], a[1]); } else { p.moveTo((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); }
+		for (; i < n - 1; i++) { a = pts[i]; b = pts[i + 1]; p.quadraticCurveTo(a[0], a[1], (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); }
+		if (fin) { p.lineTo(pts[n - 1][0], pts[n - 1][1]); }
 		return p;
 	}
 	// Lisse un tracé fait à la main (moyenne glissante), pour des bords francs et souples.
@@ -97,116 +113,173 @@
 	function azar(semilla) { return function () { semilla = (semilla * 16807) % 2147483647; return semilla / 2147483647; }; }
 
 	/* ---------- Dessin ---------- */
-	function hacerGrano() {
-		var t = 160, c = document.createElement('canvas'); c.width = c.height = t;
-		var x = c.getContext('2d'), d = x.createImageData(t, t), r = azar(77);
-		for (var i = 0; i < d.data.length; i += 4) { var v = r() > .5 ? 255 : 40; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = r() * 22; }
-		x.putImageData(d, 0, 0);
-		return c;
+	// Une petite tuile de papier grainé par couleur : le grain est dans l'encre, plus besoin de repasser sur toute la toile.
+	function hacerTintes() {
+		var t = 160, res = {};
+		Object.keys(COL).forEach(function (k) {
+			var c = document.createElement('canvas'); c.width = c.height = t;
+			var x = c.getContext('2d'), r = azar(77); x.fillStyle = COL[k]; x.fillRect(0, 0, t, t);
+			var d = x.getImageData(0, 0, t, t);
+			for (var i = 0; i < d.data.length; i += 4) { var v = r() > .5 ? 255 : 40, a = r() * 22 / 255; for (var j = 0; j < 3; j++) { d.data[i + j] += (v - d.data[i + j]) * a; } }
+			x.putImageData(d, 0, 0); res[k] = x.createPattern(c, 'repeat');
+		});
+		return res;
+	}
+	function tinte(col, e) { var m = 1 / (1.4 * S * (e || 1)); tintes[col].setTransform(new DOMMatrix([m, 0, 0, m, 0, 0])); return tintes[col]; }
+	// Un trait, en entier ou seulement son dernier morceau (chemin `camino`, points à partir de `desde`).
+	function pintarTrazo(x, el, camino, desde) {
+		var i, j;
+		x.lineCap = x.lineJoin = 'round'; x.strokeStyle = x.fillStyle = tinte(el.c);
+		if (el.s === 'goma') { x.globalCompositeOperation = 'destination-out'; x.strokeStyle = '#000'; x.lineWidth = 46; x.stroke(camino); }
+		else if (el.s === 'linea') { x.lineWidth = 7; x.stroke(camino); }
+		else if (el.s === 'carbon') {
+			// Fusain : un faisceau de fines lignes décalées.
+			var r = azar(el.z); x.globalAlpha = .55; x.lineCap = 'butt';
+			for (i = 0; i < 9; i++) {
+				x.lineWidth = .8 + r() * 2.2; var dx = (r() - .5) * 26, dy = (r() - .5) * 26;
+				x.translate(dx, dy); x.stroke(camino); x.translate(-dx, -dy);
+			}
+		} else {
+			x.beginPath();
+			for (i = desde || 0; i < el.pts.length; i++) {
+				var q = azar(el.z + i * 7919);
+				for (q(), j = 0; j < 7; j++) {
+					var an = q() * 6.283, ra = Math.sqrt(q()) * 34, ta = .8 + q() * 2.4;
+					var px = el.pts[i][0] + Math.cos(an) * ra, py = el.pts[i][1] + Math.sin(an) * ra;
+					x.moveTo(px + ta, py); x.arc(px, py, ta, 0, 6.283);
+				}
+			}
+			x.fill();
+		}
 	}
 	function pintarElemento(x, el, t) {
 		x.save();
 		if (el.k === 'forma') {
 			t = t === undefined ? 1 : t;
+			var e = el.e * (.72 + .28 * t);
 			x.globalAlpha = el.a * t;
-			x.translate(el.x, el.y); x.rotate(el.g); x.scale(el.e * (.72 + .28 * t), el.e * (.72 + .28 * t));
-			x.fillStyle = COL[el.c]; x.fill(el.camino);
-		} else {
-			x.lineCap = x.lineJoin = 'round'; x.strokeStyle = x.fillStyle = COL[el.c];
+			x.translate(el.x, el.y); x.rotate(el.g); x.scale(e, e);
+			x.fillStyle = tinte(el.c, e); x.fill(el.camino);
+		} else if (el.s === 'hilo') {
 			if (t !== undefined) { x.globalAlpha = t; }
-			if (el.s === 'hilo') { x.lineWidth = 1.6; x.stroke(el.camino); }
-			else if (el.s === 'goma') { x.globalCompositeOperation = 'destination-out'; x.globalAlpha = 1; x.lineWidth = 46; x.stroke(el.camino || curva(el.pts, false)); }
-			else if (el.s === 'linea') { x.lineWidth = 7; x.stroke(el.camino || curva(el.pts, false)); }
-			else if (el.s === 'papel') {
-				x.globalAlpha = .9;
-				if (el.pts.length > 2) { x.fill(el.camino || curva(alisar(el.pts, true), true)); } else { x.beginPath(); x.arc(el.pts[0][0], el.pts[0][1], 16, 0, 7); x.fill(); }
-			} else if (el.s === 'carbon') {
-				// Fusain : un faisceau de fines lignes décalées.
-				var r = azar(el.z); x.globalAlpha = .55;
-				for (var i = 0; i < 9; i++) {
-					x.lineWidth = .8 + r() * 2.2; var dx = (r() - .5) * 26, dy = (r() - .5) * 26;
-					x.save(); x.translate(dx, dy); x.stroke(el.camino || curva(el.pts, false)); x.restore();
-				}
-			} else {
-				var q = azar(el.z);
-				x.beginPath();
-				el.pts.forEach(function (p) {
-					for (var j = 0; j < 7; j++) {
-						var an = q() * 6.283, ra = Math.sqrt(q()) * 34, ta = .8 + q() * 2.4;
-						var px = p[0] + Math.cos(an) * ra, py = p[1] + Math.sin(an) * ra;
-						x.moveTo(px + ta, py); x.arc(px, py, ta, 0, 6.283);
-					}
-				});
-				x.fill();
-			}
-		}
+			x.lineCap = 'round'; x.strokeStyle = COL[el.c]; x.lineWidth = 1.6; x.stroke(el.camino);
+		} else if (el.s === 'papel') {
+			x.globalAlpha = .9; x.fillStyle = tinte(el.c);
+			if (el.pts.length > 2) { x.fill(el.camino || curva(alisar(el.pts, true), true)); } else { x.beginPath(); x.arc(el.pts[0][0], el.pts[0][1], 16, 0, 7); x.fill(); }
+		} else { pintarTrazo(x, el, el.camino); }
 		x.restore();
 	}
 	function poner(x, k) { x.setTransform(S * k, 0, 0, S * k, ox * k, oy * k); }
-	function granear(x, cv, k) {
-		x.save(); x.setTransform(k / 1.4, 0, 0, k / 1.4, 0, 0); x.globalCompositeOperation = 'source-atop'; x.globalAlpha = 1;
-		x.fillStyle = x.createPattern(grano, 'repeat'); x.fillRect(0, 0, cv.width * 1.4 / k, cv.height * 1.4 / k); x.restore();
-	}
 	function pintarRostro(x, alfa) {
 		x.save(); x.globalAlpha = alfa; x.translate(430, 48); x.scale(.478, .478); x.fillStyle = '#141416'; x.fill(rostro, 'evenodd'); x.restore();
 	}
-	function rehacer() {
-		cap.setTransform(1, 0, 0, 1, 0, 0); cap.clearRect(0, 0, capa.width, capa.height);
-		poner(cap, dpr);
-		obra.forEach(function (el) { pintarElemento(cap, el); });
-		granear(cap, capa, dpr);
+	function limpiar(x) { x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, x.canvas.width, x.canvas.height); }
+	function pintarLista(x, lista) { limpiar(x); poner(x, dpr); lista.forEach(function (el) { pintarElemento(x, el); }); }
+	function rehacer() { pintarLista(ctx, obra); guardarVivo(); guardarAlto(); }
+	function guardarVivo() { caja = null; vivo.canvas.style.display = 'none'; }
+	function guardarAlto() { alto.canvas.style.display = 'none'; }
+	// La toile vive ne couvre que l'élément en cours (rectangle en px, agrandi par pas de 160) : le navigateur n'a que ça à rafraîchir.
+	// Renvoie true si elle vient de changer de taille, donc d'être vidée.
+	function encuadrar(x0, y0, x1, y1) {
+		var q = 160, b = [x0 * S + ox, y0 * S + oy, x1 * S + ox, y1 * S + oy];
+		b = [Math.max(0, Math.floor(b[0] / q) * q), Math.max(0, Math.floor(b[1] / q) * q), Math.min(Math.ceil(w / q) * q, Math.ceil(b[2] / q) * q), Math.min(Math.ceil(h / q) * q, Math.ceil(b[3] / q) * q)];
+		if (caja) { b = [Math.min(b[0], caja[0]), Math.min(b[1], caja[1]), Math.max(b[2], caja[2]), Math.max(b[3], caja[3])]; if (b.join() === caja.join()) { return false; } }
+		b[2] = Math.max(b[2], b[0] + q); b[3] = Math.max(b[3], b[1] + q);
+		caja = b; medirVivo(b[2] - b[0], b[3] - b[1], b[0], b[1]);
+		return true;
+	}
+	function medirVivo(an, al, x, y) {
+		var c = vivo.canvas;
+		c.width = Math.ceil(an * dpr); c.height = Math.ceil(al * dpr);
+		c.style.width = c.width / dpr + 'px'; c.style.height = c.height / dpr + 'px'; c.style.display = 'block';
+		c.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+	}
+	function ponerVivo() { vivo.setTransform(S * dpr, 0, 0, S * dpr, (ox - caja[0]) * dpr, (oy - caja[1]) * dpr); }
+	function fijarVivo() { if (caja) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(vivo.canvas, caja[0] * dpr, caja[1] * dpr); } guardarVivo(); }
+	function gomas(x, lista) { lista.forEach(function (el) { if (el.s === 'goma') { pintarElemento(x, el); } }); }
+	// Avant de déplacer une forme : ce qui est derrière va dans lienzo, ce qui est devant dans alto.
+	function separar() {
+		var i = obra.indexOf(sel), encima = obra.slice(i + 1);
+		pintarLista(ctx, obra.slice(0, i)); gomas(ctx, encima);
+		if (encima.length) { alto.canvas.style.display = 'block'; pintarLista(alto, encima); }
+		gesto.gomas = encima.filter(function (el) { return el.s === 'goma'; }); gesto.alto = encima.length > 0;
+	}
+	// La forme déplacée est une petite toile que le navigateur fait glisser ; on ne la redessine que si elle tourne, change de taille ou croise un coup de gomme.
+	function pintarSel() {
+		var r = Math.ceil(sel.r * sel.e * S * 1.02 + 3), lado = Math.ceil(2 * r / 96) * 96, m = lado / 2, c = vivo.canvas;
+		var x = Math.round((sel.x * S + ox - m) * dpr) / dpr, y = Math.round((sel.y * S + oy - m) * dpr) / dpr, clave = [sel.e, sel.g, sel.c, lado].join();
+		if (gesto.lado !== lado) { gesto.lado = lado; medirVivo(lado, lado, x, y); gesto.clave = ''; }
+		c.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+		if (gesto.clave !== clave || gesto.gomas.length) {
+			gesto.clave = clave; limpiar(vivo);
+			vivo.setTransform(S * dpr, 0, 0, S * dpr, (ox - x) * dpr, (oy - y) * dpr);
+			pintarElemento(vivo, sel); gomas(vivo, gesto.gomas);
+		}
+	}
+	function pintarActual(fin) {
+		var el = actual, n = el.pts.length, m = 40;
+		if (n <= el.hecho && !fin) { return; }
+		if (el.s === 'goma') { poner(ctx, dpr); ctx.save(); pintarTrazo(ctx, el, trazo(el.pts, el.hecho, fin)); ctx.restore(); el.hecho = n - 1; return; }
+		var u = el.pts.slice(Math.max(0, el.hecho - 2)), xs = u.map(function (p) { return p[0]; }), ys = u.map(function (p) { return p[1]; });
+		if (encuadrar(Math.min.apply(0, xs) - m, Math.min.apply(0, ys) - m, Math.max.apply(0, xs) + m, Math.max.apply(0, ys) + m)) { el.hecho = 0; }
+		if (el.s === 'papel') { limpiar(vivo); ponerVivo(); pintarElemento(vivo, el); el.hecho = n; return; }
+		ponerVivo(); vivo.save();
+		pintarTrazo(vivo, el, el.s === 'puntos' ? null : trazo(el.pts, el.hecho, fin), el.hecho);
+		vivo.restore();
+		el.hecho = el.s === 'puntos' ? n : n - 1;
 	}
 	function pedir() { if (!pendiente) { pendiente = true; requestAnimationFrame(cuadro); } }
 	function suave(t) { t = Math.max(0, Math.min(1, t)); return 1 - Math.pow(1 - t, 3); }
 	function cuadro(ahora) {
 		pendiente = false;
-		ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, lienzo.width, lienzo.height);
-		var alfaRostro = 1, abriendo = false;
 		if (inicio) {
 			// Ouverture : les formes se posent l'une après l'autre, une seule fois.
 			var t = ahora - inicio;
-			poner(ctx, dpr);
+			limpiar(ctx); poner(ctx, dpr);
 			obra.forEach(function (el, i) { pintarElemento(ctx, el, suave((t - i * 70) / 1100)); });
-			granear(ctx, lienzo, dpr);
-			alfaRostro = suave((t - 500) / 1100);
-			abriendo = t < 1100 + obra.length * 70;
-			if (!abriendo) { inicio = 0; rehacer(); abriendo = true; }
-		} else if (gesto && gesto.tipo !== 'trazo') {
-			poner(ctx, dpr); obra.forEach(function (el) { pintarElemento(ctx, el); }); granear(ctx, lienzo, dpr);
-		} else {
-			ctx.drawImage(capa, 0, 0);
-			if (actual) { poner(ctx, dpr); pintarElemento(ctx, actual); }
-		}
-		poner(ctx, dpr);
-		pintarRostro(ctx, alfaRostro);
-		if (sel && !inicio) { anillo(); }
-		if (abriendo) { pedir(); }
+			cara.canvas.style.opacity = suave((t - 500) / 1100);
+			if (t >= 1100 + obra.length * 70) { terminar(); rehacer(); }
+			pedir();
+		} else if (gesto && gesto.tipo !== 'trazo') { pintarSel(); } else if (actual) { pintarActual(false); }
+		anillo();
 	}
 	function radio(f) { return Math.max(30, Math.min(f.r * f.e * .5, 120)); }
 	function asa(f) { var r = radio(f), a = f.g - .12; return [f.x + Math.cos(a) * r, f.y + Math.sin(a) * r]; }
 	function anillo() {
-		var p = asa(sel);
-		ctx.save(); ctx.shadowColor = 'rgba(35,35,38,.35)'; ctx.shadowBlur = 6 * dpr;
-		ctx.lineWidth = 2; ctx.strokeStyle = '#fff'; ctx.beginPath(); ctx.arc(sel.x, sel.y, radio(sel), 0, 6.283); ctx.stroke();
-		ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(p[0], p[1], 8 / Math.min(1.2, S), 0, 6.283); ctx.fill(); ctx.restore();
+		aro.hidden = !sel || !!inicio;
+		if (aro.hidden) { return; }
+		var r = Math.round(radio(sel) * S);
+		if (aro._r !== r) { aro._r = r; aro.style.width = aro.style.height = 2 * r + 'px'; }
+		aro.style.transform = 'translate(' + (sel.x * S + ox - r) + 'px,' + (sel.y * S + oy - r) + 'px) rotate(' + (sel.g - .12) + 'rad)';
 	}
 
 	/* ---------- Taille ---------- */
 	function medir() {
-		var r = lienzo.getBoundingClientRect();
+		var r = lienzo.getBoundingClientRect(), baja = creando && abajo.matches ? panel.offsetHeight : 0;
 		if (!r.width || !r.height) { return; }
-		w = r.width; h = r.height; dpr = Math.min(2, window.devicePixelRatio || 1);
-		lienzo.width = capa.width = Math.round(w * dpr); lienzo.height = capa.height = Math.round(h * dpr);
-		var movil = w < 760, libre = creando && movil ? h - panel.offsetHeight : h;
-		S = movil ? w / 480 : Math.max(w / 1280, h / 660);
+		var clave = [r.width, r.height, baja, window.devicePixelRatio].join();
+		if (clave === medida) { return; }
+		medida = clave; soltar();
+		w = r.width; h = r.height; libre = h - baja;
+		// Très grands écrans : l'œuvre est plafonnée à 3 millions de pixels ; le visage, dessiné une seule fois, reste au plus net.
+		var nitido = Math.min(2, window.devicePixelRatio || 1);
+		dpr = Math.min(nitido, Math.max(1, Math.sqrt(3e6 / (w * h))));
+		[ctx, alto].forEach(function (x) { x.canvas.width = Math.round(w * dpr); x.canvas.height = Math.round(h * dpr); });
+		cara.canvas.width = Math.round(w * nitido); cara.canvas.height = Math.round(h * nitido);
+		var movil = w < 760;
+		S = movil ? Math.max(w / 480, Math.min(w / 430, libre / 760)) : Math.max(w / 1280, h / 660);
 		ox = w / 2 - CX * S; oy = libre * (movil ? .5 : .53) - CY * S;
-		rehacer(); pedir();
+		// Accueil au téléphone : la toile passe sous le titre, le visage se centre dans la place qui reste.
+		if (movil && !creando) { var tx = seccion.querySelector('.m-taller-texto'); oy = (tx.offsetTop + tx.offsetHeight + h - 50) / 2 - CY * S; }
+		poner(cara, nitido); pintarRostro(cara, 1);
+		if (!inicio) { rehacer(); }
+		pedir();
 	}
 
 	/* ---------- Actions ---------- */
 	function copia() { return obra.map(function (el) { return Object.assign({}, el); }); }
 	function recordar() { pasado.push(copia()); if (pasado.length > 60) { pasado.shift(); } botones(); }
-	function terminar() { inicio = 0; }
+	function terminar() { inicio = 0; cara.canvas.style.opacity = 1; }
 	function decir(txt) { aviso.textContent = txt; clearTimeout(aviso._t); aviso._t = setTimeout(function () { aviso.textContent = ''; }, 5000); }
 	function nueva(x, y) {
 		var f = forma(color, .9, MOLDES[molde++ % MOLDES.length].map(function (p) { return [p[0] * 100, p[1] * 100]; }));
@@ -225,8 +298,8 @@
 		var y = CY + (Math.random() - .5) * mh, pts = [];
 		for (var k = 0; k <= 7; k++) { pts.push([CX - mw * 1.1 + k * mw * 2.2 / 7, y + (Math.random() - .5) * mh * 1.1]); }
 		obra.push({ k: 'trazo', s: 'hilo', c: 'tinta', camino: curva(pts, false) });
-		if (document.documentElement.classList.contains('anim')) { inicio = performance.now(); }
-		rehacer(); pedir(); botones();
+		if (document.documentElement.classList.contains('anim')) { inicio = performance.now(); } else { rehacer(); }
+		pedir(); botones();
 	}
 	function deshacer() { if (!pasado.length) { return; } terminar(); obra = pasado.pop(); sel = null; rehacer(); pedir(); botones(); }
 	function vaciar() { if (!obra.length) { return; } recordar(); terminar(); obra = []; sel = null; rehacer(); pedir(); }
@@ -234,28 +307,35 @@
 	function guardar() {
 		// Image nette (2×), cadrée comme à l'écran, sur le papier, signée en bas.
 		var k = Math.max(2, 1600 / w), c = document.createElement('canvas'), art = document.createElement('canvas');
-		c.width = art.width = Math.round(w * k); c.height = art.height = Math.round(h * k);
+		c.width = art.width = Math.round(w * k); c.height = art.height = Math.round(libre * k);
 		var x = c.getContext('2d'), a = art.getContext('2d');
-		poner(a, k); obra.forEach(function (el) { pintarElemento(a, el); }); granear(a, art, k);
+		poner(a, k); obra.forEach(function (el) { pintarElemento(a, el); });
 		x.fillStyle = '#f2ece4'; x.fillRect(0, 0, c.width, c.height); x.drawImage(art, 0, 0);
 		poner(x, k); pintarRostro(x, 1);
 		x.setTransform(k, 0, 0, k, 0, 0); x.fillStyle = '#232326'; x.font = '300 15px Jost, sans-serif'; x.textAlign = 'right';
-		x.fillText('O N I R I A', w - 24, h - 22);
+		x.fillText('O N I R I A', w - 24, libre - 22);
 		c.toBlob(function (b) {
-			var u = URL.createObjectURL(b), e = document.createElement('a');
-			e.href = u; e.download = 'oniria-obra.png'; document.body.appendChild(e); e.click(); e.remove();
-			setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
-			decir(aviso.dataset.guardada);
+			// Au téléphone : la feuille de partage du système, d'où l'on enregistre l'image dans ses photos.
+			var archivo = !fino && window.File ? new File([b], 'oniria-obra.png', { type: 'image/png' }) : null;
+			if (archivo && navigator.canShare && navigator.canShare({ files: [archivo] })) {
+				navigator.share({ files: [archivo] }).catch(function (er) { if (er.name !== 'AbortError') { descargar(b); } });
+			} else { descargar(b); }
 		}, 'image/png');
+	}
+	function descargar(b) {
+		var u = URL.createObjectURL(b), e = document.createElement('a');
+		e.href = u; e.download = 'oniria-obra.png'; document.body.appendChild(e); e.click(); e.remove();
+		setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+		decir(aviso.dataset.guardada);
 	}
 	function botones() { var d = panel.querySelector('[data-accion="deshacer"]'); d.setAttribute('aria-disabled', String(!pasado.length)); }
 	function marcar(grupo, valor) {
 		panel.querySelectorAll('[data-' + grupo + ']').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset[grupo] === valor)); });
-		seccion.dataset.util = util;
+		
 	}
 
 	/* ---------- Souris, doigt, clavier ---------- */
-	function punto(e) { var r = lienzo.getBoundingClientRect(); return [(e.clientX - r.left - ox) / S, (e.clientY - r.top - oy) / S]; }
+	function punto(e) { var r = gesto && marco || (marco = lienzo.getBoundingClientRect()); return [(e.clientX - r.left - ox) / S, (e.clientY - r.top - oy) / S]; }
 	function formaEn(p) {
 		for (var i = obra.length - 1; i >= 0; i--) {
 			var f = obra[i]; if (f.k !== 'forma') { continue; }
@@ -269,30 +349,45 @@
 		recordar(); muestra = false;
 		sel = obra[obra.indexOf(f)];
 		gesto = { tipo: tipo, p: p, x: sel.x, y: sel.y, e: sel.e, g: sel.g, d: Math.hypot(p[0] - sel.x, p[1] - sel.y), a: Math.atan2(p[1] - sel.y, p[0] - sel.x) };
+		separar();
+	}
+	// Deux doigts sur une forme : on la déplace, l'agrandit et la tourne d'un même geste.
+	function pinza() {
+		var k = Object.keys(dedos), a = dedos[k[0]], b = dedos[k[1]];
+		return { d: Math.max(10, Math.hypot(b[0] - a[0], b[1] - a[1])), a: Math.atan2(b[1] - a[1], b[0] - a[0]), m: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] };
 	}
 	lienzo.addEventListener('pointerdown', function (e) {
+		if (gesto) {
+			if (gesto.tipo !== 'trazo' && gesto.tipo !== 'pinza' && e.pointerType === 'touch') {
+				e.preventDefault(); lienzo.setPointerCapture(e.pointerId); dedos[e.pointerId] = punto(e);
+				gesto.tipo = 'pinza'; gesto.ini = pinza(); gesto.x = sel.x; gesto.y = sel.y; gesto.e = sel.e; gesto.g = sel.g;
+			}
+			return;
+		}
 		if (e.button || (!creando && e.pointerType !== 'mouse')) { return; }
 		e.preventDefault(); lienzo.focus({ preventScroll: true }); if (inicio) { terminar(); rehacer(); }
 		lienzo.setPointerCapture(e.pointerId);
-		var p = punto(e);
+		marco = null; var p = punto(e); dedos = {}; dedos[e.pointerId] = p;
 		if (sel && util !== 'goma') {
 			var q = asa(sel);
-			if (Math.hypot(p[0] - q[0], p[1] - q[1]) < 24) { mover(sel, p, 'girar'); return; }
+			if (Math.hypot(p[0] - q[0], p[1] - q[1]) < (e.pointerType === 'mouse' ? 24 : 40)) { mover(sel, p, 'girar'); return; }
 			if (Math.hypot(p[0] - sel.x, p[1] - sel.y) < radio(sel)) { mover(sel, p, 'mover'); return; }
 		}
 		if (util === 'forma') {
 			var f = formaEn(p);
-			if (!f) { recordar(); f = nueva(p[0], p[1]); obra.push(f); sel = f; muestra = false; gesto = { tipo: 'mover', p: p, x: f.x, y: f.y }; } else { mover(f, p, 'mover'); }
+			if (!f) { recordar(); f = nueva(p[0], p[1]); obra.push(f); sel = f; muestra = false; gesto = { tipo: 'mover', p: p, x: f.x, y: f.y, gomas: [] }; } else { mover(f, p, 'mover'); }
 		} else {
 			recordar(); sel = null;
-			actual = { k: 'trazo', s: util === 'goma' ? 'goma' : estilo, c: color, pts: [p, [p[0] + .1, p[1] + .1]], z: 1 + Math.floor(Math.random() * 1e6) };
+			actual = { k: 'trazo', s: util === 'goma' ? 'goma' : estilo, c: color, pts: [p, [p[0] + .1, p[1] + .1]], hecho: 0, z: 1 + Math.floor(Math.random() * 1e6) };
 			gesto = { tipo: 'trazo' };
 		}
 		pedir();
 	});
 	lienzo.addEventListener('pointermove', function (e) {
+		if (gesto && !dedos[e.pointerId]) { return; } // un deuxième doigt posé pendant un trait ne compte pas
 		var p = punto(e);
 		if (!gesto) {
+			marco = null;
 			if (e.pointerType === 'mouse') {
 				var enAnillo = sel && util !== 'goma' && Math.hypot(p[0] - sel.x, p[1] - sel.y) < radio(sel) + 14;
 				lienzo.style.cursor = enAnillo || (util === 'forma' && formaEn(p)) ? 'grab' : 'crosshair';
@@ -300,10 +395,15 @@
 			return;
 		}
 		if (gesto.tipo === 'trazo') {
-			(e.getCoalescedEvents ? e.getCoalescedEvents() : [e]).forEach(function (ev) {
+			var evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+			(evs.length ? evs : [e]).forEach(function (ev) {
 				var q = punto(ev), u = actual.pts[actual.pts.length - 1];
-				if (Math.hypot(q[0] - u[0], q[1] - u[1]) > (actual.s === 'papel' ? 9 : 4)) { actual.pts.push(q); }
+				if (Math.hypot(q[0] - u[0], q[1] - u[1]) > (actual.s === 'papel' ? 9 : actual.s === 'puntos' ? 4 : 2.5)) { actual.pts.push(q); }
 			});
+		} else if (gesto.tipo === 'pinza') {
+			dedos[e.pointerId] = p; var z = pinza(), n = gesto.ini;
+			sel.e = Math.max(.15, Math.min(5, gesto.e * z.d / n.d)); sel.g = gesto.g + z.a - n.a;
+			sel.x = gesto.x + z.m[0] - n.m[0]; sel.y = gesto.y + z.m[1] - n.m[1];
 		} else if (gesto.tipo === 'mover') {
 			sel.x = gesto.x + p[0] - gesto.p[0]; sel.y = gesto.y + p[1] - gesto.p[1];
 		} else {
@@ -312,13 +412,28 @@
 		}
 		pedir();
 	});
-	function soltar() {
-		if (!gesto) { return; }
+	function soltar(e) {
+		if (!gesto || (e && !dedos[e.pointerId])) { return; }
 		if (actual) {
-			if (actual.s !== 'puntos' && !(actual.s === 'papel' && actual.pts.length < 3)) { actual.camino = curva(alisar(actual.pts, actual.s === 'papel'), actual.s === 'papel'); }
+			var papel = actual.s === 'papel';
+			if (papel) {
+				guardarVivo();
+				if (actual.pts.length > 2) { actual.camino = curva(alisar(actual.pts, true), true); }
+				poner(ctx, dpr); pintarElemento(ctx, actual);
+			} else {
+				pintarActual(true); fijarVivo();
+				if (actual.s !== 'puntos') { actual.camino = trazo(actual.pts, 0, true); }
+			}
 			obra.push(actual); actual = null;
+		} else {
+			// Repose la forme à sa place exacte, puis ce qui est devant.
+			if (gesto.gomas.length) { rehacer(); } else {
+				poner(ctx, dpr); pintarElemento(ctx, sel);
+				if (gesto.alto) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(alto.canvas, 0, 0); }
+				guardarVivo(); guardarAlto();
+			}
 		}
-		gesto = null; rehacer(); pedir();
+		gesto = null; dedos = {}; pedir();
 	}
 	// Au doigt, hors de l'atelier : la page défile normalement ; toucher l'œuvre ouvre l'atelier.
 	lienzo.addEventListener('click', function () { if (!creando && !fino) { taller(true); } });
@@ -338,7 +453,7 @@
 	panel.addEventListener('click', function (e) {
 		var b = e.target.closest('button'); if (!b) { return; }
 		var d = b.dataset;
-		if (d.util) { util = d.util; marcar('util', util); if (util !== 'forma') { sel = null; pedir(); } }
+		if (d.util) { util = d.util; marcar('util', util); marcar('estilo', util === 'pincel' ? estilo : ''); if (util !== 'forma') { sel = null; pedir(); } }
 		if (d.color) { color = d.color; marcar('color', color); if (sel && !muestra) { recordar(); sel.c = color; rehacer(); pedir(); } }
 		if (d.estilo) { estilo = d.estilo; marcar('estilo', estilo); util = 'pincel'; marcar('util', util); sel = null; pedir(); }
 		if (d.accion === 'sorpresa') { sorpresa(); }
