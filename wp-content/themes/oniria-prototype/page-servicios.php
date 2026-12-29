@@ -1,10 +1,11 @@
 <?php
 /**
  * Page Servicios, pour les personnes et les communautés : arteterapia individual, arte comunitario, mediación artística.
- * Les formations pour les organisations et les professionnels sont sur la page Formación.
+ * Capacitaciones a organizaciones à la suite (retour d'Aleida, 16/12) ; les diplomados ont leur page (/formacion/).
  */
 get_header();
 $servicios = oniria_datos('servicios');
+$cap       = oniria_datos('capacitaciones');
 ?>
 <main id="contenido">
     <?php get_template_part('parts/page-hero', null, [
@@ -20,6 +21,7 @@ $servicios = oniria_datos('servicios');
         <?php foreach ($servicios as $s) : ?>
             <a class="tono-<?php echo esc_attr($s['tono']); ?>" href="#<?php echo esc_attr($s['id']); ?>"><?php echo esc_html($s['corto']); ?></a>
         <?php endforeach; ?>
+        <a class="tono-teal" href="#capacitaciones"><?php echo esc_html(oniria_t('Capacitaciones')); ?></a>
     </nav>
 
     <?php foreach ($servicios as $n => $s) : ?>
@@ -65,12 +67,47 @@ $servicios = oniria_datos('servicios');
         </section>
     <?php endforeach; ?>
 
+    <section class="section servicio tono-teal<?php echo count($servicios) % 2 ? ' servicio-reverso' : ''; ?>" id="capacitaciones" aria-labelledby="capacitaciones-titulo">
+        <figure class="servicio-foto">
+            <?php echo oniria_foto('pexels-shvetsa-5642025.webp'); ?>
+        </figure>
+        <div class="servicio-texto prose">
+            <p class="servicio-num"><?php echo esc_html(sprintf('%02d', count($servicios) + 1)); ?></p>
+            <h2 id="capacitaciones-titulo"><?php echo esc_html(oniria_t('Capacitaciones a organizaciones')); ?></h2>
+            <?php foreach ($cap['intro'] as $i => $p) : ?>
+                <p class="<?php echo 0 === $i ? 'lead' : ''; ?>"><?php echo esc_html($p); ?></p>
+            <?php endforeach; ?>
+            <ul class="etiquetas">
+                <li><?php echo esc_html(oniria_t('Escuelas')); ?></li><li><?php echo esc_html(oniria_t('Empresas')); ?></li><li><?php echo esc_html(oniria_t('Asociaciones')); ?></li><li><?php echo esc_html(oniria_t('Colectivos')); ?></li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section areas" aria-labelledby="areas-titulo">
+        <div class="section-heading">
+            <h2 id="areas-titulo"><?php echo esc_html(oniria_t('Áreas temáticas')); ?></h2>
+        </div>
+        <ol class="areas-grid">
+            <?php foreach ($cap['areas'] as $area => $temas) : ?>
+                <li>
+                    <h3><?php echo esc_html($area); ?></h3>
+                    <ul><?php foreach ($temas as $t) : ?><li><?php echo esc_html($t); ?></li><?php endforeach; ?></ul>
+                </li>
+            <?php endforeach; ?>
+        </ol>
+        <div class="como">
+            <h3><?php echo esc_html(oniria_t('¿Cómo trabajamos?')); ?></h3>
+            <p><?php echo esc_html($cap['como']); ?></p>
+            <a class="button button-teal" href="<?php echo esc_url(oniria_url('contacto')); ?>"><?php echo esc_html(oniria_t('Solicita una capacitación')); ?></a>
+        </div>
+    </section>
+
     <section class="section puente">
         <div class="puente-inner">
-            <p class="frase"><?php echo esc_html(oniria_t('Para organizaciones y profesionales')); ?></p>
-            <h2><?php echo esc_html(oniria_t('Capacitaciones y diplomados')); ?></h2>
-            <p><?php echo esc_html(oniria_t('¿Formas parte de una escuela, una empresa o una asociación, o quieres formarte en arteterapia y mediación artística? Descubre nuestra oferta de formación.')); ?></p>
-            <a class="button button-sage" href="<?php echo esc_url(oniria_url('formacion')); ?>"><?php echo esc_html(oniria_t('Ver la formación')); ?></a>
+            <p class="frase"><?php echo esc_html(oniria_t('Para profesionales')); ?></p>
+            <h2><?php echo esc_html(oniria_t('Diplomados')); ?></h2>
+            <p><?php echo esc_html(oniria_t('¿Quieres formarte en arteterapia y mediación artística? Descubre nuestros diplomados para profesionales.')); ?></p>
+            <a class="button button-sage" href="<?php echo esc_url(oniria_url('formacion')); ?>"><?php echo esc_html(oniria_t('Ver los diplomados')); ?></a>
         </div>
     </section>
 
