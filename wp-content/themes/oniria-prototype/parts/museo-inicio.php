@@ -39,11 +39,12 @@ $pilares = [
         <div class="m-panel" role="group" aria-label="<?php echo esc_attr(oniria_t('Taller')); ?>">
             <fieldset>
                 <legend><?php echo esc_html(oniria_t('Herramientas')); ?></legend>
-                <div class="m-fila">
+                <div class="m-fila m-utiles">
                     <?php foreach ($utiles as [$id, $nombre, $d]) : ?>
                         <button type="button" class="m-util" data-util="<?php echo esc_attr($id); ?>" aria-pressed="false" aria-label="<?php echo esc_attr($nombre); ?>" title="<?php echo esc_attr($nombre); ?>"><?php echo $icono($d); // SVG fixe. ?></button>
                     <?php endforeach; ?>
                     <button type="button" class="m-util" data-accion="sorpresa" aria-label="<?php echo esc_attr(oniria_t('Sorpréndeme: otra composición')); ?>" title="<?php echo esc_attr(oniria_t('Sorpréndeme: otra composición')); ?>"><?php echo $icono('<path d="M12 3c.6 5.5 3.5 8.4 9 9-5.5.6-8.4 3.5-9 9-.6-5.5-3.5-8.4-9-9 5.5-.6 8.4-3.5 9-9Z"/>'); ?></button>
+                    <button type="button" class="m-ver" data-accion="rostro" aria-pressed="true" aria-label="<?php echo esc_attr(oniria_t('Mostrar el rostro')); ?>" title="<?php echo esc_attr(oniria_t('Mostrar u ocultar el rostro')); ?>"><?php echo $icono('<path d="M2.500 12C5 7.600 8.200 5.500 12 5.500s7 2.100 9.500 6.500c-2.500 4.400-5.700 6.500-9.500 6.500S5 16.400 2.500 12Z"/><circle cx="12" cy="12" r="2.800"/><path class="m-tacha" d="M4.500 19.500l15-15"/>'); ?></button>
                 </div>
             </fieldset>
             <fieldset>

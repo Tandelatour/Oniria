@@ -233,6 +233,8 @@ return [
     'Goma' => 'Gomme',
     'Formas: añade, mueve y transforma' => 'Formes : ajoutez, déplacez, transformez',
     'Sorpréndeme: otra composición' => 'Surprenez-moi : une autre composition',
+    'Mostrar el rostro' => 'Afficher le visage',
+    'Mostrar u ocultar el rostro' => 'Afficher ou cacher le visage',
     'Malva' => 'Mauve',
     'Salvia' => 'Sauge',
     'Agua' => 'Eau',

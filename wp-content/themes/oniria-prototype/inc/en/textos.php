@@ -233,6 +233,8 @@ return [
     'Goma' => 'Eraser',
     'Formas: añade, mueve y transforma' => 'Shapes: add, move and transform',
     'Sorpréndeme: otra composición' => 'Surprise me: another composition',
+    'Mostrar el rostro' => 'Show the face',
+    'Mostrar u ocultar el rostro' => 'Show or hide the face',
     'Malva' => 'Mauve',
     'Salvia' => 'Sage',
     'Agua' => 'Water',

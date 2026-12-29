@@ -55,7 +55,7 @@
 	var obra = [], pasado = [], sel = null, actual = null, gesto = null;
 	var util = 'pincel', color = 'malva', estilo = 'papel', molde = 0;
 	var dedos = {}, caja = null, marco = null, libre = 0;
-	var w = 0, h = 0, dpr = 1, S = 1, ox = 0, oy = 0, creando = false, muestra = false, pendiente = false, inicio = 0, medida = '';
+	var w = 0, h = 0, dpr = 1, S = 1, ox = 0, oy = 0, creando = false, conRostro = true, muestra = false, pendiente = false, inicio = 0, medida = '';
 
 	function capaNueva() {
 		var c = document.createElement('canvas'); c.className = 'm-capa'; c.setAttribute('aria-hidden', 'true'); escena.appendChild(c);
@@ -311,7 +311,7 @@
 		var x = c.getContext('2d'), a = art.getContext('2d');
 		poner(a, k); obra.forEach(function (el) { pintarElemento(a, el); });
 		x.fillStyle = '#f2ece4'; x.fillRect(0, 0, c.width, c.height); x.drawImage(art, 0, 0);
-		poner(x, k); pintarRostro(x, 1);
+		if (conRostro) { poner(x, k); pintarRostro(x, 1); }
 		x.setTransform(k, 0, 0, k, 0, 0); x.fillStyle = '#232326'; x.font = '300 15px Jost, sans-serif'; x.textAlign = 'right';
 		x.fillText('O N I R I A', w - 24, libre - 22);
 		c.toBlob(function (b) {
@@ -457,6 +457,7 @@
 		if (d.color) { color = d.color; marcar('color', color); if (sel && !muestra) { recordar(); sel.c = color; rehacer(); pedir(); } }
 		if (d.estilo) { estilo = d.estilo; marcar('estilo', estilo); util = 'pincel'; marcar('util', util); sel = null; pedir(); }
 		if (d.accion === 'sorpresa') { sorpresa(); }
+		if (d.accion === 'rostro') { conRostro = !conRostro; b.setAttribute('aria-pressed', String(conRostro)); cara.canvas.style.visibility = conRostro ? '' : 'hidden'; }
 		if (d.accion === 'deshacer') { deshacer(); }
 		if (d.accion === 'vaciar') { vaciar(); }
 		if (d.accion === 'guardar') { guardar(); }
