@@ -3,12 +3,13 @@
  * Oniria Prototype — réglages du thème, navigation et pages du site.
  */
 
-const ONIRIA_VERSION = '0.19.2';
+const ONIRIA_VERSION = '0.20.0';
 
 require_once __DIR__ . '/inc/idiomas.php';
 require_once __DIR__ . '/inc/seo.php';
 require_once __DIR__ . '/inc/eleccion.php';
 require_once __DIR__ . '/inc/museo.php';
+require_once __DIR__ . '/inc/componer.php';
 
 add_action('wp_enqueue_scripts', function () {
     // Polices hébergées sur le site (assets/fonts) : aucune requête vers Google, donc aucune donnée de visite transmise.

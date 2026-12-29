@@ -19,7 +19,8 @@
         .sitios { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; }
         .sitios a { min-width:200px; padding:18px 36px; border:1px solid #343438; border-radius:999px; color:#343438; font-size:14px; font-weight:400; letter-spacing:.22em; text-decoration:none; text-transform:uppercase; transition:background .25s,color .25s; }
         .sitios a:hover,.sitios a:focus-visible { color:#fff; background:#343438; }
-        .sitios a:focus-visible { outline:2px solid #876373; outline-offset:4px; }
+        .componer { color:#343438; text-underline-offset:5px; }
+        .sitios a:focus-visible,.componer:focus-visible { outline:2px solid #876373; outline-offset:4px; }
     </style>
 </head>
 <body>
@@ -32,6 +33,7 @@
             <a href="<?php echo esc_url(oniria_con_sitio(oniria_url(''), (string) $sitio)); ?>"><?php echo esc_html(sprintf(oniria_t('Sitio %s'), $sitio)); ?></a>
         <?php endforeach; ?>
     </div>
+    <a class="componer" href="<?php echo esc_url(oniria_componer_url()); ?>"><?php echo esc_html(oniria_t('O compón el tuyo, eligiendo bloque por bloque')); ?></a>
 </main>
 </body>
 </html>
