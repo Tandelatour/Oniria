@@ -4,7 +4,9 @@ $c = oniria_contacto();
 ?>
 <footer class="site-footer">
     <div class="footer-paisaje">
+        <?php if (oniria_es_museo()) : get_template_part('parts/museo-pie'); else : ?>
         <img src="<?php echo esc_url(oniria_img('watercolor-landscape.webp')); ?>" alt="" width="2170" height="725">
+        <?php endif; ?>
         <div class="footer-info">
             <?php get_template_part('parts/redes'); ?>
             <div class="footer-dato">

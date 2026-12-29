@@ -2,6 +2,13 @@
 /** Page d'accueil : résumé du site (qué, dónde, para quién, cómo) et accès aux pages. */
 get_header();
 
+// Sitio 5 « Museo » : accueil à part.
+if (oniria_es_museo()) {
+    get_template_part('parts/museo-inicio');
+    get_footer();
+    return;
+}
+
 $resumen = [
     [oniria_t('Qué hacemos'), oniria_t('Promovemos la salud mental, la educación y la transformación social a través de las artes.'), 'watercolor-1.webp'],
     [oniria_t('Dónde'), oniria_t('Desde Xalapa, Veracruz, México, en espacios presenciales y en línea.'), 'watercolor-3.webp'],

@@ -6,6 +6,10 @@
  *         estilo (circulo : photo ronde | arco : photo en arche | banda : photo en fond, teintée).
  */
 $args = wp_parse_args($args, ['titulo' => '', 'intro' => '', 'imagen' => '', 'frase' => '', 'tono' => 'primary', 'estilo' => 'circulo']);
+if (oniria_es_museo()) {
+    get_template_part('parts/museo-hero', null, $args);
+    return;
+}
 // Tache d'aquarelle accordée au ton du bandeau.
 $manchas = ['primary' => 'watercolor-2.webp', 'teal' => 'watercolor-4.webp', 'terracotta' => 'watercolor-4.webp', 'slate' => 'watercolor-2.webp', 'sage' => 'watercolor-1.webp'];
 $mancha  = $manchas[$args['tono']] ?? 'watercolor-2.webp';

@@ -17,6 +17,7 @@ function oniria_sitios(): array
         '2' => 'nocturno',  // univers à part : nuit, noir et blanc, grande typographie (Tan, 16/12)
         '3' => 'vivo',      // très coloré et joyeux, couleurs de la charte saturées (Tan, 16/12)
         '4' => 'materia',   // « L'art est une matière vivante » : revue d'art, toile de pigments (brief de Tan, 16/12)
+        '5' => 'museo',     // élégance de musée, onirique, avec l'atelier « Crea tu propia obra » (image de référence, 29/12)
     ];
 }
 

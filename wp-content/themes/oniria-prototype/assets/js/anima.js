@@ -7,8 +7,8 @@
   const html = document.documentElement;
 
   // Blocs qui apparaissent seuls, et grilles dont les éléments apparaissent l'un après l'autre.
-  const SEULS = '.section-heading, .rotulo, .cita-sola figure, .cita-banda figure, .historia-texto, .historia-mision, .split > *, .mision-vision > *, .puente-inner, .cta-inner, .servicio-texto, .servicio-foto, .diplomado, .persona-bio-texto, .contacto-grid > *';
-  const GRILLES = '.resumen-grid, .pilar-grid, .voces-grid, .franja, .mosaico, .equipo-grid, .formas-grid, .areas-grid, .valores-list, .preguntas-lista, .equipo-retratos, .persona-otras';
+  const SEULS = '.m-bloque, .section-heading, .rotulo, .cita-sola figure, .cita-banda figure, .historia-texto, .historia-mision, .split > *, .mision-vision > *, .puente-inner, .cta-inner, .servicio-texto, .servicio-foto, .diplomado, .persona-bio-texto, .contacto-grid > *';
+  const GRILLES = '.m-grid, .resumen-grid, .pilar-grid, .voces-grid, .franja, .mosaico, .equipo-grid, .formas-grid, .areas-grid, .valores-list, .preguntas-lista, .equipo-retratos, .persona-otras';
 
   const groupes = new Map();
   document.querySelectorAll('main :is(' + GRILLES + ')').forEach((grille) => {
