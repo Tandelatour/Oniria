@@ -3,11 +3,12 @@
  * Oniria Prototype — réglages du thème, navigation et pages du site.
  */
 
-const ONIRIA_VERSION = '0.18.1';
+const ONIRIA_VERSION = '0.19.2';
 
 require_once __DIR__ . '/inc/idiomas.php';
 require_once __DIR__ . '/inc/seo.php';
 require_once __DIR__ . '/inc/eleccion.php';
+require_once __DIR__ . '/inc/museo.php';
 
 add_action('wp_enqueue_scripts', function () {
     // Polices hébergées sur le site (assets/fonts) : aucune requête vers Google, donc aucune donnée de visite transmise.
@@ -112,7 +113,7 @@ function oniria_menu(): array
  * Axe esthétique à l'essai : '' (actuel), 'herbier' (papier déchiré, pastilles, fleurs au trait)
 
  * 'editorial' (clair, typographique, filets), 'calido' (entre-deux chaleureux, sur la base Herbier)
- * 'nocturno' (Sitio 2 : fond nuit, photos noir et blanc, grande typographie) 'vivo' (Sitio 3 : couleurs saturées, joyeux) ou 'materia' (Sitio 4 : revue d'art, toile de pigments), ces trois-là sur la base Herbier. Ajouté en classe du <body>.
+ * 'nocturno' (Sitio 2 : fond nuit, photos noir et blanc, grande typographie) 'vivo' (Sitio 3 : couleurs saturées, joyeux) ou 'materia' (Sitio 4 : revue d'art, toile de pigments), ces trois-là sur la base Herbier, ou 'museo' (Sitio 5 : voir inc/museo.php). Ajouté en classe du <body>.
  */
 function oniria_axe(): string
 {
